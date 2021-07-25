@@ -35,4 +35,4 @@ Example: User has joystick full forward. Robot drives forward. User has joystick
 How you achieve this is up to you, there are algorithms online you can research or come up with your own solution. The tests just verify some basic cases.
 
 # Next Steps 
-Continue with the next curriculum challenge: [[Moving_to_a_target_position|Moving]]
+Continue with the next curriculum challenge: [[Moving to a target position|Moving-to-position]]
