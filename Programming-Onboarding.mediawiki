@@ -76,7 +76,7 @@ Go here: https://docs.wpilib.org/en/latest/docs/getting-started/getting-started-
 # If you do not have VSCode (Visual Studio Code) click the button that says: "Select/Download VS Code" then, if you have the OfflineVsCode zip, press "select Existing Download" and point the directory towards it (you don't have to unzip the file), if not click the button that says: "Download".
 # After you press "Execute Install" the Install should take about 5 minutes.
 # After you're finished, run VSCode from the new icon that is created on your desktop after restarting your computer.
-# Go into the Extensions tab by either clicking the square icon ''(see example on the right)'' on the left ribbon, or by pressing CTRL+SHIFT+X. [[images/vscode-extensions-icon.png|thumb]]
+# Go into the Extensions tab by either clicking the square icon ''(see example on the right)'' on the left ribbon, or by pressing CTRL+SHIFT+X. [[images/Vscode-extensions-icon.png|thumb]]
 # Enter <code>vscjava.vscode-java-test</code> into the search box, and select Java Test Runner.
 # Click on the "Install" button.
 
