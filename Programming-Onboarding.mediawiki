@@ -62,12 +62,9 @@ Go here and follow the instructions: http://docs.wpilib.org/en/latest/docs/getti
 
 '''''Note:''' The following may be out of date. Please check with your mentors!''
 
-* Extract, enter the password for the zip: '''*$Robots&in#SPACE!!*''', and run the setup.exe
-* When installing the FRC 2019 Update Suite, you'll be prompted to put in your Full Name, Organization, and Serial Number. Enter in your name, then team488, and enter the Serial Key: '''B04P65042'''
-* Let the installer run and your computer may restart after this.
-* After you finish installing, you be will prompted to log in with a National Instruments account, create an account if you haven't and log in. 
+* When installing the FRC 2019 Update Suite, you'll be prompted to login. Go ahead and create a new account. You can set Organization to team488.
 * Click activate when it asks you to activate the products
-** Visual Development Module 2019 Runtime serial key: '''B05P01317'''
+** Visual Development Module 2019 Runtime serial key: ''Get this from a mentor''
 * Update in the National Instruments app when prompted.
 
 == Installing VSCode and support tools ==
