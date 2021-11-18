@@ -52,7 +52,7 @@ For everybody else, you will want to clone our major repository:
 '''''Note:''' If you choose to *not* use SmartGit, then you must run the following after cloning the repository:''
 <pre>
 git submodule init
-git submodule clone
+git submodule update
 </pre>
 
 ==Installing/Updating to 2020 FRC Update Suite==
