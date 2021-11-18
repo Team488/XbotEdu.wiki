@@ -60,8 +60,6 @@ git submodule update
 
 Go here and follow the instructions: http://docs.wpilib.org/en/latest/docs/getting-started/getting-started-frc-control-system/frc-game-tools.html
 
-'''''Note:''' The following may be out of date. Please check with your mentors!''
-
 * When installing the FRC 2019 Update Suite, you'll be prompted to login. Go ahead and create a new account. You can set Organization to team488.
 * Click activate when it asks you to activate the products
 ** Visual Development Module 2019 Runtime serial key: ''Get this from a mentor''
