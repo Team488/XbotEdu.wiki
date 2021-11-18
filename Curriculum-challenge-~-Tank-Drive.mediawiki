@@ -8,15 +8,16 @@ For example:
 
 The robot you will be programming for will have the following configuration (as viewed from above): 
 
-[
+[[images/Tank-drive.png]]
+
 As you can see, there are 4 drive motors (1 per wheel) and they are connected to PWM channels 1-4 as illustrated.
 
 
-# How do we make robots do things? 
+== How do we make robots do things? ==
 
 Robots are complicated, involving a lot of work in the Design, Mechanical, Electrical, and Computer aspects of engineering. As part of the programming team, we're responsible for this last part.
 
-Since the robot is complicated, we use a well-known "architecture" (way of controlling a robot) that a lot of other teams use. Now's a great time to take a moment to read more about this [[Programming Robot Architecture]([File:tank-drive.png]])] before continuing. Go ahead, we'll wait.
+Since the robot is complicated, we use a well-known "architecture" (way of controlling a robot) that a lot of other teams use. Now's a great time to take a moment to read more about this [[Programming Robot Architecture]] before continuing. Go ahead, we'll wait.
 
 When working on the curriculum, you'll only have to work with '''Subsystems''' and '''Commands'''. The test cases will run your '''Commands''' on your '''Subsystems'''.
 
@@ -27,7 +28,7 @@ The OperatorInterface contains objects that represent all those joysticks and bu
 
 FIRST also has a great page that explains the Command pattern: https://wpilib.screenstepslive.com/s/3120/m/7952/l/105519-what-is-command-based-programming
 
-# What you'll be doing 
+== What you'll be doing ==
 There are 3 Java class files that you'll be interacting with:
 * DriveSubsystem, which tells the robot how to actually move.
 * TankDriveWithJoysticksCommand, which translates user input ("I want to turn left") into instructions that the DriveSubsystem can understand.
@@ -35,7 +36,7 @@ There are 3 Java class files that you'll be interacting with:
 
 Let's take a look at these three classes in more detail.
 
-## DriveSubsystem 
+=== DriveSubsystem ===
 Open up the DriveSubsystem file in VSCode. (/EduBot/src/xbot/edubot/main/subsystems/drive/DriveSubsystem.java)
 
 It has two major sections. The first is where we declare what "things" this Subsystem is in control of. In this case, the Subsystem is responsible for a distance sensor, a heading sensor, and four motors (referred to as XCANTalon):
@@ -68,7 +69,7 @@ The second is the "constructor", where the Subsystem actually takes ownership of
 
 The robot has a certain number of physical ports, and we can attach one motor to each. In the paint diagram above, you can see that the robot's front left motor is plugged into port #1. In the code, the frontLeft XCANTalon is assigned to factory.createCANTalon(1). This is not a coincidence. =]
 
-## TankDriveWithJoysticksCommand 
+=== TankDriveWithJoysticksCommand ===
 Open up the TankDriveWithJoysticksCommand file in VSCode. ( /EduBot/src/xbot/edubot/subsystems/drive/commands/TankDriveWithJoysticksCommand.java)
 
 It has three major sections.
@@ -76,9 +77,7 @@ It has three major sections.
 * What this Command will do the very first time it is called.
 * What this Command will do 20x a second until it is finished.
 
-### What this Command has access to 
-
-
+==== What this Command has access to ====
 
 <pre>
     @Inject
@@ -93,9 +92,7 @@ This Command knows about two entities:
 * DriveSubsystem: (we've covered this above)
 * OperatorInterface: A class that has all the user input devices, like Joysticks and buttons.
 
-### What this Command will do the first time it is called 
-
-
+==== What this Command will do the first time it is called ====
 <pre>
 	@Override
 	public void initialize() {
@@ -106,9 +103,7 @@ This Command knows about two entities:
 
 Right now, this is empty - so when this Command is called for the first time, it will just do nothing.
 
-### What this command will do 20x a second until it is finished 
-
-
+==== What this command will do 20x a second until it is finished ====
 
 <pre>
     @Override
@@ -119,7 +114,7 @@ Right now, this is empty - so when this Command is called for the first time, it
 
 Execute: what the robot does 20 times a second until it is told to stop. Eventually you will fill this in with the logic that translates user input (via joysticks and buttons) into instructions for the DriveSubsystem.
 
-## TankDriveTest 
+=== TankDriveTest ===
 Open up the TankDriveTest file in VSCode. (/EduBot/src/tests/xbot/edubot/TankDriveTest.java)
 
 This file contains a few simple tests of your code. It will send inputs into the TankDriveWithJosticksCommand (by manipulating fake joysticks) and call Initialize and Execute. Then it will read the output of the fake motors in the DriveSubsystem to see if they are moving in the expected way.
@@ -129,17 +124,17 @@ You won't need to modify any of the code in here, but you should know how to run
 *There will be a "Run Test"/"Debug Test" above public void, click "Run Test"
 *If output hasn't popped up, press CTRL ~ and click the Output tab, and click on "Tasks" on the far right and select Java Test Runner
 
-[drive.PNG|700px]([File:Tank)]
+[[images/Tank_drive.png|700px]]
 
 These tests will not pass initially. It is your job to modify TankDriveWithJoysticksCommand and DriveSubsystem to make the tests pass.
 
-## Implement tank drive 
+=== Implement tank drive ===
 
-Now it’s time to start writing some Java code to make your new tank drive project actually do something. If you get really stuck, take a look at this page: [Drive Solution]([Tank)].
+Now it’s time to start writing some Java code to make your new tank drive project actually do something. If you get really stuck, take a look at this page: [[Tank Drive Solution]].
 
 The DriveSubsystem needs to know how to drive like a tank. You'll need to fill in code for the method "tankDrive" so that it takes in two values (how much left power, and how much right power) and tells the motors what to do based on it. Some useful tips:
 * Motors can be told to spin by calling XCANTalon.simpleSet(double value). An example would be: "frontLeft.simpleSet(0.5)". This would set the front left motor to run at 50% power.
-    * The minimum value (full reverse) is -1. The maximum value (full forward) is 1. 0 means "stop."
+** The minimum value (full reverse) is -1. The maximum value (full forward) is 1. 0 means "stop."
 
 
 The TankDriveWithJoysticksCommand needs to get values from the human and then tell the DriveSubsystem what to do. Some useful tips:
@@ -148,24 +143,49 @@ The TankDriveWithJoysticksCommand needs to get values from the human and then te
 * When the fake human presses forward on the joystick, they expect the robot to go forward.
 * The maximum value for a joystick axis is +1, and the minimum value is -1, with 0 being "not pushed along this axis."
 
-# Saving your code 
+== Saving your code ==
 
 Now that we have some new code created, we want to check it into the git repository and push it up to the central server. This way, if you ever use a different laptop you can keep working on the same code! Or if you make a mistake you can go back in time to a previous version of the code.
 
-* Open ‘SmartGit’
-* Click on ‘Git flow’ on the top bar
-* If this is the first time you’ve done so, it will ask you to configure it, just hit okay to accept the defaults and then press the ‘Git flow’ button again
-* This will create a new ‘feature’ which is a branch for you to work on that won’t affect anyone else. Name your feature something useful like ‘Tankdrive’
-* Click ‘Commit’ on the top bar and write a message about the files you’re checking in. Something like “initial checkin of tankbot project”.
-* Once your message is typed, click ‘Commit and push’. This will push up the new branch you created to the main github repository so you could ‘pull’ the changes back down on another machine.
+# Open ‘SmartGit’
+# Click on ‘Git flow’ on the top bar
+# If this is the first time you’ve done so, it will ask you to configure it, just hit okay to accept the defaults and then press the ‘Git flow’ button again
+# This will create a new ‘feature’ which is a branch for you to work on that won’t affect anyone else. Name your feature something useful like ‘Tankdrive’
+# Click ‘Commit’ on the top bar and write a message about the files you’re checking in. Something like “initial checkin of tankbot project”.
+# Once your message is typed, click ‘Commit and push’. This will push up the new branch you created to the main github repository so you could ‘pull’ the changes back down on another machine.
 
-# Extra Learning 
+== Extra Learning ==
 
-## Deploying code to the Robot 
+=== Deploying code to the Robot ===
 
 Once you’re ready to test your code on a real robot (and you have access to a real robot), follow these steps:
 
-# Next Steps 
+==== Configure Eclipse with the team number for our robot ====
 
-Continue with the next curriculum challenge: [Tank Drive](Altering)
+# Navigate to the WPI lib preferences screen
+## For Windows: Window-&gt;Preferences-&gt;WPILib Preferences
+## For Mac: Windows-&gt;Preferences-&gt;WPILib Preferences
+# Set ‘Team number’ to ‘488’
+# Click ‘Ok’
 
+To deploy the code:
+
+<ol start="0" style="list-style-type: decimal;">
+<li>Make sure the robot is on!</li>
+<li>Connect your laptop to robot wifi: usually ‘488 2012’</li>
+<li>Run ‘FRC driver station’. This should have been installed when you installed the FRC 2015 Update Suite.</li>
+<li>Deploy project using Eclipse by clicking the big play button near the top. If asked, select ‘WPILib Java Deploy’</li>
+<li>Deployment should take less than a minute. Afterwards, the driver station should report that the robot has code on it! Yay!</li></ol>
+
+=== Testing tank drive on the real robot ===
+
+# Place robot on top of blocks
+# Enable robot using the Driver Station
+# Place a finger on enter, so that you are able to stop the robot if things goes wrong
+# Test driving using joysticks (move each joystick one at a time forward/backwards a little and make sure the all the wheels move as you would expect). It’s very common for certain motors to be backwards from what you expected and you need to adjust the program to handle it.
+
+== Next Steps ==
+
+Continue with the next curriculum challenge: [[Curriculum challenge ~ Altering Tank Drive|Altering Tank Drive]]
+
+ 

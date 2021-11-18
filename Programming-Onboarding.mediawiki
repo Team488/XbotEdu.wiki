@@ -1,0 +1,111 @@
+'''Please don't skip any steps''' during this onboarding process, it always results in pain down the road as we try to figure out which steps you did/didn't do! If you run into any problems at all don't hesitate to reach out to other people on the programming team, we're here to help!
+
+=Account setup=
+Follow the instructions below to get accounts for the following services.
+
+If you are using a team laptop - create your own user account on the machine. Initially login as the Xbot account, and use that to make your own account.
+
+==GitHub ==
+We store all of our code in git on github. If you aren't familiar with the terms source control or git, read [[Git Introduction]].
+
+# If you don't already have one, sign up for an account at http://www.github.com
+# Ask someone on the programming team (including students) to add you to the xbot project.
+# You'll get an invite in the mail to join the group. You have to click the link in this email to join the team488 organization in github.
+
+==Slack==
+Slack is kind of a modern IRC chat tool and we use it as our primary communication tool. To get an invite to xbots account bug one of the Programming mentors with your email address.
+
+https://xbot.slack.com/
+
+==Asana==
+Asana is our light-weight task tracking system. We use it to keep track of what's currently being worked on by who as well as what's on deck next. 
+# Ask a programmer to add you to the Asana workspace. If you tell them your gmail account you can just use that to sign in.
+# Navigate to http://www.asana.com
+
+=Software Install=
+If you're borrowing a laptop from the team it might already have some of the required software on it, ask someone to help you figure out what's missing.
+
+==Install smart git==
+
+To make it easier to work with git, we recommend a graphical program called Smart Git:
+
+# http://www.syntevo.com/smartgithg/download
+# Select SmartGit download
+# Save the file to your computer
+## Don't try to run the installer from inside the zip folder! On many machines this will delay for 2-5 minutes due to some odd interaction with virus scanners. Instead, unzip the folder first, then run the setup file.
+# Open SmartGit once it's installed
+# '''Select non-commercial license'''!!!! If you do this wrong, it's a huge pain to fix later.
+# Select use SmartGit/Hg as SSH client
+# Select File Manager
+# Finish
+# If asked to create a respository, click cancel. You will clone the project later on Java Robot Curriculum task (Setting your environment)
+
+==Clone repositories==
+
+'''The curriculum has special instructions for downloading a learning project. Skip this step for now if you are a new student/mentor.'''
+
+How to clone: [[Use SmartGit to clone]]
+
+For everybody else, you will want to clone our major repository:
+* https://github.com/Team488/TeamXbot2019
+
+'''''Note:''' If you choose to *not* use SmartGit, then you must run the following after cloning the repository:''
+<pre>
+git submodule init
+git submodule clone
+</pre>
+
+==Installing/Updating to 2020 FRC Update Suite==
+''It is recommended to uninstall any previous FRC related files according to the instructions''
+
+Go here and follow the instructions: http://docs.wpilib.org/en/latest/docs/getting-started/getting-started-frc-control-system/frc-game-tools.html
+
+'''''Note:''' The following may be out of date. Please check with your mentors!''
+
+* Extract, enter the password for the zip: '''*$Robots&in#SPACE!!*''', and run the setup.exe
+* When installing the FRC 2019 Update Suite, you'll be prompted to put in your Full Name, Organization, and Serial Number. Enter in your name, then team488, and enter the Serial Key: '''B04P65042'''
+* Let the installer run and your computer may restart after this.
+* After you finish installing, you be will prompted to log in with a National Instruments account, create an account if you haven't and log in. 
+* Click activate when it asks you to activate the products
+** Visual Development Module 2019 Runtime serial key: '''B05P01317'''
+* Update in the National Instruments app when prompted.
+
+== Installing VSCode and support tools ==
+'''''Note:''' It is easy to miss a step here, read the instructions carefully!''
+
+Go here: https://docs.wpilib.org/en/latest/docs/getting-started/getting-started-frc-control-system/wpilib-setup.html
+# Follow the '''WPILib Installation Guide''' steps.
+# When in [https://github.com/wpilibsuite/allwpilib/releases GitHub] to download your appropriate installers, scroll down until you reach "assets" and choose your appropriate installer. Continue following the Instructions.   
+# Download and run the WPILibInstaller, it will prompt you to select All Users or Current User, select either.
+# There will be checkboxes signaling whether or not you have the required files. If greyed out and checked it means it is installed, otherwise the installer will install what you need.
+# If you do not have VSCode (Visual Studio Code) click the button that says: "Select/Download VS Code" then, if you have the OfflineVsCode zip, press "select Existing Download" and point the directory towards it (you don't have to unzip the file), if not click the button that says: "Download".
+# After you press "Execute Install" the Install should take about 5 minutes.
+# After you're finished, run VSCode from the new icon that is created on your desktop after restarting your computer.
+# Go into the Extensions tab by either clicking the square icon ''(see example on the right)'' on the left ribbon, or by pressing CTRL+SHIFT+X. [[images/vscode-extensions-icon.png|thumb]]
+# Enter <code>vscjava.vscode-java-test</code> into the search box, and select Java Test Runner.
+# Click on the "Install" button.
+
+== Opening the Project ==
+
+'''''Note:''' '''Skip this step''' if you are doing the [[Home|curriculum]]''
+
+* Open VSCode 
+* Press File->Open Folder
+* Navigate to the directory where you cloned the TeamXbot2019 repository
+* Open the Competition Folder
+
+This will open the Competition code. Then, do the following:
+* Press File->Add Folder to Workspace
+* Navigate to the directory where you cloned the TeamXbot2019 repository
+* Open the SeriouslyCommonLib Folder
+* Press "Select Folder"
+
+Now you should have all the team's code ready to go.
+
+== Installing Phoenix Tuner == 
+* Go to https://phoenix-documentation.readthedocs.io/en/latest/ch05_PrepWorkstation.html
+* Scroll down to the section that is labeled "What to Download(and why)"
+* Now download the installer through the link provided
+* Follow the instructions for installation in the section labeled "Workstation Installation"
+* If you find that you don't have "LabVIEW" and "HERO C#" boxes checked, just continue with the installation, those features are not necessary.
+* If prompted to install software from CrossTheRoad, install and continue with installation.

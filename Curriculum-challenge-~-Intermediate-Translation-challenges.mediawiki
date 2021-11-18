@@ -1,0 +1,10 @@
+== Drive for Time ==
+You can create a command, and in it's constructor, use <code>setTimeout(seconds)</code> to configure the timeout. In isFinished(), you can check <code>isTimedOut()</code> to decide when to stop. Using this, you can create a command that drives forwards for 2 seconds.
+== Drive for Distance ==
+Using the encoders on the XCANTalon and the PoseSubsystem, you can use PID to go a specific distance. This involves a bit of setup:
+# You need to make methods on the DriveSubsystem that return the total distance, in inches, reported by the left and right drive encoders. You can use [https://github.com/Team488/TeamXbot2019/blob/ce0d1ab55f39e1ce829c2c5076aa7dd4c56a79e9/Competition/src/main/java/competition/subsystems/drive/DriveSubsystem.java#L122 The 2019 code as an example].
+## You'll need to figure out the relationship between "ticks" and inches. The encoders typically count something like 128 or 256 ticks per revolution, but our gearboxes are pretty complicated so we usually have to figure this out experimentally.
+## You can set 1 tick == 1 inch, then push the robot forward 100 inches (using a measuring tape), and look at PoseSubystem values in Shuffleboard to figure out the ratio.
+# Make those methods available to the PoseSubsystem - should be something like [https://github.com/Team488/TeamXbot2019/blob/ce0d1ab55f39e1ce829c2c5076aa7dd4c56a79e9/Competition/src/main/java/competition/subsystems/pose/PoseSubsystem.java#L180 this].
+# Use the PoseSubsystem's <code>getRobotOrientedTotalDistanceTraveled()</code> to figure out how far you robot has gone
+# Use PID to get to a specific goal

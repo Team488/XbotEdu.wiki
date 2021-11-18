@@ -1,0 +1,16 @@
+== Turn Left 90 Degrees Command ==
+Much like in the earlier curriculum challenge, we want a command that will turn the robot 90 degrees to the left. Additionally, we want to hook it up to a button. See [[Mapping Buttons to Commands]] for how to do that part.
+
+== Turn to Any Heading Command ==
+Similar as above, except you can head to any angle.
+
+== Turn at a Constant Rate Command ==
+Before, we have used PID to turn to a specific angle. Now, let's use it to turn to a constant heading. This can be done by using a PID controller, but setting P and D to 0 and only using I.
+
+== Turn to Any Heading using Speed Control ==
+Now we combine the previous two lessons - turning to any angle using speed control. The basic idea is:
+# Use a traditional positional PD PID to figure out "how much" you want to to turn (consider the PID output of -1 to 1 to represent a desire to turn left 100% to turn right 100%)
+# Multiply that "how much" by some factor to turn it into a rotational speed goal (so 100% right might turn into -50 degrees/second right)
+# Take that speed goal and give it to your rotational speed I-only PID.
+
+ 

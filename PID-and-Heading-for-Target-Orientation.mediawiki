@@ -1,0 +1,58 @@
+Now it's time to upgrade the DriveToOrientationCommandand from [[Curriculum challenge ~ Rotating to a target orientation]].
+
+Creating the PID is much the same as in [[PID for Target Position]], so I'll leave you to figure out how to implement that here.
+
+== Dealing with Circles - ContiguousHeading ==
+
+What's new is the challenge around "circular math" relating to the heading: knowing that, for example, the shortest difference between 179 and -179 degrees is just 2 degrees.
+
+As you can imagine, we've had to deal with this before, and our solution is the ContiguousDouble, a class that can be given a number as well as a maximum and minimum value for that number. As a special case relating to robot rotation, we also have the ContiguousHeading, where the max/min are already set for you to 180 and -180.
+
+It's used as follows:
+
+<pre>
+    @Override
+    public void execute() {
+        ContiguousHeading currentHeading = new ContiguousHeading(drive.gyro.getYaw());
+        double difference = currentHeading.difference(goal);
+</pre>
+
+We're transforming the raw heading value into a ContiguousHeading, and then having that class handle all the "shortest difference" math for us. You can then feed that value into your PID, though you'll want to think through what your "goal" and "current" are.
+
+* If your current position is 170 and your goal is -170, the difference will come out to be 20
+* As a result, you should consider which of the following approaches makes more sense to you:
+** Tell the PID your current is always 0, and your goal is the difference
+*** This has the advantage of having no numerical inversions; the PID will give you back a positive number (which in our rotation definition, means you should turn left/counterclockwise) which makes intuitive sense for some people
+*** However, it is a bit odd to think of the robot as stationary, and the goal as increasing or decreasing over time.
+** Tell the PID your current is the difference, and your goal is 0
+*** This is basically saying that you have some error, and you want that error to go to 0.
+*** This will require some negative sign somewhere, as by default that would return a negative value when you have a positive difference
+
+Take whichever approach makes more sense to you. Or...
+
+== HeadingModule ==
+
+It turns out this whole rotation thing is something we do a lot, so we even have something for this!
+
+<pre>
+    DriveSubsystem drive;
+    PIDManager pid;
+    HeadingModule headingModule;
+    
+    @Inject
+    public DriveToOrientationCommand(DriveSubsystem driveSubsystem, CommonLibFactory clf, PIDFactory pf) {
+        this.drive = driveSubsystem;
+        pid = pf.createPIDManager("Rotate");
+        headingModule = clf.createHeadingModule(pid);
+    }
+</pre>
+
+<pre>
+    @Override
+    public void execute() {
+        double power = headingModule.calculateHeadingPower(goal);
+        drive.tankDrive(-power, power);
+    }
+</pre>
+
+Note - this code may not work in the visualizer, as in the Edu Project we did some things differently compared to the real robot.

@@ -1,0 +1,65 @@
+= Overview =
+Time to actually get some code onto a robot computer (a RoboRIO) instead of just running it on your laptop. By the end of this, you will know how to deploy code onto the Robox and potentially even one of our older competition robots!
+
+= The Robox = 
+The Robox is a "robot-in-a-box" that we built a few years ago and have been using for all sorts of testing ever since.
+# Get the Robox from the electronics closet (and/or find somebody who knows where the electronics closet is and what the Robox looks like)
+# The robox comes with a power adapter. Plug one end into a traditional wall outlet, and the other into the red Anderson battery connector.
+# Turn on the robox by closing the main breaker (if this is your first time, find somebody who knows how to do this)
+# There should be a USB A to B cable, with the B end plugged into the [[Roborio|RoboRIO]] (the large gray square). Plug the other end into your laptop
+# On your laptop, press Win+R, then type cmd, and hit enter. When the command window appears, do the following:
+## Type, without the quotes: "ping 172.22.11.2"
+## Hit enter
+## If you see several lines like "Reply from 172.22.11.2: bytes=32 time<1ms TTL=64". Then things are good. If not, try using Wifi
+# If the wired connection didn't work, or if you need to control the robot at a distance, then it's better to use wifi. 
+## Change your wireless network to "488_2018" or something that looks like that. (All of our robot networks have 488 somewhere in their name).
+## On your laptop, press Win+R, then type cmd, and hit enter
+## Type, without the quotes: "ping 10.4.88.2"
+## Hit enter
+## If you see several lines like "Reply from 10.4.88.2: bytes=32 time<1ms TTL=64". Then things are good. If not, seek out a mentor or veteran for help.
+
+= Getting code onto the Robox = 
+== Starting Fresh ==
+It's time to put some code on an actual RoboRIO, instead of just running tests on your computer. We are going to use the FRCRobotTemplate project, a stripped-down "skeleton" project that has just enough code to boot up. Every year, we build the code for the competition robot using this template.
+
+# Fork https://github.com/Team488/FRCRobotTemplate
+# Clone your fork onto your computer
+# Open the project in VS Code
+
+== Getting a DriveSubsystem working ==
+The FRCRobotTemplate already has a DriveSubsystem.java, but it just has guesses for which ports are being used. In the version I'm looking at now, it's using ports 34, 35, 21, and 20. 
+
+<pre>
+    @Inject
+    public DriveSubsystem(CommonLibFactory factory, XPropertyManager propManager) {
+        log.info("Creating DriveSubsystem");
+
+        this.leftMaster = factory.createCANTalon(34);
+        this.leftFollower = factory.createCANTalon(35);
+        this.rightMaster = factory.createCANTalon(21);
+        this.rightFollower = factory.createCANTalon(20);
+</pre>
+
+Your target, whether it's the Robox or a real robot, will likely have different numbers. If you're using the Robox, the numbers are labeled directly on the speed controllers. Choose any 4 speed controllers and use their numbers instead of the default ones.
+
+== Getting a command ready ==
+The FRCRobotTemplate already has a TankDriveWithJoysticksCommand.java. It assumes one gamepad - if you have more or different controllers, you may need to modify code here.
+
+If you're using the robox and don't have any controllers on hand, you can modify the command to always drive forward at full speed. (Obviously, this would be a very bad idea if you were using an actual robot with wheels. Don't do that.)
+
+This command is also considered the default command (check SubsystemDefaultCommandMap.java), so it will automatically run when the robot starts.
+
+== Deploying code to the robot ==
+
+Press CTRL+SHIFT+P. Type "wpilib: deploy robot code".
+Wait for the process to complete. Your output window should look something like this:
+<pre>
+BUILD SUCCESSFUL in 19s
+15 actionable tasks: 8 executed, 7 up-to-date
+</pre>
+
+== Enabling the Robot ==
+# Open the FRC Driver Station on your computer (should have already been installed during onboarding as part of the FRC Update Suite).
+# Click the gear icon on the left side of your screen, in that screen make the team number "488".
+# If you're using an actual robot, make sure your hand is hovering over the ENTER key. Pressing ENTER will disable the robot at anytime.
+# Enable the robot, and observe what happens.

@@ -16,12 +16,69 @@ In order to get the current distance that your robot has traveled you can do <co
 I suggest that you think through the problem yourself for a few minutes and try some attempts on your own. After you've experimented a bit, watch this video:
 https://www.youtube.com/watch?v=4Y7zG48uHRo
 
-# Use Graphical Tests!  
+== Use Graphical Tests! == 
+
+[[images/Vscode-run-link.png|thumb|Visualizer main() method]]
 
 Unlike the earlier challenges, we have a nice visualizer that's easier to read/understand than reading hundreds of log statements.
 
 You can visualize the position of the virtual robot as your code is running using the visualization utility. To run it on VScode, find the <code>main()</code> method in '''LinearTestVisualizer.java''' and above it, click Run. When the window opens, you can use the slider on the right hand side to control the simulation speed.
 
-# Next Steps 
-Continue with the next curriculum challenge: [[Rotating to a target orientation|Rotating-to-orientation]]
+== Leaderboards ==
+After doing the Position challenge, write down your fastest times here!
 
+{| class="wikitable"
+!Name
+!Number Of Loops
+|-
+|Nathan Louie
+|299
+|-
+|Andy Khuu
+|68
+|-
+|Zoe
+|22
+|-
+|Vincent Liu
+|22
+|-
+|Charlotte
+|18
+|-
+|Gabriel Young
+|18
+|-
+|Kaelin
+|17
+|-
+|Issa Mathno
+|16
+|-
+|John Li
+|15
+|-
+|Johnny Wu
+|15
+|-
+|Thanh Ly 
+|15
+|-
+|Zilong Zeng
+|15
+|-
+|Christian Estrella
+|15
+|-
+|Judy Fu
+|15
+|-
+|Winston Bullen
+|15
+|-
+|}
+
+== Next Steps ==
+Continue with the next curriculum challenge: [[Curriculum challenge ~ Rotating to a target orientation|Rotating to a target orientation]]
+
+ 
