@@ -98,8 +98,7 @@ This will open the Competition code. Then, do the following:
 Now you should have all the team's code ready to go.
 
 == Installing Phoenix Tuner == 
-* Go to https://phoenix-documentation.readthedocs.io/en/latest/ch05_PrepWorkstation.html
-* Scroll down to the section that is labeled "What to Download(and why)"
+* Go to https://docs.ctre-phoenix.com/en/latest/ch05_PrepWorkstation.html#what-to-download-and-why
 * Now download the installer through the link provided
 * Follow the instructions for installation in the section labeled "Workstation Installation"
 * If you find that you don't have "LabVIEW" and "HERO C#" boxes checked, just continue with the installation, those features are not necessary.
