@@ -1,6 +1,6 @@
 == Overview ==
 
-Under "Edubot" go to "src" ---> "test" --->"edubot" ---> "basic_understanding", there is a test class called ObserveHowCommandsWork. This class is meant for you to run each test individually, watch the [[Java Test Runner Output Log|output log]], and then view the associated code to get a basic understanding of how the robot command system works.
+With the "XbotEdu" git folder open in VS Code, go to "src" ---> "test" --->"xbot" ---> "basic_understanding", there is a test class called <code>AObserveHowCommandsWork.java</code>. This class is meant for you to run each test individually, watch the [[Java Test Runner Output Log|output log]], and then view the associated code to get a basic understanding of how the robot command system works.
 
 Feel free to modify any of the code or play around - these classes are just meant to help you, and aren't used anywhere else in the curriculum.
 
