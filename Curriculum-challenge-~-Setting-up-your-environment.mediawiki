@@ -28,9 +28,8 @@ git submodule update
 === Open the Edu projects in VSCode ===
 
 # Open VSCode
-# File -&gt; Open Workspace...
-# Navigate to your XbotEdu repository location (By default, might be Documents/Github/XbotEdu)
-# Open XbotEdu.code-workspace
+# File -&gt; Open Folder...
+# Navigate to your XbotEdu repository location (By default, might be Documents/Github/XbotEdu) and open it
 
 == Next Steps ==
 
