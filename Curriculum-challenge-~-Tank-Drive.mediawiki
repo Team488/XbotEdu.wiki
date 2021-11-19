@@ -6,7 +6,7 @@ For example:
 * To go forward, push both sticks forward 
 * To turn left, push the left stick backwards and the right stick forward
 
-The robot you will be programming for will have the following configuration (as viewed from above): 
+The robot you will be programming will have the following configuration (as viewed from above): 
 
 [[images/Tank-drive.png]]
 
