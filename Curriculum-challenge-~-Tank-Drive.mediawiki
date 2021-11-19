@@ -35,40 +35,39 @@ There are 3 Java class files that you'll be interacting with:
 Let's take a look at these three classes in more detail.
 
 === DriveSubsystem ===
-Open up the DriveSubsystem file in VSCode. (/EduBot/src/xbot/edubot/main/subsystems/drive/DriveSubsystem.java)
+Open up the DriveSubsystem file in VSCode. (<code>src/main/java/competition/subsystems/drive/DriveSubsystem.java</code>)
 
-It has two major sections. The first is where we declare what "things" this Subsystem is in control of. In this case, the Subsystem is responsible for a distance sensor, a heading sensor, and four motors (referred to as XCANTalon):
+It has two major sections. The first is where we declare what "things" this Subsystem is in control of. In this case, the Subsystem is responsible for two motors (referred to as XCANTalon):
 
 <pre>
-	public MockDistanceSensor distanceSensor;
-	public MockHeadingSensor gyro;
-
 	public XCANTalon frontLeft;
         public XCANTalon frontRight;
-        public XCANTalon rearLeft;
-        public XCANTalon rearRight;
 </pre>
 
 The second is the "constructor", where the Subsystem actually takes ownership of ports on the robot:
 
 <pre>
-	@Inject
-	public DriveSubsystem(WPIFactory factory) {
-		// instantiate speed controllers and sensors here, save them as class members
-	        distanceSensor = new MockDistanceSensor();
-                gyro = new MockHeadingSensor();
-        
-                frontLeft = factory.createCANTalon(1);
-                rearLeft = factory.createCANTalon(3);
-                frontRight = factory.createCANTalon(2);
-                rearRight = factory.createCANTalon(4);
-	}
+    @Inject
+    public DriveSubsystem(CommonLibFactory factory, ElectricalContract electricalContract) {
+        log.info("Creating DriveSubsystem");
+        // instantiate speed controllers and sensors here, save them as class members
+
+        this.frontLeft = factory
+                .createCANTalon(new CANTalonInfo(1, true, FeedbackDevice.CTRE_MagEncoder_Absolute, true, simulatedEncoderFactor));
+        this.frontRight = factory
+                .createCANTalon(new CANTalonInfo(2, true, FeedbackDevice.CTRE_MagEncoder_Absolute, true, simulatedEncoderFactor));
+
+        frontLeft.createTelemetryProperties(this.getPrefix(), "frontLeft");
+        frontRight.createTelemetryProperties(this.getPrefix(), "frontRight");
+
+        this.register();
+    }
 </pre>
 
 The robot has a certain number of physical ports, and we can attach one motor to each. In the paint diagram above, you can see that the robot's front left motor is plugged into port #1. In the code, the frontLeft XCANTalon is assigned to factory.createCANTalon(1). This is not a coincidence. =]
 
 === TankDriveWithJoysticksCommand ===
-Open up the TankDriveWithJoysticksCommand file in VSCode. ( /EduBot/src/xbot/edubot/subsystems/drive/commands/TankDriveWithJoysticksCommand.java)
+Open up the TankDriveWithJoysticksCommand file in VSCode. (<code>src/main/java/competitions/subsystems/drive/commands/TankDriveWithJoysticksCommand.java</code>)
 
 It has three major sections.
 * What this Command has access to.
@@ -81,8 +80,8 @@ It has three major sections.
     @Inject
     public TankDriveWithJoysticksCommand(DriveSubsystem driveSubsystem, OperatorInterface oi) {
         drive = driveSubsystem;
-        operate = oi;
-        this.requires(drive);
+        operatorInterface = oi;
+        this.addRequirements(drive);
     }
 </pre>
 
@@ -92,11 +91,11 @@ This Command knows about two entities:
 
 ==== What this Command will do the first time it is called ====
 <pre>
-	@Override
-	public void initialize() {
-              // This code is run one time, right when the command is started.
-		
-	}
+    @Override
+    public void initialize() {
+        // This code is run one time, right when the command is started.
+        // You don't need to write any code here for this exercise.
+    }
 </pre>
 
 Right now, this is empty - so when this Command is called for the first time, it will just do nothing.
@@ -113,7 +112,7 @@ Right now, this is empty - so when this Command is called for the first time, it
 Execute: what the robot does 20 times a second until it is told to stop. Eventually you will fill this in with the logic that translates user input (via joysticks and buttons) into instructions for the DriveSubsystem.
 
 === TankDriveTest ===
-Open up the TankDriveTest file in VSCode. (/EduBot/src/tests/xbot/edubot/TankDriveTest.java)
+Open up the TankDriveTest file in VSCode. (<code>src/test/java/competition/subsystems/drive/TankDriveTest.java</code>)
 
 This file contains a few simple tests of your code. It will send inputs into the TankDriveWithJosticksCommand (by manipulating fake joysticks) and call Initialize and Execute. Then it will read the output of the fake motors in the DriveSubsystem to see if they are moving in the expected way.
 
