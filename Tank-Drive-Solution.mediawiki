@@ -1,61 +1,54 @@
 
 === DriveSubsystem ===
 <pre>
-package xbot.edubot.subsystems.drive;
+package competition.subsystems.drive;
 
-import xbot.common.controls.*;
-import xbot.common.controls.actuators.XSpeedController;
-import xbot.common.controls.sensors.DistanceSensor;
-import xbot.common.injection.wpi_factories.WPIFactory;
-import xbot.edubot.rotation.MockHeadingSensor;
-
+import com.ctre.phoenix.motorcontrol.FeedbackDevice;
 import com.google.inject.Inject;
 import com.google.inject.Singleton;
 
-import edu.wpi.first.wpilibj.MockDistanceSensor;
-import edu.wpi.first.wpilibj.SpeedController;
+import competition.electrical_contract.ElectricalContract;
+import xbot.common.command.BaseSubsystem;
+import xbot.common.controls.actuators.XCANTalon;
+import xbot.common.injection.wpi_factories.CommonLibFactory;
+import xbot.common.injection.electrical_contract.CANTalonInfo;
 
 @Singleton
-public class DriveSubsystem {
+public class DriveSubsystem extends BaseSubsystem {
 
-	public MockDistanceSensor distanceSensor;
-	public MockHeadingSensor gyro;
-	
-	XSpeedController frontLeft;
-	XSpeedController frontRight;
-	XSpeedController rearLeft;
-	XSpeedController rearRight;
-		
-	@Inject
-	public DriveSubsystem(WPIFactory factory) {
-		// instantiate speed controllers and sensors here, save them as class members
-		distanceSensor = new MockDistanceSensor();
-		gyro = new MockHeadingSensor();
-		
-		frontLeft = factory.createCANTalon(1);
-		rearLeft = factory.createCANTalon(3);
-		frontRight = factory.createCANTalon(2);
-		rearRight = factory.createCANTalon(4);
-	}
-	
-	public void tankDrive(double leftPower, double rightPower) {
-		// You'll need to take these power values and assign them to all of the motors. As
-		// an example, here is some code that has the frontLeft motor to spin according to
-		// the value of leftPower:
+    public final XCANTalon frontLeft;
+    public final XCANTalon frontRight;
 
-                // the motors that control each track need to both move in the same direction
+    private final double simulatedEncoderFactor = 256.0 * 39.3701; //256 "ticks" per meter, and ~39 inches in a meter
 
-                // left Track motors
-		frontLeft.simpleSet(leftPower);
-		rearLeft.simpleSet(leftPower);
-	        
+    @Inject
+    public DriveSubsystem(CommonLibFactory factory, ElectricalContract electricalContract) {
+        log.info("Creating DriveSubsystem");
+        // instantiate speed controllers and sensors here, save them as class members
 
-                // right Track motors
-                frontRight.simpleSet(rightPower);
-		rearRight.simpleSet(rightPower);
-	}
+        this.frontLeft = factory
+                .createCANTalon(new CANTalonInfo(1, true, FeedbackDevice.CTRE_MagEncoder_Absolute, true, simulatedEncoderFactor));
+        this.frontRight = factory
+                .createCANTalon(new CANTalonInfo(2, true, FeedbackDevice.CTRE_MagEncoder_Absolute, true, simulatedEncoderFactor));
+
+        frontLeft.createTelemetryProperties(this.getPrefix(), "frontLeft");
+        frontRight.createTelemetryProperties(this.getPrefix(), "frontRight");
+
+        this.register();
+    }
+
+    public void tankDrive(double leftPower, double rightPower) {
+        frontRight.simpleSet(rightPower);
+        frontLeft.simpleSet(leftPower);
+    }
+    
+    @Override
+    public void periodic() {
+        super.periodic();
+        frontLeft.updateTelemetryProperties();
+        frontRight.updateTelemetryProperties();
+    }
 }
-
 </pre>
 
 
@@ -63,44 +56,51 @@ public class DriveSubsystem {
 
 === TankDriveWithJoysticksCommand ===
 <pre>
-package xbot.edubot.subsystems.drive.commands;
+package competition.subsystems.drive.commands;
 
 import com.google.inject.Inject;
 
 import xbot.common.command.BaseCommand;
-import xbot.edubot.operator_interface.OperatorInterface;
-import xbot.edubot.subsystems.drive.DriveSubsystem;
+import competition.operator_interface.OperatorInterface;
+import competition.subsystems.drive.DriveSubsystem;
+
+//This first exercise is mostly completed for you. Take your time to read through it,
+// review all the comments, and then complete it by adding in a bit more code of your own.
 
 public class TankDriveWithJoysticksCommand extends BaseCommand {
 
-	DriveSubsystem drive;
-	OperatorInterface operate;
-	
-	@Inject
-	public TankDriveWithJoysticksCommand(DriveSubsystem driveSubsystem, OperatorInterface oi) {
-		drive = driveSubsystem;
-		operate = oi;
-                this.requires(drive);
-	}
-	
-	@Override
-	public void initialize() {
-		// This code is run one time, right when the command is started.
-		// You don't need to write any code here for this exercise.
-	}
+    DriveSubsystem drive;
+    OperatorInterface operatorInterface;
 
-	@Override
-	public void execute() {
-		// You need to get values from the joysticks and pass them into the motors. Here's how to get 
-		// how far the left joystick's Y-axis is pushed:
-		
-		double leftValue = operate.gamepad.getLeftVector().y;
-		double rightValue = operate.gamepad.getRightVector().y;
-		
-		drive.tankDrive(leftValue, rightValue);
-		
-	}
+    @Inject
+    public TankDriveWithJoysticksCommand(DriveSubsystem driveSubsystem, OperatorInterface oi) {
+        drive = driveSubsystem;
+        operatorInterface = oi;
+        this.addRequirements(drive);
+    }
+
+    @Override
+    public void initialize() {
+        // This code is run one time, right when the command is started.
+        // You don't need to write any code here for this exercise.
+    }
+
+    @Override
+    public void execute() {
+        // You need to get values from the joysticks and pass them into the motors.
+
+        // Get values from the joysticks:
+        // Here's how to get how far the left joystick's Y-axis is pushed:
+        double leftValue = operatorInterface.gamepad.getLeftVector().y;
+        double rightValue = operatorInterface.gamepad.getRightVector().y;
+        // You'll need to get how far the RIGHT joystick's Y-axis is pushed as well.
+
+        // Pass values into the DriveSubsystem so it can control motors:
+        // right now, this just sends the left power to the left part of the drive.
+        // You'll
+        // need to give it a right power as well.
+        drive.tankDrive(leftValue, rightValue);
+    }
 
 }
-
 </pre>
