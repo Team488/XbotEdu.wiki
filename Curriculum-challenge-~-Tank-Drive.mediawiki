@@ -26,8 +26,6 @@ There's one more important robot part that isn't really a part of the robot at a
 
 The OperatorInterface contains objects that represent all those joysticks and buttons and switches and such. If you want the robot to respond to human input, you need to use it in your code.
 
-FIRST also has a great page that explains the Command pattern: https://wpilib.screenstepslive.com/s/3120/m/7952/l/105519-what-is-command-based-programming
-
 == What you'll be doing ==
 There are 3 Java class files that you'll be interacting with:
 * DriveSubsystem, which tells the robot how to actually move.
