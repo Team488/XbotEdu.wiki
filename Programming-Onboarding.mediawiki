@@ -98,6 +98,9 @@ This will open the Competition code. Then, do the following:
 Now you should have all the team's code ready to go.
 
 == Installing Phoenix Tuner == 
+
+'''''Note:''' '''Skip this step''' if you are doing the [[Home|curriculum]]''
+
 * Go to https://docs.ctre-phoenix.com/en/latest/ch05_PrepWorkstation.html#what-to-download-and-why
 * Now download the installer through the link provided
 * Follow the instructions for installation in the section labeled "Workstation Installation"
