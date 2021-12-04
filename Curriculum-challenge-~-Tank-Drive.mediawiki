@@ -8,7 +8,7 @@ For example:
 
 The robot you will be programming will have the following configuration (as viewed from above): 
 
-[[images/Tank-drive2.png]]
+[[images/Tank-drive.png]]
 
 == How do we make robots do things? ==
 
