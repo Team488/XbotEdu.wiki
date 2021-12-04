@@ -10,9 +10,6 @@ The robot you will be programming will have the following configuration (as view
 
 [[images/Tank-drive.png]]
 
-As you can see, there are 4 drive motors (1 per wheel) and they are connected to PWM channels 1-4 as illustrated.
-
-
 == How do we make robots do things? ==
 
 Robots are complicated, involving a lot of work in the Design, Mechanical, Electrical, and Computer aspects of engineering. As part of the programming team, we're responsible for this last part.
