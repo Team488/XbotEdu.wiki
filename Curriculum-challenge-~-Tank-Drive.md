@@ -1,7 +1,9 @@
 
 Your goal is to write a program that will allow you to drive a robot with “Tank drive”, a simple but common drive system. “Tank drive” is when you have a robot you move with 2 joysticks, where the y-axis (vertical) of each joystick controls the left and right side of the robot’s drive motors respectively. This is how big military tanks work (hence the name). 
 
-For example: 
+You can watch a small, two-wheeled example of tank drive [here](https://www.youtube.com/watch?v=i-JHGbDN4GA&ab_channel=PhiEducation).
+
+When using two joysticks to control a tank drive robot: 
 
 * To go forward, push both sticks forward 
 * To turn left, push the left stick backwards and the right stick forward
