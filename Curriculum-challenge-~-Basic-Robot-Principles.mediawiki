@@ -8,7 +8,7 @@ Feel free to modify any of the code or play around - these classes are just mean
 
 == How to actually run tests ==
 
-With the test class open (in our case, AObserveHowCommandsWork.java), click "Run Test"
+With the test class open (in our case, AObserveHowCommandsWork.java), click the green arrow to the left of the test method. (The double green arrow will run all tests in the class; since there is only one test in the class, it's essentially the same as pressing the single arrow.)
 
 note: you may need to wait a minute or two for the "Run Test" command to show up.
 
