@@ -5,7 +5,7 @@
 If you haven't yet, follow the instructions in [[Programming Onboarding|Onboarding]] to install all the required tools you'll need.
 
 === Fork the XbotEdu repository ===
-A fork is a copy of a repository. Forking a repository allows you to freely experiment with changes without affecting the original project. [https://help.github.com/articles/fork-a-repo/ More background on forking].
+A 'fork' is a personal copy of a code repository. Forking a repository allows you to freely experiment with changes without affecting the original project. [https://help.github.com/articles/fork-a-repo/ More background on forking].
 
 # In the browser, navigate to [https://github.com/Team488/XbotEdu XbotEdu]
 # On github in the upper right hand corner click the 'Fork' button (You might have to close the banner first)
