@@ -1,5 +1,5 @@
 
-Your goal is to write a program that will allow you to drive a robot with “Tank drive" (also known as "Differential Drive"), a simple but common drive system. When using a tank drive, the robot driver controls the robot with 2 joysticks, where the y-axis (vertical) of the left and right joysticks control the left and right side of the robot’s drive motors, respectively.
+Your goal is to write a program that will allow you to drive a robot with “Tank drive" (also known as "[https://en.wikipedia.org/wiki/Differential_wheeled_robot Differential Drive]"), a simple but common drive system. When using a tank drive, the robot driver controls the robot with 2 joysticks, where the y-axis (vertical) of the left and right joysticks control the left and right side of the robot’s drive motors, respectively.
 
 You can watch a small, two-wheeled example of tank drive [https://www.youtube.com/watch?v=i-JHGbDN4GA&ab_channel=PhiEducation here].
 
@@ -36,7 +36,7 @@ Let's take a look at these three classes in more detail.
 === DriveSubsystem ===
 Open up the DriveSubsystem file in VSCode. (<code>src/main/java/competition/subsystems/drive/DriveSubsystem.java</code>)
 
-It has two major sections. The first is where we declare what "things" this Subsystem is in control of. In this case, the Subsystem is responsible for two motors (referred to as XCANTalon):
+It has two major sections. The first is where we declare what "things" this Subsystem is in control of. In this case, the Subsystem is responsible for two motors (referred to as XCANTalon because it's a [https://www.vexrobotics.com/217-8080.html Talon] motor controller accessed via [https://en.wikipedia.org/wiki/CAN_bus CAN]):
 
 <pre>
 	public XCANTalon frontLeft;
@@ -156,29 +156,24 @@ Now that we have some new code created, we want to check it into the git reposit
 
 Once you’re ready to test your code on a real robot (and you have access to a real robot), follow these steps:
 
-==== Configure Eclipse with the team number for our robot ====
-
-# Navigate to the WPI lib preferences screen
-## For Windows: Window-&gt;Preferences-&gt;WPILib Preferences
-## For Mac: Windows-&gt;Preferences-&gt;WPILib Preferences
-# Set ‘Team number’ to ‘488’
-# Click ‘Ok’
-
-To deploy the code:
 
 <ol start="0" style="list-style-type: decimal;">
 <li>Make sure the robot is on!</li>
-<li>Connect your laptop to robot wifi: usually ‘488 2012’</li>
-<li>Run ‘FRC driver station’. This should have been installed when you installed the FRC 2015 Update Suite.</li>
-<li>Deploy project using Eclipse by clicking the big play button near the top. If asked, select ‘WPILib Java Deploy’</li>
+<li>Connect your laptop to the robots wifi network: usually ‘488’</li>
+<li>Run ‘FRC driver station’. This should have been installed when you installed the FRC {current year} Update Suite during onboarding.</li>
+<li>Deploy project using VSCode by pressing ctrl-shift-p and typing 'Deploy robot code' into the search bar that appears, select the `WPILib: Deploy Robot Code` option</li>
 <li>Deployment should take less than a minute. Afterwards, the driver station should report that the robot has code on it! Yay!</li></ol>
 
 === Testing tank drive on the real robot ===
 
-# Place robot on top of blocks
-# Enable robot using the Driver Station
-# Place a finger on enter, so that you are able to stop the robot if things goes wrong
+# Place robot on top of blocks (so the wheels aren't touching the ground)
+# Enable robot using the FRC Driver Station
+# Place a finger on enter, so that you are able to stop the robot if things goes wrong (pressing enter while the robot is enabled will immediately disable it)
 # Test driving using joysticks (move each joystick one at a time forward/backwards a little and make sure the all the wheels move as you would expect). It’s very common for certain motors to be backwards from what you expected and you need to adjust the program to handle it.
+
+== Check your understanding ==
+
+With this [https://forms.gle/tYNrzXWd2o1JdSeS8 quick quiz]
 
 == Next Steps ==
 
