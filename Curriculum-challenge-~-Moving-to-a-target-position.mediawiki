@@ -16,14 +16,16 @@ I suggest that you think through the problem yourself for a few minutes and try 
 https://www.youtube.com/watch?v=4Y7zG48uHRo
 
 == Graphical Tests! == 
-
-[[images/Vscode-run-link.png|thumb|Visualizer main() method]]
+[[images/LinearVisualizer.png|thumb|LinearVisualizer running]]
 
 Unlike the earlier challenges, we have a nice visualizer that's easier to read/understand than reading hundreds of log statements.
 
-You can visualize the position of the virtual robot as your code is running using the visualization utility. To run it on VScode, find the <code>main()</code> method in '''LinearTestVisualizer.java''' and above it, click Run. When the window opens, you can use the slider on the right hand side to control the simulation speed.
+You can visualize the position of the virtual robot as your code is running using the visualization utility. To run it on VScode, find the <code>main()</code> method in '''LinearTestVisualizer.java''' and above it, click Run. 
 
-[[images/LinearVisualizer.png|thumb|LinearVisualizer running]]
+[[images/Vscode-run-link.png|thumb|Visualizer main() method]]
+
+When the window opens, you can use the slider on the right hand side to control the simulation speed. The red dot is your target.
+
 
 == Leaderboards ==
 After doing the Position challenge, write down your fastest times here!
