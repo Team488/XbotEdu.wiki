@@ -23,6 +23,8 @@ Unlike the earlier challenges, we have a nice visualizer that's easier to read/u
 
 You can visualize the position of the virtual robot as your code is running using the visualization utility. To run it on VScode, find the <code>main()</code> method in '''LinearTestVisualizer.java''' and above it, click Run. When the window opens, you can use the slider on the right hand side to control the simulation speed.
 
+[[images/LinearVisualizer.png|thumb|LinearVisualizer running]]
+
 == Leaderboards ==
 After doing the Position challenge, write down your fastest times here!
 
