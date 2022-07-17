@@ -40,21 +40,6 @@ To make it easier to work with git, we recommend a graphical program called Smar
 # Finish
 # If asked to create a respository, click cancel. You will clone the project later on Java Robot Curriculum task (Setting your environment)
 
-==Clone repositories==
-
-'''The curriculum has special instructions for downloading a learning project. Skip this step for now if you are a new student/mentor.'''
-
-How to clone: [[Use SmartGit to clone]]
-
-For everybody else, you will want to clone our major repository:
-* https://github.com/Team488/TeamXbot2019
-
-'''''Note:''' If you choose to *not* use SmartGit, then you must run the following after cloning the repository:''
-<pre>
-git submodule init
-git submodule update
-</pre>
-
 ==Installing/Updating to 2022 FRC Update Suite==
 ''It is recommended to uninstall any previous FRC related files according to the instructions''
 
