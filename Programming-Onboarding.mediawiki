@@ -58,7 +58,7 @@ git submodule update
 ==Installing/Updating to 2022 FRC Update Suite==
 ''It is recommended to uninstall any previous FRC related files according to the instructions''
 
-Go here and follow the instructions: http://docs.wpilib.org/en/latest/docs/getting-started/getting-started-frc-control-system/frc-game-tools.html
+Go here and follow the instructions: https://docs.wpilib.org/en/stable/docs/zero-to-robot/step-2/frc-game-tools.html
 
 * When installing the FRC 2022 Update Suite, you'll be prompted to login. Go ahead and create a new account. You can set Organization to team488.
 * Click activate when it asks you to activate the products
