@@ -55,14 +55,14 @@ git submodule init
 git submodule update
 </pre>
 
-==Installing/Updating to 2020 FRC Update Suite==
+==Installing/Updating to 2022 FRC Update Suite==
 ''It is recommended to uninstall any previous FRC related files according to the instructions''
 
 Go here and follow the instructions: http://docs.wpilib.org/en/latest/docs/getting-started/getting-started-frc-control-system/frc-game-tools.html
 
-* When installing the FRC 2019 Update Suite, you'll be prompted to login. Go ahead and create a new account. You can set Organization to team488.
+* When installing the FRC 2022 Update Suite, you'll be prompted to login. Go ahead and create a new account. You can set Organization to team488.
 * Click activate when it asks you to activate the products
-** Visual Development Module 2019 Runtime serial key: ''Get this from a mentor''
+** Visual Development Module 2022 Runtime serial key: ''Get this from a mentor''
 * Update in the National Instruments app when prompted.
 
 == Installing VSCode and support tools ==
