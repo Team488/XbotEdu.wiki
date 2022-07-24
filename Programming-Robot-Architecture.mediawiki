@@ -7,6 +7,7 @@ It roughly works like this:
 * [[Programming-Robot-Architecture#Commands|Commands]] use '''Subsystems''' . One '''Subsystem''' will have many '''Commands''' that use it.
 ** RaiseArmCommand, LowerArmCommand, and StopArmCommand would all use the '''ArmSubsystem'''.
 ** '''Commands''' can use more than one '''Subsystem'''. You could have a RaiseArmAndDriveForwardCommand.
+** '''Commands''' are often triggered by humans pushing joystick/gamepad buttons.
 * The '''Scheduler''' runs Commands on the robot, and handles conflicts. It decides what happens when somebody tries to run RaiseArmCommand and LowerArmCommand at the same time.
 
 
@@ -22,6 +23,9 @@ For example, imagine a robot that has 2 motors on it (1 per side). All code that
 
 ===Commands===
 
+====Starting commands ====
+On the real robot, commands are often started by a human pushing a joystick button. For example the operator might push a button to run the intake to suck balls into the robot. They can also be manually started by calling `.schedule()` on the command (which you will see in the tests sometimes).
+
 ====Requires ====
 Requires is the way to ensure that only 1 command is telling motors/mechanisms what to do at any given time. For example if you had a command called DriveForward and another one called StopDrive you wouldn't want them both running at the same time or they would fight over the motors and bad things would happen.
 
@@ -33,6 +37,8 @@ A Subsystem can optionally have 1 default command specified. This command will b
 Default Commands for Subsystems are specified in the <code>SubsystemDefaultCommandMap</code> class. A default Command must require the Subsystem is it default for.
 
 ===Virtual Subsystems===
+
+TODO populate this
 
 == How tos ==
 * [[Programming: How to create a new subsystem | How to create a new subsystem]]
