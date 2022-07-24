@@ -145,7 +145,7 @@ Now that we have some new code created, we want to check it into the git reposit
 
 # Open ‘SmartGit’
 # Click on ‘Git flow’ on the top bar
-# If this is the first time you’ve done so, it will ask you to configure it, just hit okay to accept the defaults and then press the ‘Git flow’ button again
+# If this is the first time you’ve done so, it will ask you to configure it, change "master" to "main" and then hit okay to accept the other defaults. Then press the ‘Git flow’ button again
 # This will create a new ‘feature’ which is a branch for you to work on that won’t affect anyone else. Name your feature something useful like ‘Tankdrive’
 # Click ‘Commit’ on the top bar and write a message about the files you’re checking in. Something like “initial checkin of tankbot project”.
 # Once your message is typed, click ‘Commit and push’. This will push up the new branch you created to the main github repository so you could ‘pull’ the changes back down on another machine.
