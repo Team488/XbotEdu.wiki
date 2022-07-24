@@ -36,6 +36,10 @@ A Subsystem can optionally have 1 default command specified. This command will b
 
 Default Commands for Subsystems are specified in the <code>SubsystemDefaultCommandMap</code> class. A default Command must require the Subsystem is it default for.
 
+==== Operator Command Map ====
+ 
+TODO populate this
+
 ===Virtual Subsystems===
 
 TODO populate this
