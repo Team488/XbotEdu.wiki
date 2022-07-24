@@ -31,6 +31,16 @@ git submodule update
 # File -&gt; Open Folder...
 # Navigate to your XbotEdu repository location (By default, might be Documents/Github/XbotEdu) and open it
 
+=== Build the project once ===
+
+This will setup some files that are needed for running the code in later steps.
+
+# In VSCode
+# Press ctrl-shift-p to bring up the command menu
+# Search for 'gradle' and select `WPILib: Run a command in Gradle`
+# In the next text box that appears, type `build` and press enter
+# Let it run for a few minutes until completed (there will be test failures, that's expected)
+
 == Next Steps ==
 
 Continue with the next challenge: [[ Curriculum challenge ~ Basic Robot Principles ]]
