@@ -41,7 +41,7 @@ The goal is to write a command that will rotate the robot 90 degrees to the left
 Now that you have your basic 90 degree turn working, we're going to expand upon that with a more complicated command that will rotate the robot to an arbitrary heading, starting from any arbitrary heading - and do it as fast as possible!
 
 * Command: /EduBot/src/xbot.edubot.subsystems.drive.commands/DriveToOrientationCommand.java
-* Unit test: /EduBot/tests/xbot.edubot.rotation/GoToOrientationCommandTest.java
+* Unit test: /EduBot/tests/xbot.edubot.rotation/GoToOrientationTest.java
 
 Now you should be able to get all tests in this class to pass, since you have both TurnLeft90DegreesCommand and DriveToOrientationCommand written.
 
