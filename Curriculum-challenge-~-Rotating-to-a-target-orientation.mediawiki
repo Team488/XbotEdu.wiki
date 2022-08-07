@@ -21,7 +21,7 @@ You can visualize the rotation of the virtual robot as your code is running usin
 
 Note - your robot may not necessarily start at 0 degrees! =]
 
-== Turning 90 degrees ==
+== Part1: Turning 90 degrees ==
 
 The goal is to write a command that will rotate the robot 90 degrees to the left as quickly as possible, and then end.
 
@@ -36,9 +36,9 @@ The goal is to write a command that will rotate the robot 90 degrees to the left
 
 '''Real World''': A real robots absolute heading is not known with absolute certainty and the value relative to the field degrades with time.
 
-== Driving to an arbitrary orientation ==
+== Part 2: Turning to an arbitrary orientation ==
 
-The goal is to write a command that will rotate the robot to an arbitrary heading, starting from any arbitrary heading - and do it as fast as possible!
+Now that you have your basic 90 degree turn working, we're going to expand upon that with a more complicated command that will rotate the robot to an arbitrary heading, starting from any arbitrary heading - and do it as fast as possible!
 
 * Command: /EduBot/src/xbot.edubot.subsystems.drive.commands/DriveToOrientationCommand.java
 * Unit test: /EduBot/tests/xbot.edubot.rotation/GoToOrientationCommandTest.java
