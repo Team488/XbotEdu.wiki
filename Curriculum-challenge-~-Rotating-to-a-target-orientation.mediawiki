@@ -40,6 +40,8 @@ The goal is to write a command that will rotate the robot 90 degrees to the left
 
 Now that you have your basic 90 degree turn working, we're going to expand upon that with a more complicated command that will rotate the robot to an arbitrary heading, starting from any arbitrary heading - and do it as fast as possible!
 
+This will involve handling some trickier cases with respect to angles around a circle.
+
 * Command: /EduBot/src/xbot.edubot.subsystems.drive.commands/DriveToOrientationCommand.java
 * Unit test: /EduBot/tests/xbot.edubot.rotation/GoToOrientationTest.java
 
