@@ -44,3 +44,10 @@ Now that you have your basic 90 degree turn working, we're going to expand upon 
 * Unit test: /EduBot/tests/xbot.edubot.rotation/GoToOrientationCommandTest.java
 
 Now you should be able to get all tests in this class to pass, since you have both TurnLeft90DegreesCommand and DriveToOrientationCommand written.
+
+
+== Next Steps ==
+
+Congratulations on making it this far! You now know a lot of the concepts you need to program a basic robot.
+
+Next we'll level up your current code solutions using some powerful library features the team has built up: [[Curriculum-challenge-~-Upgrading-Using-the-SeriouslyCommonLib|Upgrading with the Seriously Common Lib]]
