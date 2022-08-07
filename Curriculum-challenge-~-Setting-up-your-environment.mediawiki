@@ -25,9 +25,9 @@ git submodule init
 git submodule update
 </pre>
 
-=== Open the Edu projects in VSCode ===
+=== Open the Edu projects in the WPILib version of VSCode ===
 
-# Open VSCode
+# Open the application '2022 WPILib VS Code' that we installed during the onboarding steps.
 # File -&gt; Open Folder...
 # Navigate to your XbotEdu repository location (By default, might be Documents/Github/XbotEdu) and open it
 
