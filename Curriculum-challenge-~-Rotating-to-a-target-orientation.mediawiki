@@ -1,7 +1,11 @@
-== How Orientation Works ==
+In this challenge we're going to rotate the robot to a target orientation. This is a very common thing we need to do autonomously during competition, for example to point at a goal to shoot balls into it.
+
+== Our orientation system ==
 Read this to understand how we define rotation: [[Rotation and Position ~ Robot Coordinate Conventions]]
 
-== Use Graphical Tests! == 
+You'll need to know this to complete this challenge.
+
+== Graphical Tests == 
 
 [[images/Rotation-visualizer.png]]
 
