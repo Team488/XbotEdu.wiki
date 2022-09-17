@@ -26,6 +26,16 @@ public class CarFactory {
     // .. create all other car parts ..
     return new Car(frontLeftWheel, frontRightWheel, rearLeftWheel, rearRightWheel, ...);
   }
+
+  // We can even have factory methods that create different kinds of cars
+  public static Car createSillyCar() {
+    Wheel frontLeftWheel = new SquareWheel();
+    Wheel frontRightWheel = new SquareWheel();
+    Wheel rearLeftWheel = new SquareWheel();
+    Wheel rearRightWheel = new SquareWheel();
+    // .. create all other car parts ..
+    return new Car(frontLeftWheel, frontRightWheel, rearLeftWheel, rearRightWheel, ...);
+  }
 }
 </pre>
 
@@ -33,7 +43,7 @@ Now I can create a car anywhere I need it just by asking the Factory for one!
 
 <pre>
 Car myCar = CarFactory.create();
-Car myOtherCar = CarFactory.create();
+Car mySillyCar = CarFactory.createSillyCar();
 </pre>
 
 == How does this apply to my robot code? ==
