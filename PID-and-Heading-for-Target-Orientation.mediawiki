@@ -40,10 +40,10 @@ It turns out this whole rotation thing is something we do a lot, so we even have
     HeadingModule headingModule;
     
     @Inject
-    public DriveToOrientationCommand(DriveSubsystem driveSubsystem, CommonLibFactory clf, PIDFactory pf) {
+    public DriveToOrientationCommand(DriveSubsystem driveSubsystem, HeadingModuleFactory headingModuleFactory, PIDManagerFactory pidManagerFactory) {
         this.drive = driveSubsystem;
-        pid = pf.createPIDManager("Rotate");
-        headingModule = clf.createHeadingModule(pid);
+        pid = pidManagerFactory.create("Rotate");
+        headingModule = headingModuleFactory.create(pid);
     }
 </pre>
 
