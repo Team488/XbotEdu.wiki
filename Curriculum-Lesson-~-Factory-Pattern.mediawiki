@@ -20,6 +20,9 @@ What if we could hide all of this logic to create a Car in a reusable Factory? I
 public class CarFactory {
   public static Car create() {
     Wheel frontLeftWheel = new Wheel();
+    Wheel frontRightWheel = new Wheel();
+    Wheel rearLeftWheel = new Wheel();
+    Wheel rearRightWheel = new Wheel();
     // .. create all other car parts ..
     return new Car(frontLeftWheel, frontRightWheel, rearLeftWheel, rearRightWheel, ...);
   }
@@ -30,6 +33,7 @@ Now I can create a car anywhere I need it just by asking the Factory for one!
 
 <pre>
 Car myCar = CarFactory.create();
+Car myOtherCar = CarFactory.create();
 </pre>
 
 == How does this apply to my robot code? ==
