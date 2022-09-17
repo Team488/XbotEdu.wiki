@@ -42,3 +42,5 @@ When writing code for a robot, we often need to talk to motor controllers, senso
 * HeadingModuleFactory
 * XCANSparkMaxFactory
 * ... and dozens of others
+
+All of these built-in factories take advantage of Dependency Injection, which you can read about in the [[Curriculum lesson ~ The Power of Injection | next section]].
