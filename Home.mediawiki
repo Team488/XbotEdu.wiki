@@ -16,6 +16,7 @@ Tackle these in order:
 # [[ Curriculum challenge ~ Altering Tank Drive| Altering Tank Drive]]
 # [[ Curriculum challenge ~ Moving to a target position| Moving to a target position]]
 # [[ Curriculum challenge ~ Rotating to a target orientation| Rotating to a target orientation]]
+# [[ Curriculum Lesson ~ Factory Pattern | Factories ]]
 # [[ Curriculum lesson ~ The Power of Injection | The Power of Injection]]
 # [[ Curriculum challenge ~ Upgrading Using the SeriouslyCommonLib | Upgrading Using the SeriouslyCommonLib]]
 # [[ Curriculum challenge ~ Running XbotEDU on a Real Robot | Running XbotEDU on a Real Robot]]
