@@ -6,16 +6,16 @@ Rather than rewrite that code over and over, we have a highly-tested and reliabl
 
 == Setting up the PIDManager ==
 
-To get it, we will get a PIDFactory, and we'll use that to create a PIDManager, which is what we actually will use in your class (ask a mentor if you want an explanation for this two-step process). Let's modify the DriveToPositionCommand as follows:
+To get it, we will get a PIDManagerFactory, and we'll use that to create a PIDManager, which is what we actually will use in your class (ask a mentor if you want an explanation for this two-step process). Let's modify the DriveToPositionCommand as follows:
 
  <nowiki>
     DriveSubsystem drive;
     PIDManager pid;
     
     @Inject
-    public DriveToPositionCommand(DriveSubsystem driveSubsystem, PIDFactory pf){
+    public DriveToPositionCommand(DriveSubsystem driveSubsystem, PIDManagerFactory pidManagerFactory){
         this.drive = driveSubsystem;
-        this.pid = pf.createPIDManager("DriveToPoint");
+        this.pid = pidManagerFactory.create("DriveToPoint");
     }
  </nowiki>
 
@@ -23,9 +23,9 @@ We can also tell the PIDManager what the acceptable "finishing conditions" are:
 
  <nowiki>
     @Inject
-    public DriveToPositionCommand(DriveSubsystem driveSubsystem, PIDFactory pf){
+    public DriveToPositionCommand(DriveSubsystem driveSubsystem, PIDManagerFactory pidManagerFactory){
         this.drive = driveSubsystem;
-        this.pid = pf.createPIDManager("DriveToPoint");
+        this.pid = pidManagerFactory.create("DriveToPoint");
 
         pid.setEnableErrorThreshold(true); // Turn on distance checking
         pid.setErrorThreshold(0.1);
@@ -38,9 +38,9 @@ Let's also give it some P and D values - though you should have better values fr
 
  <nowiki>
     @Inject
-    public DriveToPositionCommand(DriveSubsystem driveSubsystem, PIDFactory pf){
+    public DriveToPositionCommand(DriveSubsystem driveSubsystem, PIDManagerFactory pidManagerFactory){
         this.drive = driveSubsystem;
-        this.pid = pf.createPIDManager("DriveToPoint");
+        this.pid = pidManagerFactory.createPIDManager("DriveToPoint");
 
         pid.setEnableErrorThreshold(true); // Turn on distance checking
         pid.setErrorThreshold(0.1);
