@@ -38,6 +38,7 @@ To make it easier to work with git, we recommend a graphical program called Smar
 # Select use SmartGit/Hg as SSH client
 # Select File Manager
 # Finish
+# Connect SmartGit to your github.com account so you can download and upload your code, follow these instruction: https://docs.syntevo.com/SmartGit/Latest/GitHub-integration.html
 # If asked to create a respository, click cancel. You will clone the project later on Java Robot Curriculum task (Setting your environment)
 
 ==Installing/Updating to 2022 FRC Update Suite==
