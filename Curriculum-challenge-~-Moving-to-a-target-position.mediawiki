@@ -60,9 +60,6 @@ After doing the Position challenge, write down your fastest times here!
 |Jeremy Huang
 |16
 |-
-|Jian Fu Chen
-|16
-|-
 |John Li
 |15
 |-
@@ -83,6 +80,9 @@ After doing the Position challenge, write down your fastest times here!
 |-
 |Winston Bullen
 |15
+|-
+|Jian Fu Chen
+|14
 |-
 |}
 
