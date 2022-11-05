@@ -56,6 +56,7 @@ Go here and follow the instructions: https://docs.wpilib.org/en/stable/docs/zero
 
 Go here: https://docs.wpilib.org/en/latest/docs/getting-started/getting-started-frc-control-system/wpilib-setup.html
 # Follow the '''WPILib Installation Guide''' steps.
+# The documentation directs you to GitHub, to the v2022.4.1 version of WPILib. Instead download the [https://github.com/wpilibsuite/allwpilib/releases/tag/v2023.1.1-beta-3 latest pre-release] version. (v2023.1.1-beta-3 as of the last update.)
 # When in [https://github.com/wpilibsuite/allwpilib/releases GitHub] to download your appropriate installers, scroll down until you reach "assets" and choose your appropriate installer. Continue following the Instructions.   
 # Download and run the WPILibInstaller, it will prompt you to select All Users or Current User, select either.
 # There will be checkboxes signaling whether or not you have the required files. If greyed out and checked it means it is installed, otherwise the installer will install what you need.
