@@ -30,9 +30,9 @@ The goal is to write a command that will rotate the robot 90 degrees to the left
 * Visualizer Test: \EduBot\src\test\java\xbot\edubot\rotation\RotationTestVisualizer.java
 
 
-'''Hint''': You will need to use the <code>getCurrentHeading().getValue()</code> in the <code>PoseSubystem</code> to figure out where you are pointing.
+'''Hint''': You will need to use the <code>getCurrentHeading().getDegrees()</code> in the <code>PoseSubystem</code> to figure out where you are pointing.
 
-'''Hint''': The <code>pose.getCurrentHeading().getValue()</code> is relative to the field and returns a value from -180 to 180 degrees.
+'''Hint''': The <code>pose.getCurrentHeading().getDegrees()</code> is relative to the field and returns a value from -180 to 180 degrees.
 
 '''Real World''': A real robots absolute heading is not known with absolute certainty and the value relative to the field degrades with time.
 
