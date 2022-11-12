@@ -26,7 +26,7 @@ We can also tell the PIDManager what the acceptable "finishing conditions" are:
     public DriveToPositionCommand(DriveSubsystem driveSubsystem, PIDManagerFactory pidManagerFactory){
         this.drive = driveSubsystem;
         this.pid = pidManagerFactory.create("DriveToPoint");
-
+        
         pid.setEnableErrorThreshold(true); // Turn on distance checking
         pid.setErrorThreshold(0.1);
         pid.setEnableDerivativeThreshold(true); // Turn on speed checking
@@ -41,12 +41,12 @@ Let's also give it some P and D values - though you should have better values fr
     public DriveToPositionCommand(DriveSubsystem driveSubsystem, PIDManagerFactory pidManagerFactory){
         this.drive = driveSubsystem;
         this.pid = pidManagerFactory.createPIDManager("DriveToPoint");
-
+        
         pid.setEnableErrorThreshold(true); // Turn on distance checking
         pid.setErrorThreshold(0.1);
         pid.setEnableDerivativeThreshold(true); // Turn on speed checking
         pid.setDerivativeThreshold(0.1);
-
+        
         // manually adjust these values to adjust the action
         pid.setP(0.5);
         pid.setD(2);
