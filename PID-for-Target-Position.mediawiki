@@ -10,11 +10,13 @@ To get it, we will get a PIDManagerFactory, and we'll use that to create a PIDMa
 
  <nowiki>
     DriveSubsystem drive;
+    PoseSubsystem pose;
     PIDManager pid;
     
     @Inject
-    public DriveToPositionCommand(DriveSubsystem driveSubsystem, PIDManagerFactory pidManagerFactory){
+    public DriveToPositionCommand(DriveSubsystem driveSubsystem, PoseSubsystem pose, PIDManagerFactory pidManagerFactory){
         this.drive = driveSubsystem;
+        this.pose = pose;
         this.pid = pidManagerFactory.create("DriveToPoint");
     }
  </nowiki>
@@ -23,8 +25,9 @@ We can also tell the PIDManager what the acceptable "finishing conditions" are:
 
  <nowiki>
     @Inject
-    public DriveToPositionCommand(DriveSubsystem driveSubsystem, PIDManagerFactory pidManagerFactory){
+    public DriveToPositionCommand(DriveSubsystem driveSubsystem, PoseSubsystem pose, PIDManagerFactory pidManagerFactory){
         this.drive = driveSubsystem;
+        this.pose = pose;
         this.pid = pidManagerFactory.create("DriveToPoint");
         
         pid.setEnableErrorThreshold(true); // Turn on distance checking
@@ -38,8 +41,9 @@ Let's also give it some P and D values - though you should have better values fr
 
  <nowiki>
     @Inject
-    public DriveToPositionCommand(DriveSubsystem driveSubsystem, PIDManagerFactory pidManagerFactory){
+    public DriveToPositionCommand(DriveSubsystem driveSubsystem, PoseSubsystem pose, PIDManagerFactory pidManagerFactory){
         this.drive = driveSubsystem;
+        this.pose = pose;
         this.pid = pidManagerFactory.createPIDManager("DriveToPoint");
         
         pid.setEnableErrorThreshold(true); // Turn on distance checking
