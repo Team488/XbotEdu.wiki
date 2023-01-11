@@ -41,14 +41,14 @@ To make it easier to work with git, we recommend a graphical program called Smar
 # Connect SmartGit to your github.com account so you can download and upload your code, follow these instruction: https://docs.syntevo.com/SmartGit/Latest/GitHub-integration.html
 # If asked to create a respository, click cancel. You will clone the project later on Java Robot Curriculum task (Setting your environment)
 
-==Installing/Updating to 2022 FRC Update Suite==
+==Installing/Updating to 2023 FRC Update Suite==
 ''It is recommended to uninstall any previous FRC related files according to the instructions''
 
 Go here and follow the instructions: https://docs.wpilib.org/en/stable/docs/zero-to-robot/step-2/frc-game-tools.html
 
-* When installing the FRC 2022 Update Suite, you'll be prompted to login. Go ahead and create a new account. You can set Organization to team488.
+* When installing the FRC 2023 Update Suite, you'll be prompted to login. Go ahead and create a new account. You can set Organization to team488.
 * Click activate when it asks you to activate the products
-** Visual Development Module 2022 Runtime serial key: ''Get this from a mentor''
+** Visual Development Module 2023 Runtime serial key: ''Get this from a mentor''
 * Update in the National Instruments app when prompted.
 
 == Installing VSCode and support tools ==
@@ -56,7 +56,6 @@ Go here and follow the instructions: https://docs.wpilib.org/en/stable/docs/zero
 
 Go here: https://docs.wpilib.org/en/latest/docs/getting-started/getting-started-frc-control-system/wpilib-setup.html
 # Follow the '''WPILib Installation Guide''' steps.
-# The documentation directs you to GitHub, to the v2022.4.1 version of WPILib. Instead download the [https://github.com/wpilibsuite/allwpilib/releases/tag/v2023.1.1-beta-3 latest pre-release] version. (v2023.1.1-beta-3 as of the last update.)
 # When in [https://github.com/wpilibsuite/allwpilib/releases GitHub] to download your appropriate installers, scroll down until you reach "assets" and choose your appropriate installer. Continue following the Instructions.   
 # Download and run the WPILibInstaller, it will prompt you to select All Users or Current User, select either.
 # There will be checkboxes signaling whether or not you have the required files. If greyed out and checked it means it is installed, otherwise the installer will install what you need.
