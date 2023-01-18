@@ -6,14 +6,14 @@ Creating the PID is much the same as in [[PID for Target Position]], so I'll lea
 
 What's new is the challenge around "circular math" relating to the heading: knowing that, for example, the shortest difference between 179 and -179 degrees is just 2 degrees.
 
-As you can imagine, we've had to deal with this before, and our solution is the ContiguousDouble, a class that can be given a number as well as a maximum and minimum value for that number. As a special case relating to robot rotation, we also have the ContiguousHeading, where the max/min are already set for you to 180 and -180.
+As you can imagine, we've had to deal with this before, and our solution is the ContiguousDouble, a class that can be given a number as well as a maximum and minimum value for that number. As a special case relating to robot rotation, we also have the Rotation2d, where the max/min are already set for you to 180 and -180.
 
 It's used as follows:
 
 <pre>
     @Override
     public void execute() {
-        ContiguousHeading currentHeading = new ContiguousHeading(drive.gyro.getYaw());
+        Rotation2d currentHeading = new Rotation2d(drive.gyro.getYaw());
         double difference = currentHeading.difference(goal);
 </pre>
 
