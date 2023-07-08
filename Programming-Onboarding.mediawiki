@@ -27,6 +27,8 @@ Note that seattleschools.org email addresses don't seem to allow you to join our
 =Software Install=
 If you're borrowing a laptop from the team it might already have some of the required software on it, ask someone to help you figure out what's missing.
 
+A quick sanity check is look for a program called `2023 WPILib VS Code`, if it's there you're probably good for this year.
+
 ==Install GitHub Desktop==
 
 # Go to https://desktop.github.com/ and click the "Download for Windows" button.
