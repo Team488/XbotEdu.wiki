@@ -25,21 +25,11 @@ Asana is our light-weight task tracking system. We use it to keep track of what'
 =Software Install=
 If you're borrowing a laptop from the team it might already have some of the required software on it, ask someone to help you figure out what's missing.
 
-==Install smart git==
+==Install GitHub Desktop==
 
-To make it easier to work with git, we recommend a graphical program called Smart Git:
-
-# http://www.syntevo.com/smartgithg/download
-# Select SmartGit download
-# Save the file to your computer
-## Don't try to run the installer from inside the zip folder! On many machines this will delay for 2-5 minutes due to some odd interaction with virus scanners. Instead, unzip the folder first, then run the setup file.
-# Open SmartGit once it's installed
-# '''Select non-commercial license'''!!!! If you do this wrong, it's a huge pain to fix later.
-# Select use SmartGit/Hg as SSH client
-# Select File Manager
-# Finish
-# Connect SmartGit to your github.com account so you can download and upload your code, follow these instruction: https://docs.syntevo.com/SmartGit/Latest/GitHub-integration.html
-# If asked to create a respository, click cancel. You will clone the project later on Java Robot Curriculum task (Setting your environment)
+# Go to https://desktop.github.com/ and click the "Download for Windows" button.
+# Run the installer. It won't ask any questions. It will open GitHub Desktop when it's done.
+# Click "Sign in to Github.com" and sign in with your account.
 
 ==Installing/Updating to 2023 FRC Update Suite==
 ''It is recommended to uninstall any previous FRC related files according to the instructions''
