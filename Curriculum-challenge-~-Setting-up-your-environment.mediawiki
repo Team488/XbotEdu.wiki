@@ -2,7 +2,9 @@
 
 === Onboarding ===
 
-If you haven't yet, follow the instructions in [[Programming Onboarding|Onboarding]] to install all the required tools you'll need.
+If you just want to do the curriculum, follow the instructions in: [[Edu Onboarding|OnboardingEdu]]
+
+Or if you need to setup for in-season robot programming, follow the instructions in [[Full Programming Onboarding|Onboarding]] to install all the required tools you'll need.
 
 === Fork the XbotEdu repository ===
 A 'fork' is a personal copy of a code repository. Forking a repository allows you to freely experiment with changes without affecting the original project. [https://help.github.com/articles/fork-a-repo/ More background on forking].
