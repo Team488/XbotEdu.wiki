@@ -26,6 +26,7 @@ git submodule update
 
 === Open the Edu projects in the WPILib version of VSCode ===
 
+# Download and install the JDK (Java Development Kit) from the [https://www.oracle.com/java/technologies/javase/jdk11-archive-downloads.html Oracle Website]. 
 # Open the application '2023 WPILib VS Code' that we installed during the onboarding steps.
 # File -&gt; Open Folder...
 # Navigate to your XbotEdu repository location (By default, might be Documents/Github/XbotEdu) and open it
