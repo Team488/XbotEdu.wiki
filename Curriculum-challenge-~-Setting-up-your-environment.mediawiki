@@ -2,7 +2,7 @@
 
 === Onboarding ===
 
-If you just want to do the curriculum, follow the instructions in: [[EduOnboarding|Edu Onboarding]]
+If you just want to do the curriculum, follow the instructions in: [[Edu Onboarding|Edu Onboarding]]
 
 Or if you need to setup for in-season robot programming, follow the instructions in [[Programming Onboarding|Full Programming Onboarding]] to install all the required tools you'll need.
 
