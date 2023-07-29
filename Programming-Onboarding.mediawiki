@@ -59,4 +59,5 @@ Go here: https://docs.wpilib.org/en/latest/docs/getting-started/getting-started-
 # Go into the Extensions tab by either clicking the square icon ''(see example on the right)'' on the left ribbon, or by pressing CTRL+SHIFT+X. [[images/Vscode-extensions-icon.png|thumb]]
 # Enter <code>vscjava.vscode-java-test</code> into the search box, and select Java Test Runner.
 # Click on the "Install" button.
+# After Installing, you may move onto the next step
 
