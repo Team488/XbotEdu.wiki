@@ -35,6 +35,7 @@ git submodule update
 This will setup some files that are needed for running the code in later steps.
 
 # In VSCode
+# if you get prompted to update the project, select no
 # Press ctrl-shift-p to bring up the command menu
 # Search for 'gradle' and select `WPILib: Run a command in Gradle`
 # In the next text box that appears, type `build` and press enter
