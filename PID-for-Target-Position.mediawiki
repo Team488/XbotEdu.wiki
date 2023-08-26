@@ -97,25 +97,6 @@ There's all sorts of features the PIDManager brings to the table that we haven't
 
 And most importantly, there are 15+ tests that run against the PIDManager every time the robot code is built, making sure that this critical piece of code is in great shape; you'll still need to test your class's overall logic, but you can feel confident that the PIDManager is behaving well.
 
-== Fixing the test cases ==
-
-You'll notice that by following these instructions, your tests don't compile anymore. That's because we added a parameter to <tt>DriveToPositionCommand</tt>'s constructor and your tests are all calling <tt>new DriveToPositionCommand</tt> directly with the old parameters, which don't work anymore. We can fix this by updating the tests to use dependency injection!
-
-In the main robot code, we didn't need to update any references to <tt>DriveToPositionCommand</tt> because the robot framework is already set up for dependency injection. Our tests need a little bit more work though. If we want to be able to create our command using dependency injection, we need to write a little bit of glue code.
-
-Find the <tt>CompetitionTestComponent</tt> class. This class is what the unit tests use for dependency injection. You can add a method to this class to expose the <tt>DriveToPositionCommand</tt>:
-
- <nowiki>
-    public abstract DriveToPositionCommand getDriveToPosititonCommand();
- </nowiki>
-
-Our dependency injection framework uses this as an instruction to create a method that finds everything the <tt>DriveToPositionCommand</tt> needs automatically.
-With this helper added, you can update the broken tests to create command instances using dependency injection:
-
-Replace instances of <tt>new DriveToPositionCommand(...)</tt> with <tt>this.getInjectorComponent().getDriveToPosititonCommand()</tt> in the tests. <tt>getInjectorComponent()</tt> is available from any test, and you can use it to ask for anything you define in the <tt>CompetitionTestComponent</tt>.
-
-Why would you want to make a change like this? Now that you're using injection, you could change the constructor on <tt>DriveToPositionCommand</tt> to add any new dependencies you want, and you won't have to update your tests or anything else that depends on it!
-
 Go ahead and run the LinearTestVisualizer to make sure everything works, and once you're ready, let's move on to the next lesson and upgrade rotation.
 
 '''note''': TurnLeft90DegreesCommand can be extended from the more general case DriveToOrientationCommand
