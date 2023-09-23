@@ -24,22 +24,14 @@ git submodule init
 git submodule update
 </pre>
 
-=== Open the Edu projects in the WPILib version of VSCode ===
+=== Open the Edu projects in IntelliJ ===
 
-# Open the application '2023 WPILib VS Code' that we installed during the onboarding steps.
-# File -&gt; Open Folder...
-# Navigate to your XbotEdu repository location (By default, might be Documents/Github/XbotEdu) and open it
-
-=== Build the project once ===
-
-This will setup some files that are needed for running the code in later steps.
-
-# In VSCode
-# if you get prompted to update the project, select no
-# Press ctrl-shift-p to bring up the command menu
-# Search for 'gradle' and select `WPILib: Run a command in Gradle`
-# In the next text box that appears, type `build` and press enter
-# Let it run for a few minutes until completed (there will be test failures, that's expected)
+# Open the application 'IntelliJ IDEA Community Edition' that we installed during the onboarding steps.
+# Click Open from the Projects tab.
+# Navigate to your XbotEdu repository location (by default, might be in Documents/GitHub/XbotEdu) and open it.
+# If prompted, you want to open the project as a Gradle project, not an Eclipse project.
+# If prompted, trust the project.
+# The project will automatically start buildling.
 
 == Next Steps ==
 
