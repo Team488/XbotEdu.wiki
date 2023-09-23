@@ -34,7 +34,7 @@ There are 3 Java class files that you'll be interacting with:
 Let's take a look at these three classes in more detail.
 
 === DriveSubsystem ===
-Open up the DriveSubsystem file in VSCode. (<code>src/main/java/competition/subsystems/drive/DriveSubsystem.java</code>)
+Open up the DriveSubsystem file in IntelliJ. (<code>src/main/java/competition/subsystems/drive/DriveSubsystem.java</code>)
 
 It has two major sections. The first is where we declare what "things" this Subsystem is in control of. In this case, the Subsystem is responsible for two motors (referred to as XCANTalon because it's a [https://www.vexrobotics.com/217-8080.html Talon] motor controller accessed via [https://en.wikipedia.org/wiki/CAN_bus CAN]):
 
@@ -47,14 +47,14 @@ The second is the "constructor", where the Subsystem actually takes ownership of
 
 <pre>
     @Inject
-    public DriveSubsystem(CommonLibFactory factory, ElectricalContract electricalContract) {
+    public DriveSubsystem(XCANTalonFactory talonFactory, ElectricalContract electricalContract) {
         log.info("Creating DriveSubsystem");
         // instantiate speed controllers and sensors here, save them as class members
 
-        this.frontLeft = factory
-                .createCANTalon(new CANTalonInfo(1, true, FeedbackDevice.CTRE_MagEncoder_Absolute, true, simulatedEncoderFactor));
-        this.frontRight = factory
-                .createCANTalon(new CANTalonInfo(2, true, FeedbackDevice.CTRE_MagEncoder_Absolute, true, simulatedEncoderFactor));
+        this.frontLeft = talonFactory
+                .create(new CANTalonInfo(1, true, FeedbackDevice.CTRE_MagEncoder_Absolute, false, simulatedEncoderFactor));
+        this.frontRight = talonFactory
+                .create(new CANTalonInfo(2, true, FeedbackDevice.CTRE_MagEncoder_Absolute, false, simulatedEncoderFactor));
 
         frontLeft.createTelemetryProperties(this.getPrefix(), "frontLeft");
         frontRight.createTelemetryProperties(this.getPrefix(), "frontRight");
@@ -63,7 +63,7 @@ The second is the "constructor", where the Subsystem actually takes ownership of
     }
 </pre>
 
-The robot has a certain number of physical ports, and we can attach one motor to each. In the paint diagram above, you can see that the robot's front left motor is plugged into port #1. In the code, the frontLeft XCANTalon is assigned to factory.createCANTalon(1). This is not a coincidence. =]
+The robot has a certain number of physical ports, and we can attach one motor to each. In the paint diagram above, you can see that the robot's front left motor is plugged into port #1. In the code, the frontLeft XCANTalon is assigned to <code>talonFactory.create(new CANTalonInfo(1, ...))</code>. This is not a coincidence. =]
 
 === TankDriveWithJoysticksCommand ===
 Open up the TankDriveWithJoysticksCommand file in VSCode. (<code>src/main/java/competitions/subsystems/drive/commands/TankDriveWithJoysticksCommand.java</code>)
@@ -111,16 +111,16 @@ Right now, this is empty - so when this Command is called for the first time, it
 Execute: what the robot does 20 times a second until it is told to stop. Eventually you will fill this in with the logic that translates user input (via joysticks and buttons) into instructions for the DriveSubsystem.
 
 === TankDriveTest ===
-Open up the TankDriveTest file in VSCode. (<code>src/test/java/competition/subsystems/drive/TankDriveTest.java</code>)
+Open up the TankDriveTest file in IntelliJ. (<code>src/test/java/competition/subsystems/drive/TankDriveTest.java</code>)
 
 This file contains a few simple tests of your code. It will send inputs into the TankDriveWithJosticksCommand (by manipulating fake joysticks) and call Initialize and Execute. Then it will read the output of the fake motors in the DriveSubsystem to see if they are moving in the expected way.
 
 You won't need to modify any of the code in here, but you should know how to run the tests. There are a number of ways to do that, but any easy way is as follows:
 * Have the file open.
-*There will be a "Run Test"/"Debug Test" above public void, click "Run Test"
-*If output hasn't popped up, press CTRL ~ and click the Output tab, and click on "Tasks" on the far right and select Java Test Runner
+* There will be an icon to the left of <code>public void</code> with a green arrow. Click it and select Run Test from the menu.
+* If the output hasn't popped up, click the icon that looks like a Play button in the left rail of IntelliJ.
 
-[[images/Tank_drive.png|700px]]
+[[https://github.com/Team488/XbotEdu/assets/3144757/b5f574d4-0f90-44ad-adad-fb3739020c13.png]]
 
 These tests will not pass initially. It is your job to modify TankDriveWithJoysticksCommand and DriveSubsystem to make the tests pass.
 
@@ -143,13 +143,11 @@ The TankDriveWithJoysticksCommand needs to get values from the human and then te
 
 Now that we have some new code created, we want to check it into the git repository and push it up to the central server. This way, if you ever use a different laptop you can keep working on the same code! Or if you make a mistake you can go back in time to a previous version of the code.
 
-# Open ‘SmartGit’
-# Click on ‘Git flow’ on the top bar
-# If this is the first time you’ve done so, it will ask you to configure it, change "master" to "main" and then hit okay to accept the other defaults.
-# Press the ‘Git flow’ button again.
-# This will create a new ‘feature’ which is a branch for you to work on that won’t affect anyone else. Name your feature something useful like ‘Tankdrive’
-# Click the 'Local' menu up top and select ‘Commit’ and write a message about the files you’re checking in. Something like “initial checkin of tankbot project”.
-# Once your message is typed, click ‘Commit and push’. This will push up the new branch you created to the main github repository so you could ‘pull’ the changes back down on another machine.
+# Open 'GitHub Desktop'
+# Click on 'Branch' on the top bar and 'New Branch...'
+# This will create a new branch for you to work on that won’t affect anyone else. Name your branch something useful like 'tankdrive'
+# In the rail on the left, enter a commit message. Give a useful message such as 'Initial changes to Tank Drive.'
+# Once your message is typed, click 'Commit to {branch name}' and then 'Publish Branch' from the main section of the window. This will push up the new branch you created to the main github repository so you could 'pull' the changes back down on another machine.
 
 == Extra Learning ==
 
@@ -161,8 +159,8 @@ Once you’re ready to test your code on a real robot (and you have access to a 
 <ol start="0" style="list-style-type: decimal;">
 <li>Make sure the robot is on!</li>
 <li>Connect your laptop to the robots wifi network: usually ‘488’</li>
-<li>Run ‘FRC driver station’. This should have been installed when you installed the FRC {current year} Update Suite during onboarding.</li>
-<li>Deploy project using VSCode by pressing ctrl-shift-p and typing 'Deploy robot code' into the search bar that appears, select the `WPILib: Deploy Robot Code` option</li>
+<li>Run 'FRC driver station'. This should have been installed when you installed the FRC {current year} Update Suite during onboarding (if you did the full onboarding).</li>
+<li>Deploy project using IntelliJ by pressing ctrl-shift-p and typing 'Build &amp; Deploy Robot' into the search bar that appears, select the 'Build & Deploy Robot' option</li>
 <li>Deployment should take less than a minute. Afterwards, the driver station should report that the robot has code on it! Yay!</li></ol>
 
 === Testing tank drive on the real robot ===
