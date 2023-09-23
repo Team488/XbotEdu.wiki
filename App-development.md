@@ -1,4 +1,6 @@
-The Xbot App team primarily uses React and Javascript to make applications for the team like the [Scouting app](https://team488.github.io/ScoutingWebapp/) or Slack bots.
+# Webapps with React/JS
+
+The Xbot App team primarily uses React and Javascript to make applications for the team like the [Scouting app](https://team488.github.io/ScoutingWebapp/).
 
 These are very popular tools for making apps and learning them can both enable you to build cool projects in the short-run and set you up for getting paid real money in a job if you want to later.
 
