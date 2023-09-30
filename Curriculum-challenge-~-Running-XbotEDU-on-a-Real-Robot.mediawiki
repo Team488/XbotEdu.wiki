@@ -1,6 +1,8 @@
 = Overview =
 Time to actually get some code onto a robot computer (a RoboRIO) instead of just running it on your laptop. By the end of this, you will know how to deploy code onto the Robox and potentially even one of our older competition robots!
 
+If you only did the minimal computer setup at the start of the curriculum, you may need to install the FRC Update Suite from [[Programming-Onboarding|Full Programming Onboarding]]. Check if you have '''FRC Driver Station''' installed - if you don't have it, you will need to install the FRC Update Suite.
+
 = The Robox = 
 The Robox is a "robot-in-a-box" that we built a few years ago and have been using for all sorts of testing ever since.
 # Get the Robox from the electronics closet (and/or find somebody who knows where the electronics closet is and what the Robox looks like)
