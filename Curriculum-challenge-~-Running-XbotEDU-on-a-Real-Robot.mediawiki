@@ -26,23 +26,41 @@ It's time to put some code on an actual RoboRIO, instead of just running tests o
 
 # Fork https://github.com/Team488/FRCRobotTemplate
 # Clone your fork onto your computer
-# Open the project in VS Code
+# Open the project in IntelliJ
 
 == Getting a DriveSubsystem working ==
-The FRCRobotTemplate already has a DriveSubsystem.java, but it just has guesses for which ports are being used. In the version I'm looking at now, it's using ports 34, 35, 21, and 20. 
+The FRCRobotTemplate already has a DriveSubsystem.java, and it references the ElectricalContract class to determine which devices are being used.
 
 <pre>
     @Inject
-    public DriveSubsystem(CommonLibFactory factory, XPropertyManager propManager) {
+    public DriveSubsystem(XCANTalonFactory talonFactory, XPropertyManager propManager, ElectricalContract contract, PIDManagerFactory pf) {
         log.info("Creating DriveSubsystem");
 
-        this.leftMaster = factory.createCANTalon(34);
-        this.leftFollower = factory.createCANTalon(35);
-        this.rightMaster = factory.createCANTalon(21);
-        this.rightFollower = factory.createCANTalon(20);
+        this.leftLeader = talonFactory.create(contract.getLeftLeader());
+        this.rightLeader = talonFactory.create(contract.getRightLeader());
+
+        positionPid = pf.create(getPrefix() + "PositionPID");
+        rotationPid = pf.create(getPrefix() + "RotationPID");
+    }
 </pre>
 
-Your target, whether it's the Robox or a real robot, will likely have different numbers. If you're using the Robox, the numbers are labeled directly on the speed controllers. Choose any 4 speed controllers and use their numbers instead of the default ones.
+On our robots, we typically have multiple implementations of the ElectricalContract. You can think of each copy of the ElectricalContract as a mapping for a specific robot. As an example, you might have a real robot chassis with one device mapping, but the Robox might have different mappings.
+
+In this bot, CompetitionContract is the contract that is used when you deploy to a robot or the Robox. The default contract assumes that there are motors on channels 1 and 2.
+
+<pre>
+    @Override
+    public CANTalonInfo getLeftLeader() {
+        return new CANTalonInfo(1, true, FeedbackDevice.CTRE_MagEncoder_Absolute, true, simulationScalingValue);
+    }
+
+    @Override
+    public CANTalonInfo getRightLeader() {
+        return new CANTalonInfo(2, true, FeedbackDevice.CTRE_MagEncoder_Absolute, true, simulationScalingValue);
+    }
+</pre>
+ 
+Your target, whether it's the Robox or a real robot, will likely have different numbers. If you're using the Robox, the numbers are labeled directly on the speed controllers. Choose any 2 speed controllers and use their numbers instead of the default ones.
 
 == Getting a command ready ==
 The FRCRobotTemplate already has a TankDriveWithJoysticksCommand.java. It assumes one gamepad - if you have more or different controllers, you may need to modify code here.
@@ -53,7 +71,7 @@ This command is also considered the default command (check SubsystemDefaultComma
 
 == Deploying code to the robot ==
 
-Press CTRL+SHIFT+P. Type "wpilib: deploy robot code".
+At the top of the IntelliJ window, from the build target selector, select "Build & Deploy Robot".
 Wait for the process to complete. Your output window should look something like this:
 <pre>
 BUILD SUCCESSFUL in 19s
