@@ -20,9 +20,9 @@ https://www.youtube.com/watch?v=4Y7zG48uHRo
 
 Unlike the earlier challenges, we have a nice visualizer that's easier to read/understand than reading hundreds of log statements. With this tool you can visualize the position of the virtual robot as your code is running. The blue dot is where your robot is and the red dot is your target.
 
-To run it on VScode, find the <code>main()</code> method in '''LinearTestVisualizer.java''' and above it, click Run. 
+To run it on IntelliJ, find the run target selector at the top of the window and select LinearTestVisualizer. Click the green Run arrow next to the drop-down menu.
 
-[[images/Vscode-run-link.png|thumb|Visualizer main() method]]
+[[https://github.com/Team488/XbotEdu/assets/3144757/5d8e5528-1c78-4ad9-b730-d6be5f96eff2.png|400px]]
 
 When the window opens, you can use the slider on the right hand side to control the simulation speed.
 
