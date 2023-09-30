@@ -11,7 +11,7 @@ You'll need to know this to complete this challenge.
 
 Like the previous challenge, we have a nice visualizer that's easier to read/understand than reading hundreds of log statements.
 
-You can visualize the rotation of the virtual robot as your code is running using the visualization utility. To run it on VScode, find the "launch the application" comment and below it, click Run. When the window opens, select the test you are working on to start the simulation.
+You can visualize the rotation of the virtual robot as your code is running using the visualization utility. To run it on IntelliJ, find the "RotationTestVisuallizer" run configuration at the top of the window, and run it. When the window opens, select the test you are working on to start the simulation.
 
 * The yellow line represents your robot's current orientation (initial position, and will remain yellow if the robot isn't moving. It will turn into a black line when the robot starts moving)
 * The black line represents your robot's current orientation
