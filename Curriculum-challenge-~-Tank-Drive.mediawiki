@@ -111,7 +111,7 @@ Right now, this is empty - so when this Command is called for the first time, it
 Execute: what the robot does 20 times a second until it is told to stop. Eventually you will fill this in with the logic that translates user input (via joysticks and buttons) into instructions for the DriveSubsystem.
 
 === TankDriveTest ===
-Open up the TankDriveTest file in IntelliJ. (<code>src/test/java/competition/subsystems/drive/TankDriveTest.java</code>)
+Open up the TankDriveTest file in IntelliJ. (<code>src/test/java/competition/subsystems.drive/TankDriveTest.java</code>)
 
 This file contains a few simple tests of your code. It will send inputs into the TankDriveWithJosticksCommand (by manipulating fake joysticks) and call Initialize and Execute. Then it will read the output of the fake motors in the DriveSubsystem to see if they are moving in the expected way.
 
