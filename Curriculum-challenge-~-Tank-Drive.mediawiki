@@ -66,7 +66,7 @@ The second is the "constructor", where the Subsystem actually takes ownership of
 The robot has a certain number of physical ports, and we can attach one motor to each. In the paint diagram above, you can see that the robot's front left motor is plugged into port #1. In the code, the frontLeft XCANTalon is assigned to <code>talonFactory.create(new CANTalonInfo(1, ...))</code>. This is not a coincidence.
 
 === TankDriveWithJoysticksCommand ===
-Open up the TankDriveWithJoysticksCommand file in VSCode. (<code>src/main/java/competitions/subsystems/drive/commands/TankDriveWithJoysticksCommand.java</code>)
+Open up the TankDriveWithJoysticksCommand file in IntelliJ: (<code>src/main/java/competitions/subsystems/drive/commands/TankDriveWithJoysticksCommand.java</code>)
 
 It has three major sections.
 * What this Command has access to.
