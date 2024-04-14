@@ -2,8 +2,8 @@ Here we have an autonomous mode for the robot that requires it to drive forward 
 
 This will be one of the first challenges that require you to write a slightly more complicated command!
 
-* Command: /EduBot/src/xbot/edubot/subsystems/drive/commands/DriveToPositionCommand.java
-* Unit test: /EduBot/tests/xbot/edubot/DriveToPositionCommandTest.java
+* Command:   /XbotEdu/src/main/java/competition/subsystems/drive/commands/DriveToPositionCommand.java
+* Unit test: /XbotEdu/src/test/java/xbot.edubot/linear/commands/DriveToPositionCommandTest.java
 
 In order to get the current distance that your robot has traveled you can do <code>pose.getPosition()</code> using the distanceSensor on the <code>PoseSubsystem</code>. This sensor starts at 0 at the beginning of the match and will track how far the robot has moved forwards/backwards in total.
 
