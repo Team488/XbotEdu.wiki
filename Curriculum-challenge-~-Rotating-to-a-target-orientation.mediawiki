@@ -25,9 +25,9 @@ Note - your robot may not necessarily start at 0 degrees! =]
 
 The goal is to write a command that will rotate the robot 90 degrees to the left as quickly as possible, and then end.
 
-* Command: /EduBot/src/xbot.edubot.subsystems.drive.commands/TurnLeft90DegreesCommand.java
-* Unit test: /EduBot/tests/xbot.edubot.rotation/TurnLeft90DegreesCommand.java
-* Visualizer Test: \EduBot\src\test\java\xbot\edubot\rotation\RotationTestVisualizer.java
+* Command: \XbotEdu\src\main\java\competition\subsystems\drive\commands\TurnLeft90DegreesCommand.java
+* Unit test: \XbotEdu\test\java\xbot\edubot\rotation\TurnLeft90DegreesCommand.java
+* Visualizer Test: \XbotEdu\test\java\xbot\edubot\rotation\RotationTestVisualizer.java
 
 
 '''Hint''': You will need to use the <code>getCurrentHeading().getDegrees()</code> in the <code>PoseSubystem</code> to figure out where you are pointing.
