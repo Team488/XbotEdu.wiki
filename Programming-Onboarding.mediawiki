@@ -65,7 +65,7 @@ Go here: https://docs.wpilib.org/en/latest/docs/getting-started/getting-started-
 # Go [https://www.jetbrains.com/idea/download/download-thanks.html?platform=windows&code=IIC here] to download the IntelliJ Community installer if you're on Windows. If you're not on Windows, find the IntelliJ Community installer [https://www.jetbrains.com/idea/download here].
 # Run the installer. The default settings in the installer should work fine.
 # Launch IntelliJ Community.
-# Find the plugins tab in IntelliJ settings and install the following plugins: FRC, CheckStyle-IDEA, VSCode Keymap (optional, but recommended).
+# Find the plugins tab and install the following plugins: FRC, CheckStyle-IDEA, VSCode Keymap (optional, but recommended).
 # Restart IntelliJ.
 # From the Welcome screen on the Projects tab, find the link to Configure FRC Team Number. Enter 488 in the dialog box and save the team number.
 # From the Welcome screen, on the Customize tab, select VSCode under Keymap (optional, but recommended).
