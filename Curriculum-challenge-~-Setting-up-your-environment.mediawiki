@@ -31,7 +31,7 @@ git submodule update
 # Navigate to your XbotEdu repository location (by default, might be in Documents/GitHub/XbotEdu) and open it.
 # If prompted, you want to open the project as a Gradle project, not an Eclipse project.
 # If prompted, trust the project.
-# The project will automatically start buildling.
+# The project will automatically start building.
 
 == Next Steps ==
 
