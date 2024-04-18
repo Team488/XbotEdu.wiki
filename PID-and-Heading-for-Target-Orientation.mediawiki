@@ -2,6 +2,8 @@ In this lesson, you'll upgrade the DriveToOrientationCommandand from [[Curriculu
 
 Instantiating the PID is the same as in [[PID for Target Position]], so that's the first step: Implement then test.
 
+Hint: Remember that PID method first calculates the differece (error) between the goal and current the current position. So, you'll need to redo your execute function so that the PID loop drives toward 0 error.
+
 == Dealing with Circles - ContiguousHeading ==
 
 What's new is the challenge around "circular math" relating to the heading: knowing that, for example, the shortest difference between 179 and -179 degrees is just 2 degrees.
