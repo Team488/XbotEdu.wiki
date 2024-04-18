@@ -1,6 +1,6 @@
-Now it's time to upgrade the DriveToOrientationCommandand from [[Curriculum challenge ~ Rotating to a target orientation]].
+In this lesson, you'll upgrade the DriveToOrientationCommandand from [[Curriculum challenge ~ Rotating to a target orientation]].
 
-Creating the PID is much the same as in [[PID for Target Position]], so I'll leave you to figure out how to implement that here.
+Instantiating the PID is the same as in [[PID for Target Position]], so that's the first step: Implement then test.
 
 == Dealing with Circles - ContiguousHeading ==
 
