@@ -74,7 +74,7 @@ Now to use this thing! Do something like the code below (it may be slightly diff
  <nowiki>
     @Override
     public void execute() {
-        double currentPosition = drive.getPosition();
+        double currentPosition = pid.getPosition();
         double power = pid.calculate(goal, currentPosition);
         drive.tankDrive(power, power);
     }
