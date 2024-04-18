@@ -100,3 +100,5 @@ And most importantly, there are 15+ tests that run against the PIDManager every 
 Go ahead and run the LinearTestVisualizer to make sure everything works, and once you're ready, let's move on to the next lesson and upgrade rotation.
 
 '''note''': TurnLeft90DegreesCommand can be extended from the more general case DriveToOrientationCommand
+
+# [[PID and Heading for Target Orientation]]
