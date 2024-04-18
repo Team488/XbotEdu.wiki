@@ -56,3 +56,5 @@ It turns out this whole rotation thing is something we do a lot, so we even have
 </pre>
 
 Note - this code may not work in the visualizer, as in the Edu Project we did some things differently compared to the real robot.
+
+Next: Curriculum-challenge-~-Upgrading-Using-the-SeriouslyCommonLib
