@@ -2,7 +2,7 @@ In this lesson, you'll upgrade the DriveToOrientationCommandand from [[Curriculu
 
 Instantiating the PID is the same as in [[PID for Target Position]], so that's the first step: Implement then test.
 
-Hint: Remember that the PID method first calculates the differece (error) between the goal and current the current position. So, you'll need to redo your execute function so that the PID loop drives toward 0 error.
+Hint: Remember that the PID method first calculates the differece (error) between the goal and current position. So, you'll need to redo your execute function so that the PID loop drives toward 0 error. 
 
 == Dealing with Circles - ContiguousHeading ==
 
