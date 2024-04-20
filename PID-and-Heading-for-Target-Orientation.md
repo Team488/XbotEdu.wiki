@@ -4,7 +4,7 @@ Instantiating the PID is the same as in [[PID for Target Position]], so that's t
 
 Hint: Remember that the PID method first calculates the differece (error) between the goal and current position. So, you'll need to redo your execute function so that the PID loop drives toward 0 error. 
 
-== Dealing with Circles - ContiguousHeading ==
+## Dealing with Circles - ContiguousHeading 
 
 What's new is the challenge around "circular math" relating to the heading: knowing that, for example, the shortest difference between 179 and -179 degrees is just 2 degrees.
 
@@ -40,7 +40,7 @@ We're transforming the raw heading value into a ContiguousHeading, and then havi
 
 Take whichever approach makes more sense to you. Or...
 
-== HeadingModule ==
+## HeadingModule
 
 It turns out this whole rotation thing is something we do a lot, so we even have something for this!
 
