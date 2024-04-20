@@ -1,4 +1,7 @@
 = Overview =
+
+Wifi IP =  10.4.88.2
+USB IP = 172.22.11.2
 Time to actually get some code onto a robot computer (a RoboRIO) instead of just running it on your laptop. By the end of this, you will know how to deploy code onto the Robox and potentially even one of our older competition robots!
 
 If you only did the minimal computer setup at the start of the curriculum, you may need to install the FRC Update Suite from [[Programming-Onboarding|Full Programming Onboarding]]. Check if you have '''FRC Driver Station''' installed - if you don't have it, you will need to install the FRC Update Suite.
