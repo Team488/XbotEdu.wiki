@@ -27,7 +27,7 @@ Note that seattleschools.org email addresses don't seem to allow you to join our
 =Software Install=
 If you're borrowing a laptop from the team it might already have some of the required software on it, ask someone to help you figure out what's missing.
 
-A quick sanity check is look for a program called `2023 WPILib VS Code`, if it's there you're probably good for this year.
+A quick sanity check is look for a program called `2024 WPILib VS Code`, if it's there you're probably good for this year.
 
 ==Install GitHub Desktop==
 
@@ -35,14 +35,14 @@ A quick sanity check is look for a program called `2023 WPILib VS Code`, if it's
 # Run the installer. It won't ask any questions. It will open GitHub Desktop when it's done.
 # Click "Sign in to Github.com" and sign in with your account.
 
-==Installing/Updating to 2023 FRC Update Suite==
+==Installing/Updating to 2024 FRC Update Suite==
 ''It is recommended to uninstall any previous FRC related files according to the instructions''
 
 Go here and follow the instructions: https://docs.wpilib.org/en/stable/docs/zero-to-robot/step-2/frc-game-tools.html
 
-* When installing the FRC 2023 Update Suite, you'll be prompted to login. Go ahead and create a new account. You can set Organization to team488.
+* When installing the FRC 2024 Update Suite, you'll be prompted to login. Go ahead and create a new account. You can set Organization to team488.
 * Click activate when it asks you to activate the products
-** Visual Development Module 2023 Runtime serial key: ''Get this from a mentor''
+** Visual Development Module 2024 Runtime serial key: ''Get this from a mentor''
 * Update in the National Instruments app when prompted.
 
 == Installing VSCode and support tools ==
