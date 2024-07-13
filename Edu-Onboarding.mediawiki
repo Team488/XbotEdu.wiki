@@ -18,7 +18,7 @@ Slack is kind of a modern IRC chat tool and we use it as our primary communicati
 https://xbot.slack.com/
 
 =Maybe stop here=
-If you are using a shared team laptop, it's possible this software is already set up on it and you don't need to do it again. The quick test is see if there's a program called "2023 WPILib VS Code" on the computer or not. If it's there skip the rest of this page.
+If you are using a shared team laptop, it's possible this software is already set up on it and you don't need to do it again. The quick test is see if there's a program called "2024 WPILib VS Code" on the computer or not. If it's there skip the rest of this page.
 
 ==Install GitHub Desktop==
 
