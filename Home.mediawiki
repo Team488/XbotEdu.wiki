@@ -35,6 +35,8 @@ Now that you've put code onto a robot, we can take what you've learned in the be
 
 === Advanced ===
 
+[[ Curriculum challenge ~ Advanced Swerve challenges | Swerve Drive challenges ]] 
+
 == Making improvements ==
 
 This curriculum is meant to be a living program that continues to improve/evolve over time. If you run into problems in the challenge descriptions here in the wiki or in the actual code/unit tests please let us know (or better yet, jump in and fix it if you're able).
