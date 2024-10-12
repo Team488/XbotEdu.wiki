@@ -13,5 +13,5 @@ SwerveDriveSubsystem:
 
 You can check on your progress using AdvantageScope, when the robot code is run in Simulation mode.
 * Create a "Swerve" tab and drag AdvantageKit/RealOutputs/SwerveDriveSubsystem/CurrentSwerveState into the Red state, and AdvantageKit/RealOutputs/SwerveDriveSubsystem/DesiredSwerveStates into the Blue state.
- * Note that DesiredSwerveStates won't appear until you enable the robot and ensure that the `move()` method is called at least once.
+    * Note that DesiredSwerveStates won't appear until you enable the robot and ensure that the `move()` method is called at least once.
 * Create an Odometry or 3D Field tab and drag  AdvantageKit/RealOutputs/PoseSubsystem/Location into Poses or 2D Poses, respectively.
