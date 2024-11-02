@@ -8,7 +8,7 @@ Rather than rewrite that code over and over, we have a highly-tested and reliabl
 
 To get it, we will get a PIDManagerFactory, and we'll use that to create a PIDManager, which is what we actually will use in your class (ask a mentor if you want an explanation for this two-step process). Let's modify the DriveToPositionCommand as follows:
 
- <nowiki>
+```java
     DriveSubsystem drive;
     PoseSubsystem pose;
     PIDManager pid;
@@ -19,11 +19,11 @@ To get it, we will get a PIDManagerFactory, and we'll use that to create a PIDMa
         this.pose = pose;
         this.pid = pidManagerFactory.create("DriveToPoint");
     }
- </nowiki>
+```
 
 We can also tell the PIDManager what the acceptable "finishing conditions" are:
 
- <nowiki>
+```java
     @Inject
     public DriveToPositionCommand(DriveSubsystem driveSubsystem, PoseSubsystem pose, PIDManagerFactory pidManagerFactory){
         this.drive = driveSubsystem;
@@ -35,11 +35,11 @@ We can also tell the PIDManager what the acceptable "finishing conditions" are:
         pid.setEnableDerivativeThreshold(true); // Turn on speed checking
         pid.setDerivativeThreshold(0.1);
     }
- </nowiki>
+```
 
 Let's also give it some P and D values - though you should have better values from your own testing rather than the ones I picked out of a hat here:
 
- <nowiki>
+```java
     @Inject
     public DriveToPositionCommand(DriveSubsystem driveSubsystem, PoseSubsystem pose, PIDManagerFactory pidManagerFactory){
         this.drive = driveSubsystem;
@@ -65,29 +65,29 @@ Finally, the PIDManager holds onto some information that needs to be reset each 
         // If you have some one-time setup, do it here.
         pid.reset();
     }
- </nowiki>
+```
 
 == Using the PIDManager to get to our target ==
 
 Now to use this thing! Do something like the code below (it may be slightly different depending on how you wrote your DriveSubsystem):
 
- <nowiki>
+```java
     @Override
     public void execute() {
         double currentPosition = pid.getPosition();
         double power = pid.calculate(goal, currentPosition);
         drive.tankDrive(power, power);
     }
- </nowiki>
+```
 
 Our execute() is so short now! And we can do something similar for isFinished():
 
- <nowiki>
+```java
     @Override
     public boolean isFinished() {
         return pid.isOnTarget();
     }
- </nowiki>
+```
 
 All that positional error checking, and speed checking, are just done automatically for you as long as you've enabled them and set some thresholds, which we did in our constructor. What a time savings!
 
