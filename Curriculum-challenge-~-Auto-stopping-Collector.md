@@ -24,6 +24,14 @@ It should have a `XCANSparkMax` motor inside of it that you can make go forward,
 
 # Create intake, outake and stop Commands
 
+Map intake/outtake to reasonable buttons on the gamepad.
+
+Make stop the default command for your new subsystem so the motor will stop when no buttons are pressed.
+
 # Test what you've done so far on the 2023 robot
 
 # Update intake logic so it doesn't pop cubes
+
+You can read the velocity that the motor is turning. Using this, we can try to detect if we're trying to intake but the motor isn't actually turning very fast anymore (because a cube is stuck in it). Once we've detected that, we can send a weaker power to the motors to keep the cube in the intake but not pop it!
+
+When this is working, you should be able to run your intake command on the real robot
