@@ -34,4 +34,4 @@ Make stop the default command for your new subsystem so the motor will stop when
 
 You can read the velocity that the motor is turning. Using this, we can try to detect if we're trying to intake but the motor isn't actually turning very fast anymore (because a cube is stuck in it). Once we've detected that, we can send a weaker power to the motors to keep the cube in the intake but not pop it!
 
-When this is working, you should be able to run your intake command on the real robot
+When this is working, you should be able to run your intake command on the real robot and try feeding it a cube and verify the motor stops once the cube is acquired.
