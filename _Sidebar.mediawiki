@@ -11,3 +11,4 @@
 ** [[ Curriculum lesson ~ Dependency Injection with Dagger | Dependency Injection with Dagger ]]
 ** [[ Curriculum challenge ~ Upgrading Using the SeriouslyCommonLib | Upgrading Using the SeriouslyCommonLib]]
 ** [[ Curriculum challenge ~ Running XbotEDU on a Real Robot | Running XbotEDU on a Real Robot]]
+** [[ Curriculum challenge ~ Auto-stopping Collector | Auto Stopping Collector ]]
