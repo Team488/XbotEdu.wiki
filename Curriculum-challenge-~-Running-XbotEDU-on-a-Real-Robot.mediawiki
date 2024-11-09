@@ -27,7 +27,7 @@ The Robox is a "robot-in-a-box" that we built a few years ago and have been usin
 == Starting Fresh ==
 It's time to put some code on an actual RoboRIO, instead of just running tests on your computer. We are going to use the FRCRobotTemplate project, a stripped-down "skeleton" project that has just enough code to boot up. Every year, we build the code for the competition robot using this template.
 
-# Fork https://github.com/Team488/FRCRobotTemplate
+# Create a new repository using our template as a base: https://github.com/new?template_name=FRCRobotTemplate&template_owner=Team488
 # Clone your fork onto your computer
 # Open the project in IntelliJ
 
