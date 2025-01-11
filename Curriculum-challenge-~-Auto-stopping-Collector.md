@@ -22,6 +22,19 @@ Create a new java class `CollectorSubsystem` that inherits from `BaseSubsystem`.
 
 It should have a `XCANSparkMax` motor inside of it that you can make go forward, backwards or stop with functions.
 
+To make this motor in code, in your constructor as for `XCANSparkMax.XCANSparkMaxFactory sparkMaxFactory`
+
+And then in your constructor you can create the motor with:
+```
+this.collectorMotor = sparkMaxFactory.createWithoutProperties(eContract.getCollectorMotor(), getPrefix(), "CollectorMotor");
+```
+
+Add this to your ElectricalContract to get the right id for the motor:
+
+```
+public DeviceInfo getCollectorMotor(){ return new DeviceInfo(25,true);}
+```
+
 # Create intake, outake and stop Commands
 
 Map intake/outtake to reasonable buttons on the gamepad.
