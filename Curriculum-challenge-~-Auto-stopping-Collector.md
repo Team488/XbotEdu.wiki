@@ -32,7 +32,7 @@ this.collectorMotor = sparkMaxFactory.createWithoutProperties(eContract.getColle
 Add this to your ElectricalContract to get the right id for the motor:
 
 ```java
-public DeviceInfo getCollectorMotor(){ return new DeviceInfo(25,true);}
+public DeviceInfo getCollectorMotor(){ return new DeviceInfo(Collector,25, true);}
 ```
 
 # Create intake, outake and stop Commands
