@@ -5,7 +5,7 @@ This will be one of the first challenges that require you to write a slightly mo
 * Command:   /XbotEdu/src/main/java/competition/subsystems/drive/commands/DriveToPositionCommand.java
 * Unit test: /XbotEdu/src/test/java/xbot.edubot/linear/commands/DriveToPositionCommandTest.java
 
-In order to get the current distance that your robot has traveled you can do <code>pose.getPosition()</code> using the distanceSensor on the <code>PoseSubsystem</code>. This sensor starts at 0 at the beginning of the match and will track how far the robot has moved forwards/backwards in total.
+In order to get the current distance that your robot has traveled you can do <code>pose.getPosition()</code> which uses the distanceSensor on the <code>PoseSubsystem</code>. This sensor starts at 0 at the beginning of the match and will track how far the robot has moved forwards/backwards in total.
 
 '''note''': It's important to understand the physical aspects of the robot being programmed.
 
@@ -25,6 +25,20 @@ To run it on IntelliJ, find the run target selector at the top of the window and
 [[https://github.com/Team488/XbotEdu/assets/3144757/5d8e5528-1c78-4ad9-b730-d6be5f96eff2.png|400px]]
 
 When the window opens, you can use the slider on the right hand side to control the simulation speed.
+
+Once you have a solution that achieves the target position at all, the next challenge is trying to do it as quickly as possible. To help, we'll introduce the Property System next.
+
+== The Property system ==
+
+It's very common on the robot that we have numbers that we want to be able to easily tune/tweak. For example:
+* How long should a robot wait after moving before scoring
+* How fast should the robot move
+* How fast should the shooter wheel spin to launch a ball 
+
+In these cases we never know what the right number is when we're first writing our code, and then finding the right number will take a lot of trial and error later on (either in the sim or on the real robot). Instead of having to update the code, recompile and redeploy each time we want to change a value, the Property system let's us do that while the robot code is running live!
+
+
+
 
 == Leaderboards ==
 After doing the Position challenge, write down your fastest times here!
