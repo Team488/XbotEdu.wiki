@@ -169,6 +169,10 @@ Now that we have some new code created, we want to check it into the git reposit
 # In the rail on the left, enter a commit message. Give a useful message such as 'Initial changes to Tank Drive.'
 # Once your message is typed, click 'Commit to {branch name}' and then 'Publish Branch' from the main section of the window. This will push up the new branch you created to the main github repository so you could 'pull' the changes back down on another machine.
 
+== Check your understanding ==
+
+With this [https://forms.gle/tYNrzXWd2o1JdSeS8 quick quiz]
+
 == Extra Learning ==
 
 === Deploying code to the Robot ===
@@ -189,10 +193,6 @@ Once you’re ready to test your code on a real robot (and you have access to a 
 # Enable robot using the FRC Driver Station
 # Place a finger on enter, so that you are able to stop the robot if things goes wrong (pressing enter while the robot is enabled will immediately disable it)
 # Test driving using joysticks (move each joystick one at a time forward/backwards a little and make sure the all the wheels move as you would expect). It’s very common for certain motors to be backwards from what you expected and you need to adjust the program to handle it.
-
-== Check your understanding ==
-
-With this [https://forms.gle/tYNrzXWd2o1JdSeS8 quick quiz]
 
 == Next Steps ==
 
