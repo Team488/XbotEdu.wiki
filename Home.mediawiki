@@ -1,6 +1,6 @@
 '''Short link:''' https://tinyurl.com/xbotedu
 
-The goal of the FRC curriculum is to enable new members on the programming team to learn how to code robot specific features. By the end, you'll know how write the program for a robot that can be driven around by a human with joysticks as well as start adding some more sophisticated drive logic. 
+The goal of the this curriculum is to enable new members on the programming team to learn how to code robot specific features. By the end, you'll know how write the program for a robot that can be driven around by a human with joysticks as well as start adding some more sophisticated autonomous drive logic. 
 
 == Format ==
 
