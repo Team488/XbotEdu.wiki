@@ -4,7 +4,7 @@ At this point you now have a basic robot that can be driven around with a set of
 
 === Note about 'buttons' ===
 
-For the commands in this list, you can just focus on implementing the command itself. Don’t worry about mapping the commands to buttons, the unit tests will just run your command directly. Later on you'll learn how to do the button-&gt;command mapping.
+For the commands in this list, you can just focus on implementing the command itself at first. Don’t worry about mapping the commands to buttons, the unit tests will just run your command directly. Later on you'll learn how to do the button-&gt;command mapping.
 
 == Features to add ==
 
@@ -36,6 +36,22 @@ How you achieve this is up to you, there are algorithms online you can research 
 We use Xbox and similar controllers for driving the robot:
 
 [[images/Joystick_Controller.png]]
+
+== Mapping buttons ==
+
+Now that we've written and tested our new commands, let's map them to some gamepad buttons so you can try them out while driving a real or simulated robot!
+
+* File: src\main\java\competition\operator_interface\OperatorCommandMap.java
+
+This file is where all button to command mapping happens. Let's add a new mapping for your precision drive command:
+* Add a new parameter to the setupMyCommands function 
+<pre>TogglePrecisionDriveCommand togglePrecisionDriveCommand</pre>
+* Now in the body of the function, let's map this command to the 'A' button of our controller:
+<pre>operatorInterface.gamepad.getifAvailable(XboxButton.A).whileTrue(togglePrecisionDriveCommand);</pre>
+
+Try it out in the simulator by driving around, pressing A and seeing if the drive is slowed as expected.
+
+Once that works, see if you can map Arcade drive to a button and test that out too!
 
 == Next Steps ==
 Continue with the next curriculum challenge: [[Curriculum challenge ~ Moving to a target position|Moving to a target position]]
