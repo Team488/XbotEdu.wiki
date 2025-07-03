@@ -139,6 +139,26 @@ The TankDriveWithJoysticksCommand needs to get values from the human and then te
 * When the fake human presses forward on the joystick, they expect the robot to go forward.
 * The maximum value for a joystick axis is +1, and the minimum value is -1, with 0 being "not pushed along this axis."
 
+== Driving a simulated Robot ==
+
+We have a robot simulator that lets us test out robot code without physically having a robot. This is very helpful because we often have to share access to the competition robot among many teams and people. The simulator lets anyone on the programming team try out their code and try and find problems with it there.
+
+These instructions assume you have access to a USB Gamepad. The team usually has extra of these so ask if you don't have one.
+
+To try it out with your tank-drive code so far follow these steps:
+* In intelliJ, in the top-right corner select the "Simulate Robot" launch configuration and then click the green play triangle beside it
+<img src="https://github.com/user-attachments/assets/cdeb67b8-27b7-4e70-886a-a6dda0f23fb8">
+** This will open a new window called "Robot Simulation"
+** On this new window, drag your gamepad from under "System Joysticks" on the left into the Joystick[0] slot (which is what operatorInterface.gamepad is looking for)
+** Also in the top left under "Robot State" select "Teleoperated" to enable the robot. When you're done it should look like this:
+<img src="https://github.com/user-attachments/assets/66e2b6ea-1b31-4788-94d1-f7e10899975c">
+
+* Run the program "Advantage Scope (WPILib) 2025", it might take a while to start and appear
+** In AdvantageScope, select File -> Connect to Simulator
+
+Now you should be able to drive your robot around using your gamepad and the tank drive control scheme, try it out and navigate around the field to get a feel for it.
+
+
 == Saving your code ==
 
 Now that we have some new code created, we want to check it into the git repository and push it up to the central server. This way, if you ever use a different laptop you can keep working on the same code! Or if you make a mistake you can go back in time to a previous version of the code.
