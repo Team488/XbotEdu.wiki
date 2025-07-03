@@ -3,7 +3,7 @@
 =Account setup=
 Follow the instructions below to get accounts for the following services.
 
-If you are using a team laptop - create your own user account on the machine. Initially login as the Xbot account, and use that to make your own account.
+If you are using a team laptop - '''create your own user account on the machine'''. Initially login as the Xbot account, and use that to make your own account.
 
 ==GitHub ==
 We store all of our code in git on github. If you aren't familiar with the terms source control or git, read [[Git Introduction]].
