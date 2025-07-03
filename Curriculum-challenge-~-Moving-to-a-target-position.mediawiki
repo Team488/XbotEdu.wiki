@@ -37,7 +37,7 @@ It's very common on the robot that we have numbers that we want to be able to ea
 * How fast should the robot move
 * How fast should the shooter wheel spin to launch a ball 
 
-In these cases we never know what the right number is when we're first writing our code, and then finding the right number will take a lot of trial and error later on (either in the sim or on the real robot). Instead of having to update the code, recompile and redeploy each time we want to change a value, the Property system let's us do that while the robot code is running live!
+In these cases we never know what the right number is when we're first writing our code, and then finding the right number will take a lot of trial and error later on (either in the sim or on the real robot). Instead of having to update the code, recompile and redeploy each time we want to change a value, the Property system lets us do that while the robot code is running live!
 
 Here we'll learn how to create Properties and then you can choose to use them in your commands if you want to.
 
