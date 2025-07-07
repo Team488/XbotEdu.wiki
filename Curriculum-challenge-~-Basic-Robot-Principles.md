@@ -1,6 +1,6 @@
 ## Overview
 
-With the "XbotEdu" git folder open in IntelliJ, in the left file tree navigate to "src" ---> "test" ---> "java" --> "xbot.edubot" ---> "basic_understanding". There you will find a test class called <code>AObserveHowCommandsWork.java</code>. This Java class is meant for you to run each test individually, watch the output log, and then view the associated code to get a basic understanding of how the robot command system works.
+With the "XbotEdu" git folder open in IntelliJ, in the left file tree navigate to `src` > `test` > `java` > `xbot` > `edubot` > `basic_understanding`. There you will find a test class called <code>AObserveHowCommandsWork.java</code>. This Java class is meant for you to run each test individually, watch the output log, and then view the associated code to get a basic understanding of how the robot command system works.
 
 Feel free to modify any of the code or play around - these classes are just meant to help you, and aren't used anywhere else in the curriculum. The techniques for running the examples are described in the following sections.
 
