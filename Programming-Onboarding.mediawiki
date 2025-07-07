@@ -47,14 +47,7 @@ Go here and follow the instructions: https://docs.wpilib.org/en/stable/docs/zero
 ** Visual Development Module 2025 Runtime serial key: ''Get this from a mentor''
 * Update in the National Instruments app when prompted.
 
-== Installing VSCode and support tools ==
-'''''Note:''' It is easy to miss a step here, read the instructions carefully!''
-
-Go here: https://docs.wpilib.org/en/latest/docs/getting-started/getting-started-frc-control-system/wpilib-setup.html
-# Follow the '''WPILib Installation Guide''' steps.
-# When in [https://github.com/wpilibsuite/allwpilib/releases GitHub] to download your appropriate installers, scroll down until you reach "assets" and choose your appropriate installer. Continue following the Instructions.   
-# Download and run the WPILibInstaller, it will prompt you to select All Users or Current User, select either.
-# There will be checkboxes signaling whether or not you have the required files. If greyed out and checked it means it is installed, otherwise the installer will install what you need.
+== Installing VSCode (if you don't want to use intellj) ==
 # If you do not have VSCode (Visual Studio Code) click the button that says: "Select/Download VS Code" then, if you have the OfflineVsCode zip, press "select Existing Download" and point the directory towards it (you don't have to unzip the file), if not click the button that says: "Download".
 # After you press "Execute Install" the Install should take about 5 minutes.
 <!--
@@ -62,6 +55,15 @@ Go here: https://docs.wpilib.org/en/latest/docs/getting-started/getting-started-
 # Go into the Extensions tab by either clicking the square icon ''(see example on the right)'' on the left ribbon, or by pressing CTRL+SHIFT+X. [[images/Vscode-extensions-icon.png|thumb]]
 # Enter <code>vscjava.vscode-java-test</code> into the search box, and select Java Test Runner.
 # Click on the "Install" button.-->
+
+== Installing Support Tools ==
+'''''Note:''' It is easy to miss a step here, read the instructions carefully!''
+
+Go here: https://docs.wpilib.org/en/latest/docs/getting-started/getting-started-frc-control-system/wpilib-setup.html
+# Follow the '''WPILib Installation Guide''' steps.
+# When in [https://github.com/wpilibsuite/allwpilib/releases GitHub] to download your appropriate installers, scroll down until you reach "assets" and choose your appropriate installer. Continue following the Instructions.   
+# Download and run the WPILibInstaller, it will prompt you to select All Users or Current User, select either.
+# There will be checkboxes signaling whether or not you have the required files. If greyed out and checked it means it is installed, otherwise the installer will install what you need.
 
 == Installing and Configuring IntelliJ ==
 
