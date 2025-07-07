@@ -1,5 +1,11 @@
+# Background
+In the Command-Based framework xbot uses, complex robot behavior is built by composing smaller, reusable Command classes. When you want a robot to do multiple actions in a specific order or at the same time, you use CommandGroups. 
+
+This often comes up in the context of autonomous mode, where in the first 15s of the match the robot moves on it's own. But also more and more as what the student drivers want to do gets more complicated we use CommandGroups to enable complex actions during the teleoperated period.
+
 # 🧱 Basic Types of CommandGroups 
 
+This will walk you through the different CommandGroup classes
 
 ---
 
