@@ -60,8 +60,9 @@ Now you can try changing your `p` value here and the robot code should instantly
 
 To test out your DriveToPositionCommand in the simulator we've set things up so you can run the command from Elastic. Do the same Add Widget you did before but this time select SmartDashboard -> DriveToPosition and drag that out. You'll now see a button you can press that will start/stop/restart your command in the simulator.
 
-== Next Steps ==
+== Next steps ==
 
-Continue with the next curriculum challenge: [[Curriculum challenge ~ Rotating to a target orientation|Rotating to a target orientation]]
+Now is a great time to learn about making a pull request with all the great changes you've made so far so hop over to [[Curriculum-challenge-~-Making-a-Pull-Request| Making a PR]]
+
 
  
