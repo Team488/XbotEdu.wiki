@@ -4,7 +4,7 @@ With the "XbotEdu" git folder open in IntelliJ, in the left file tree navigate t
 
 Feel free to modify any of the code or play around - these classes are just meant to help you, and aren't used anywhere else in the curriculum. The techniques for running the examples are described in the following sections.
 
-(If you want to read more, I recommend [[Programming Robot Architecture]], but consider running each of the tests once first.)
+If you want to read more, I recommend [[Programming Robot Architecture]], but consider running each of the tests once first. There's also a state machine diagram of what methods the scheduler runs on commands at the [[Commands]] page.
 
 ## How to actually run tests
 
