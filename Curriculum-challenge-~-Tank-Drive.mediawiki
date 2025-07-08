@@ -169,6 +169,7 @@ Now that we have some new code created, we want to check it into the git reposit
 # In the rail on the left, enter a commit message. Give a useful message such as 'Initial changes to Tank Drive.'
 # Once your message is typed, click 'Commit to {branch name}' and then 'Publish Branch' from the main section of the window. This will push up the new branch you created to the main github repository so you could 'pull' the changes back down on another machine.
 
+
 == Check your understanding ==
 
 With this [https://forms.gle/tYNrzXWd2o1JdSeS8 quick quiz]
