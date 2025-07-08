@@ -74,5 +74,5 @@ Take this [quiz](https://forms.gle/Yt39GZ9DoBDeZ8eo6)
 
 Congratulations on making it this far! You now know a lot of the concepts you need to program a basic robot.
 
-Next we'll level up your current code solutions using some powerful library features the team has built up, but first you need to learn about some of the techniques we use: [[Curriculum Lesson ~ Factory Pattern|Learning about Factories]]
+Next we'll level up your current code solutions using some powerful library features the team has built up, but first you need to learn about some of the techniques we use: [https://github.com/Team488/XbotEdu/wiki/Curriculum-Lesson-~-Factory-Pattern](Curriculum Lesson ~ Factory Pattern) 
 
