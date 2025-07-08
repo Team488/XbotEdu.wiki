@@ -23,6 +23,8 @@ For example, imagine a robot that has 2 motors on it (1 per side). All code that
 
 ===Commands===
 
+This diagram helps show the lifecycle that a Command goes through: [Commands](https://github.com/Team488/SeriouslyCommonLib/wiki/Commands)
+
 ====Starting commands ====
 On the real robot, commands are often started by a human pushing a joystick button. For example the operator might push a button to run the intake to suck balls into the robot. They can also be manually started by calling `.schedule()` on the command (which you will see in the tests sometimes).
 
