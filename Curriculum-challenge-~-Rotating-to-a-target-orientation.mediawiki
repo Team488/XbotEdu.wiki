@@ -1,6 +1,6 @@
 In this challenge we're going to rotate the robot to a target orientation. This is a very common thing we need to do autonomously during competition, for example to point at a goal to shoot balls into it.
 
-Don't forget to make a new branch! Get into the habit of doing this at the start of each new feature.
+'''REMINDER''' Don't forget to make a new branch! Get into the habit of doing this at the start of each new feature.
 
 == Our orientation system ==
 Read this to understand how we define rotation: [[Rotation and Position ~ Robot Coordinate Conventions]]
