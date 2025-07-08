@@ -156,7 +156,8 @@ To try it out with your tank-drive code so far follow these steps:
 * Run the program "Advantage Scope (WPILib) 2025", it might take a while to start and appear
 * In AdvantageScope, select File -> Connect to Simulator <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>K</kbd>
 * Again in AdvantageScope, we'll now load the robot layout to show our tank on the screen. Open File -> Import Layout..., then select `AdvantageScope_layout.json` from the top of your XbotEdu repo.
-* Select
+* Select either "2D top view" or "3D view" at the top of AdvantageScope
+* Use the joysticks to control the tank!
 
 Now you should be able to drive your robot around using your gamepad and the tank drive control scheme, try it out and navigate around the field to get a feel for it.
 
