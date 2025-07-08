@@ -3,7 +3,7 @@ In this challenge we're going to rotate the robot to a target orientation. This 
 '''REMINDER''' Don't forget to make a new branch! Get into the habit of doing this at the start of each new feature.
 
 == Our orientation system ==
-Read this to understand how we define rotation: [[Rotation and Position ~ Robot Coordinate Conventions]]
+Read this to understand how we define rotation: [https://github.com/Team488/SeriouslyCommonLib/wiki/Frames-of-reference Frames of reference]
 
 You'll need to know this to complete this challenge.
 
