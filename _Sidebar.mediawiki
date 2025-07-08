@@ -5,6 +5,7 @@
 ** [[ Curriculum challenge ~ Tank Drive|Tank Drive]]
 ** [[ Curriculum challenge ~ Altering Tank Drive| Altering Tank Drive]]
 ** [[ Curriculum challenge ~ Moving to a target position| Moving to a target position]]
+** [[ Curriculum-challenge-~-Making-a-Pull-Request| Making a Pull Request]]
 ** [[ Curriculum challenge ~ Rotating to a target orientation| Rotating to a target orientation]]
 ** [[ Curriculum‐Lesson‐~‐CommandGroups| Command Groups]]
 ** [[ Curriculum Lesson ~ Factory Pattern | Factories ]]
