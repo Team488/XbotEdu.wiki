@@ -2,7 +2,7 @@ Over the years, robots have had to do certain tasks over and over, such as drivi
 
 The API documentation is hosted at [https://team488.github.io/SeriouslyCommonLib/]
 
-Now, let's go back over our previous solutions, and upgrade them using the SCL (SeriouslyCommonLib).
+Now, let's go back over our previous solutions, and upgrade them to using the SCL (SeriouslyCommonLib).
 
 # [[PID for Target Position]]
 # [[PID and Heading for Target Orientation]]
