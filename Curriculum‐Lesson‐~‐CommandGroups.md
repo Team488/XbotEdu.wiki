@@ -5,7 +5,7 @@ This often comes up in the context of autonomous mode, where in the first 15s of
 
 # 🧱 Basic Types of CommandGroups 
 
-This will walk you through the different CommandGroup classes
+This will walk you through the different CommandGroup classes.
 
 ---
 
@@ -17,7 +17,7 @@ Runs commands one after another. Each command must finish before the next starts
 new SequentialCommandGroup(
     new DriveForwardCommand(2.0),
     new TurnToAngleCommand(90),
-    new IntakeCommand(3.0)
+    new ShootCommand()
 );
 ```
 
@@ -63,3 +63,8 @@ new ParallelDeadlineGroup(
 
 ---
 
+# Putting it into practice
+
+Now let's try to tackle some common robot coding challenges with these tools!
+
+Take this [quiz](https://forms.gle/Yt39GZ9DoBDeZ8eo6)
