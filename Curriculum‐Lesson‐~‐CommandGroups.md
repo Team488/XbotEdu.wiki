@@ -3,67 +3,11 @@ In the Command-Based framework xbot uses, complex robot behavior is built by com
 
 This often comes up in the context of autonomous mode, where in the first 15s of the match the robot moves on it's own. But also more and more as what the student drivers want to do gets more complicated we use CommandGroups to enable complex actions during the teleoperated period.
 
-# 🧱 Basic Types of CommandGroups 
+# Learning about CommandGroup classes
 
-This will walk you through the different CommandGroup classes.
+Read the short article here: [Command Groups](https://github.com/Team488/SeriouslyCommonLib/wiki/Command-Groups)
 
----
-
-## 1. `SequentialCommandGroup`
-
-Runs commands one after another. Each command must finish before the next starts.
-
-```
-new SequentialCommandGroup(
-    new DriveForwardCommand(2.0),
-    new TurnToAngleCommand(90),
-    new ShootCommand()
-);
-```
-
----
-
-## 2. `ParallelCommandGroup`
-
-Runs all commands at the same time. The group finishes when **all commands** have finished.
-
-```
-new ParallelCommandGroup(
-    new DriveForwardCommand(3.0),
-    new SpinShooterCommand()
-);
-```
-
----
-
-## 3. `ParallelRaceGroup`
-
-Runs all commands at the same time. The group finishes when **any one command** finishes. Remaining commands are interrupted.
-
-```
-new ParallelRaceGroup(
-    new WaitCommand(5),
-    new IntakeCommand()
-);
-```
-
----
-
-## 4. `ParallelDeadlineGroup`
-
-Runs all commands at the same time. The group finishes when the **"deadline" command** finishes. Other commands are interrupted.
-
-```
-new ParallelDeadlineGroup(
-    new WaitCommand(3), // deadline command
-    new IntakeCommand(),
-    new ConveyorCommand()
-);
-```
-
----
-
-# Putting it into practice
+# Test your knowledge
 
 Now let's try to tackle some common robot coding challenges with these tools!
 
