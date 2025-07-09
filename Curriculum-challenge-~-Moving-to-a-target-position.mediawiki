@@ -44,7 +44,11 @@ Here we'll learn how to create Properties and then you can choose to use them in
 Let's say I had a value that controlled the power of the robot relative to how far away from it's goal it is. I'll call the value here "p". To set this value up as a property we need to:
 * Add a new instance variable to your DriveToPositionCommand class of type DoubleProperty like this <code>DoubleProperty pProperty;</code>
 * Add a new parameter to the DriveToPositionCommand constructor function <code>PropertyFactory propertyFactory</code> (we'll learn more about the Factory pattern later!) that we'll use to create the property.
-* Inside the body of the constructor, call <code>pProperty = propertyFactory.createPersistentProperty("p", 1);</code>
+* Inside the body of the constructor, call 
+```java
+propertyFactory.setPrefix(this);
+pProperty = propertyFactory.createPersistentProperty("p", 1);
+```
 ** The second argument 1 in this case is the default value that the property should start with, make this whatever makes sense for your properties as you make them
 * Now when we want to read the value of this property in our code we can do that with <code>pProperty.get()</code>, if you don't have a good place to read this value already let's just print it out in the execute() so we can see it working <code>System.out.println(pProperty.get());</code>
 
