@@ -58,6 +58,11 @@ git push origin your-branch-name
 
 ### 4. Request a review
 
+> [!IMPORTANT]
+> For this exercise, we won't open a pull request against the real XbotEdu repo (so we don't clutter that repo for future users). Instead, we'll just open the PR against your fork's `main` branch. Because you "own" your fork, you'll need to add your teacher as a collaborator on your fork: go to Settings -> Collaborators -> Manage Access -> Add People, then type in your teacher's username (`aschokking` for Alex). Then you'll need to wait for your teacher to accept the invitation before you can add them as a reviewer below.
+>
+> You won't need to do this when you're on the real team, you only need to add the teacher as a collaborator because we're using personal forks in this exercise.
+
 - In the PR page, find the **Reviewers** section
 - Add your teacher’s GitHub username (for Alex that's `aschokking`)
 
@@ -67,8 +72,7 @@ git push origin your-branch-name
 
 ---
 
-
-== Next Steps ==
+## Next Steps
 
 Continue with the next curriculum challenge: [Rotating to a target orientation](Curriculum-challenge-~-Rotating-to-a-target-orientation)
 
