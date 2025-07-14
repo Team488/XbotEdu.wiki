@@ -13,6 +13,18 @@ Now let's try to tackle some common robot coding challenges with these tools!
 
 Take this [quiz](https://forms.gle/Yt39GZ9DoBDeZ8eo6)
 
+# A basic autonomous mode
+
+Now let's use everything you've learned so far to write a basic autonomous program that is going to drive the robot in a square.
+
+You might want to start by writing a new Command that can drive straight for a specified relative distance from wherever the robot currently is. That combined with your turn left 90 degrees command should give you everything you need to have your robot follow a square.
+
+Test your program in the simulator (visualized in AdvantageScope)
+
+## Pull Request
+
+Now is another great time to get feedback on your code so far. Make a Pull Request and include a video of your robot doing the square operation in the simulator.
+
 
 ## Next Steps
 
