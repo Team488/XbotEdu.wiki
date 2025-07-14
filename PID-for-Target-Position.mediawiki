@@ -55,11 +55,11 @@ Let's also give it some P and D values - though you should have better values fr
         pid.setP(0.5);
         pid.setD(2);
     }
- </nowiki>
+```
 
 Finally, the PIDManager holds onto some information that needs to be reset each time the command is run, just like how you probably used a variable to hold onto the last position of the robot. As a result, we'll call the PIDManager's reset() function in initialize:
 
- <nowiki>
+```java
     @Override
     public void initialize() {
         // If you have some one-time setup, do it here.
