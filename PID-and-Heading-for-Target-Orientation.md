@@ -31,12 +31,12 @@ We're transforming the raw heading value into a ContiguousHeading, and then havi
 
 * If your currentHeading is 170 and your goal is -170, the difference will come out to be 20
 * As a result, you should consider which of the following approaches makes more sense to you:
-** Tell the PID your currentHeading is always 0, and your goal is the difference
-*** This has the advantage of having no numerical inversions; the PID will give you back a positive number (which in our rotation definition, means you should turn left/counterclockwise) which makes intuitive sense for some people
-*** However, it is a bit odd to think of the robot as stationary, and the goal as increasing or decreasing over time.
-** Tell the PID your currentHeading is the difference, and your goal is 0
-*** This is basically saying that you have some error, and you want that error to go to 0.
-*** This will require some negative sign somewhere, as by default that would return a negative value when you have a positive difference
+  * **Tell the PID your currentHeading is always 0, and your goal is the difference**
+    * This has the advantage of having no numerical inversions; the PID will give you back a positive number (which in our rotation definition, means you should turn left/counterclockwise), which makes intuitive sense for some people
+    * However, it is a bit odd to think of the robot as stationary, and the goal as increasing or decreasing over time.
+  * **Tell the PID your currentHeading is the difference, and your goal is 0**
+    * This is basically saying that you have some error, and you want that error to go to 0.
+    * This will require some negative sign somewhere, as by default that would return a negative value when you have a positive difference
 
 Take whichever approach makes more sense to you. Or...
 
