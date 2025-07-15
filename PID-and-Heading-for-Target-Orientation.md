@@ -10,11 +10,11 @@ What's new is the challenge around "circular math" relating to the heading: know
 
 As you can imagine, we've had to deal with this before, and our solution is the ContiguousDouble, a class that can be given a number as well as a maximum and minimum value for that number. As a special case relating to robot rotation, we also have the Rotation2d, where the max/min are already set for you to 180 and -180. An additional challenge is that Rotation2d works in radians so conversions will be needed as follows:
 
-<pre>
-    import edu.wpi.first.math.geometry.Rotation2d;
-    .
-    .
-    .
+```java
+import edu.wpi.first.math.geometry.Rotation2d;
+
+// ...
+
     @Override
     public void execute() {
         Rotation2d goal2d;
@@ -25,7 +25,9 @@ As you can imagine, we've had to deal with this before, and our solution is the 
         double difference = difference2d.getDegrees();
         double power = pid.calculate(0, difference);
         drive.tankDrive(-power, power);
-</pre>
+    }
+// ...
+```
 
 We're transforming the raw heading value into a ContiguousHeading, and then having that class handle all the "shortest difference" math for us. You can then feed that value into your PID, though you'll want to think through what your "goal" and "current" are.
 
@@ -44,7 +46,8 @@ Take whichever approach makes more sense to you. Or...
 
 It turns out this whole rotation thing is something we do a lot, so we even have something for this!
 
-<pre>
+```java
+// ...
     DriveSubsystem drive;
     PIDManager pid;
     HeadingModule headingModule;
@@ -55,16 +58,17 @@ It turns out this whole rotation thing is something we do a lot, so we even have
         pid = pidManagerFactory.create("Rotate");
         headingModule = headingModuleFactory.create(pid);
     }
-</pre>
 
-<pre>
+    // ...
+
     @Override
     public void execute() {
         double power = headingModule.calculateHeadingPower(goal);
         drive.tankDrive(-power, power);
     }
-</pre>
+}
+```
 
-'''Note:''' this code may not work in the visualizer, as in the Edu Project we did some things differently compared to the real robot.
+**Note:** this code may not work in the visualizer, as in the Edu Project we did some things differently compared to the real robot.
 
 Next: [[Curriculum challenge ~ Running XbotEDU on a Real Robot]]
