@@ -23,7 +23,8 @@ Test your program in the simulator (visualized in AdvantageScope)
 
 ## Pull Request
 
-Now is another great time to get feedback on your code so far. Make a Pull Request and include a video of your robot doing the square operation in the simulator.
+Now is another great time to get feedback on your code so far. Make a Pull Request and include:
+- a video of your robot doing the square operation in the simulator
 
 
 ## Next Steps
