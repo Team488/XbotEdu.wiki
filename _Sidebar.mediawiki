@@ -1,6 +1,7 @@
 * [[Home|Home]]
 * Challenges
 ** [[ Curriculum challenge ~ Setting up your environment | Setting up your environment ]]
+** [[ Lesson ~ Java Basics | Java Basics ]]
 ** [[ Curriculum challenge ~ Basic Robot Principles | Basic Robot Principles ]]
 ** [[ Curriculum challenge ~ Tank Drive|Tank Drive]]
 ** [[ Curriculum challenge ~ Altering Tank Drive| Altering Tank Drive]]
