@@ -125,7 +125,7 @@ public class SwerveDriveWithJoysticksCommand extends BaseCommand {
 
 You'll notice the `SwerveDriveWithJoysticksCommand` function has the same name as the class, and it doesn't have a return type. This is a feature of all constructors. In our robot code, it is very common for a constructor to have the `@Inject` annotation.
 
-You'll notice that the constructor takes a couple of parameters. Each parameter is made up of a "type" and a "parameter name" - for example `SwerveDriveSubsystem` is the name of a class.
+In this case, the constructor takes a couple of parameters. Each parameter is made up of a "type" and a "parameter name" - for example `SwerveDriveSubsystem` is the name of a class.
 
 > **TIP**: If you're coming from Python, you'll notice that Java requires you to specify types in many places, whereas Python does not require this. That is because Java is a "strongly typed" language. This makes it easier for your IDE to help you to auto-complete code, and for the process that builds your code, the "compiler" to check for errors before you ever run your code. This makes it harder to accidentally make silly mistakes like passing a number to a function where a true/false was expected.
 
