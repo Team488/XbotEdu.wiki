@@ -103,6 +103,15 @@ public class CoralArmSubsystem extends BaseSetpointSubsystem<Angle> {
                              XDigitalInput.XDigitalInputFactory xDigitalInputFactory) {
         // ... omitted code ...
     }
+
+    @Override
+    public boolean isCalibrated() {
+        return isCalibrated;
+    }
+
+    public void setCalibrated(boolean calibrated){
+        isCalibrated = calibrated;
+    }
     // ... omitted code ...
 }
 ```
