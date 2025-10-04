@@ -129,6 +129,21 @@ In this case, the constructor takes a couple of parameters. Each parameter is ma
 
 > **TIP**: If you're coming from Python, you'll notice that Java requires you to specify types in many places, whereas Python does not require this. That is because Java is a "strongly typed" language. This makes it easier for your IDE to help you to auto-complete code, and for the process that builds your code, the "compiler" to check for errors before you ever run your code. This makes it harder to accidentally make silly mistakes like passing a number to a function where a true/false was expected.
 
+## Access Modifiers
+
+All of the prior examples included `public` scattered throughout. Other accessibility modifiers are `private`, `protected`, and no modifier (package protected).
+
+Accessibility modifiers determine how one class can interact with another class.
+
+* `public` functions, classes, or properties can be accessed by any other class.
+* `protected` functions or properties can be accessed by the current class or any subclasses.
+* `private` functions or properties can only be accessed by the current class.
+* package-private (no modifier) functions, classes, or properties are accessible to any code in the same package.
+
+It is a common mistake to forget a `public` modifier on a class or function, which might prevent you from accessing it from a unit test.
+
+Although it's not necessarily good practice, we tend to use `public` for most things in robot code, so that it is easily accessible to test cases. In industry, you would typically hide internal behavior of a class using `private` or `protected` to prevent a user of your class from using it in a way that would break its internal state.
+
 # Next Steps
 
 Continue with the next challenge: [Basic Robot Principles](<./Curriculum-challenge-~-Basic-Robot-Principles>)
