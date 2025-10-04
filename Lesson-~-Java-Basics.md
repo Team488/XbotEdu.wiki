@@ -82,6 +82,31 @@ Notice how the body of the class is contained within curly braces (`{}`). All bl
 
 In this case, since this is a complete Java program, it needs a `main` function, but for the code you'll be writing, the `main` function is already written so you don't need to understand the meaning of it, other than that this is where a Java program starts, and only one class can have a `main` function.
 
+Classes can also contain "state" - typically called proeprties. (This is different from the Property system that you will learn about later! The similarity in naming is inconvenient.)
+
+```java
+@Singleton
+public class CoralArmSubsystem extends BaseSetpointSubsystem<Angle> {
+
+    public final XCANMotorController armMotor;
+
+    double periodicTickCounter;
+    double rotationsAtZero = 0;
+    boolean isCalibrated = false;
+
+    // ... omitted code ...
+
+    @Inject
+    public CoralArmSubsystem(XCANMotorController.XCANMotorControllerFactory xcanMotorControllerFactory,
+                             ElectricalContract electricalContract, PropertyFactory propertyFactory,
+                             XDutyCycleEncoder.XDutyCycleEncoderFactory xDutyCycleEncoderFactory,
+                             XDigitalInput.XDigitalInputFactory xDigitalInputFactory) {
+        // ... omitted code ...
+    }
+    // ... omitted code ...
+}
+```
+
 ## Functions
 
 All Java logic needs to live inside a function. Other code elements may live outside functions, like properties or constants, but logic always lives inside a function.
