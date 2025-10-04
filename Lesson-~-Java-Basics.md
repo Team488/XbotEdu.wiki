@@ -100,6 +100,35 @@ public class SwerveDriveWithJoysticksCommand extends BaseCommand {
 
 In a function declaration like this, `void` means that the function doesn't return anything. You could have other functions that return numbers like `double` or `int`, functions that return `String` (text), `boolean` (true/false), or "objects". The body of the function is contained within curly braces, much like a class.
 
+Sometimes functions have "annotations" - in this case `@Override`. These tell you something about the function or impact its behavior. In this case, `@Override` means that the class `BaseCommand` has an `execute` command that we are changing the behavior of in `SwerveDriveWithJoysticksCommand`. Usually IntelliJ will manage this for you.
+
+You'll see other annotations like `@Singleton` or `@Inject` - these will be covered in more advanced lessons. Don't worry about them for now.
+
+Some functions are called "constructors." They set up the context or state for a class.
+
+```java
+public class SwerveDriveWithJoysticksCommand extends BaseCommand {
+
+    SwerveDriveSubsystem swerveDrive;
+    OperatorInterface oi;
+
+    @Inject
+    public SwerveDriveWithJoysticksCommand(SwerveDriveSubsystem driveSubsystem, OperatorInterface oi) {
+        this.swerveDrive = driveSubsystem;
+        this.oi = oi;
+
+        this.addRequirements(driveSubsystem);
+    }
+    // ... omitted code ...
+}
+```
+
+You'll notice the `SwerveDriveWithJoysticksCommand` function has the same name as the class, and it doesn't have a return type. This is a feature of all constructors. In our robot code, it is very common for a constructor to have the `@Inject` annotation.
+
+You'll notice that the constructor takes a couple of parameters. Each parameter is made up of a "type" and a "parameter name" - for example `SwerveDriveSubsystem` is the name of a class.
+
+> **TIP**: If you're coming from Python, you'll notice that Java requires you to specify types in many places, whereas Python does not require this. That is because Java is a "strongly typed" language. This makes it easier for your IDE to help you to auto-complete code, and for the process that builds your code, the "compiler" to check for errors before you ever run your code. This makes it harder to accidentally make silly mistakes like passing a number to a function where a true/false was expected.
+
 # Next Steps
 
 Continue with the next challenge: [Basic Robot Principles](<./Curriculum-challenge-~-Basic-Robot-Principles>)
