@@ -100,4 +100,4 @@ In a function declaration like this, `void` means that the function doesn't retu
 
 # Next Steps
 
-Continue with the next challenge: [Basic Robot Principles](</Curriculum-challenge-~-Basic-Robot-Principles>)
+Continue with the next challenge: [Basic Robot Principles](<./Curriculum-challenge-~-Basic-Robot-Principles>)
