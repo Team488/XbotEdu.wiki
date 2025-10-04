@@ -2,7 +2,7 @@
 
 First Robotics Competition (FRC) robot code is written using the Java programming language. This is a programming language that is popularly used by large companies in industry like Google and Amazon, but it does not have the easiest learning curve. This lesson is focused on covering the minimum you need to know to get started with writing Java code.
 
-## IntelliJ - Your IDE
+# IntelliJ - Your IDE
 
 We use a program called IntelliJ to write our code. IntelliJ is an IDE, an "Integrated Development Environment." IDEs provide an integrated environment full of tools to help you to write, build, and test code. In the case of IntelliJ, it is optimized for writing Java code.
 
@@ -13,18 +13,18 @@ Ohter examples of IDEs that you may have heard of include:
 * PyCharm
 * Android Studio
 
-### Navigating IntelliJ
+## Navigating IntelliJ
 
 There are a few key elements in the IntellJ interface that you will need to familiarize yourself with:
 
-#### Project and Branch selectors
+### Project and Branch selectors
 
 The Project and Branch selectors tell you what version of the code you are working on. When working on the robot curriculum, you would usually expect the Project selector to say "XBotEdu" and the Branch selector may say "main" or you may want to create your own branch where you can snapshot certain versions of your code, called "commits." A branch is essentially a history of versions of code, so you can track changes over time.
 
 ![Project](https://github.com/user-attachments/assets/de2caa94-3138-486d-bf3c-1029765cfcfc)
 ![Branch](https://github.com/user-attachments/assets/3d3525eb-683f-47f5-8213-6a5205d12c70)
 
-#### Project Browser
+### Project Browser
 
 The Project Browser is where you can navigate the various files that make up your project. There are two extermely important folders to know about: `src/main/java` and `src/test/java`.
 
@@ -35,6 +35,68 @@ The robot curriculum you are working through is primarily structured to have you
 
 ![Project Browser](https://github.com/user-attachments/assets/49f9bf3c-0576-46df-bd4e-26b1664ba9af)
 ![Code Folders](https://github.com/user-attachments/assets/5a5fad70-9ac0-4c2d-b054-b0ead291344b)
+
+# Java
+
+Java is what the industry calls an "object-oriented programming language." You don't necessarily need to understand what that means, but it carries with it some consequences that mean even the simplest code file has some components you need to be aware of.
+
+```java
+package competition;
+
+public class Main {
+  public static void main(String... args) {
+    System.out.println("Hello, World!");
+  }
+}
+```
+
+What does the above program do? It simply writes the text `Hello, World!` and then ends. But despite doing so little, there is a lot to know about this little block of code.
+
+## Code Organization
+
+Java code is organized into "packages." All you really need to knwo here is that the package declared in a code file will generally match the folder structure that the file was placed in.
+
+For a file with the following package declaration, it will be placed in either `src/main/java/competition` or `src/test/java/competition`.
+
+```java
+package competition;
+```
+
+IntelliJ automatically writes this line for you when you create a new file, so you usually don't need to worry about it.
+
+## Classes
+
+In object oriented programming languages, a "class" has a very specific meaning. For now, you can think of it like a collection of functions that operate in a specific scope or context. In Java, every code file needs to contain a class, usually matching the file name. In the example below, you would expect the code to be in a file called `Main.java`.
+
+```java
+public class Main {
+  public static void main(String... args) {
+    System.out.println("Hello, World!");
+  }
+}
+```
+
+Notice how the body of the class is contained within curly braces (`{}`). All blocks of code in Java use curly braces to mark the start and end of the block.
+
+In this case, since this is a complete Java program, it needs a `main` function, but for the code you'll be writing, the `main` function is already written so you don't need to understand the meaning of it, other than that this is where a Java program starts, and only one class can have a `main` function.
+
+## Functions
+
+All Java logic needs to live inside a function. Other code elements may live outside functions, like properties or constants, but logic always lives inside a function.
+
+In the example below, we have a class with a function named `execute`.
+
+```java
+public class SwerveDriveWithJoysticksCommand extends BaseCommand {
+    // ... omitted code ...
+    @Override
+    public void execute() {
+        swerveDrive.move(0, 0, 0);
+    }
+}
+```
+
+In a function declaration like this, `void` means that the function doesn't return anything. You could have other functions that return numbers like `double` or `int`, functions that return `String` (text), `boolean` (true/false), or "objects". The body of the function is contained within curly braces, much like a class.
 
 # Next Steps
 
