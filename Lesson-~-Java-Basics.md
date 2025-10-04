@@ -78,6 +78,8 @@ public class Main {
 
 Notice how the body of the class is contained within curly braces (`{}`). All blocks of code in Java use curly braces to mark the start and end of the block.
 
+> **TIP**: If you're coming from Python, in Java the indentation doesn't impact the code execution. As long as your code is within curly braces, it is treated like a block. We still indent our code for readability, even though the language does not require it.
+
 In this case, since this is a complete Java program, it needs a `main` function, but for the code you'll be writing, the `main` function is already written so you don't need to understand the meaning of it, other than that this is where a Java program starts, and only one class can have a `main` function.
 
 ## Functions
