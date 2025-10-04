@@ -176,7 +176,38 @@ Accessibility modifiers determine how one class can interact with another class.
 
 It is a common mistake to forget a `public` modifier on a class or function, which might prevent you from accessing it from a unit test.
 
-Although it's not necessarily good practice, we tend to use `public` for most things in robot code, so that it is easily accessible to test cases. In industry, you would typically hide internal behavior of a class using `private` or `protected` to prevent a user of your class from using it in a way that would break its internal state.
+Although it's not necessarily good practice, we tend to overuse `public` for most things in robot code, so that it is easily accessible to test cases. In industry, you would typically hide internal behavior of a class using `private` or `protected` to prevent a user of your class from using it in a way that would break its internal state.
+
+In the example below, we have a protected property, with a "getter" and "setter" method.
+
+```java
+@Singleton
+public class CoralArmSubsystem extends BaseSetpointSubsystem<Angle> {
+    protected boolean isCalibrated = false;
+
+    // ... omitted code ...
+
+    @Inject
+    public CoralArmSubsystem(XCANMotorController.XCANMotorControllerFactory xcanMotorControllerFactory,
+                             ElectricalContract electricalContract, PropertyFactory propertyFactory,
+                             XDutyCycleEncoder.XDutyCycleEncoderFactory xDutyCycleEncoderFactory,
+                             XDigitalInput.XDigitalInputFactory xDigitalInputFactory) {
+        // ... omitted code ...
+    }
+
+    @Override
+    public boolean isCalibrated() {
+        return isCalibrated;
+    }
+
+    public void setCalibrated(boolean calibrated){
+        isCalibrated = calibrated;
+    }
+    // ... omitted code ...
+}
+```
+
+This example is simple, but you could imagine other scenarios where a "setter" changes more than one thing at the same time. If you exposed those properties as public, it is conceivable that some other class doesn't know that there is some complicated logic required to set the property correctly.
 
 # Next Steps
 
