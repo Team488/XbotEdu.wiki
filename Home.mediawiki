@@ -12,6 +12,8 @@ These challenges are setup to enable you to do them without needing access to a 
 === Beginner ===
 Tackle these in order:
 
+* [[ Curriculum challenge ~ Setting Up Your Environment | Setting Up Your Environment ]]
+* [[ Lesson ~ Java Basics | Java Basics ]]
 * [[ Curriculum challenge ~ Basic Robot Principles | Basic Robot Principles ]]
 * [[ Curriculum challenge ~ Tank Drive|Tank Drive]]
 * [[ Curriculum challenge ~ Altering Tank Drive| Altering Tank Drive]]
