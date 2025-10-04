@@ -36,3 +36,6 @@ The robot curriculum you are working through is primarily structured to have you
 ![Project Browser](https://github.com/user-attachments/assets/49f9bf3c-0576-46df-bd4e-26b1664ba9af)
 ![Code Folders](https://github.com/user-attachments/assets/5a5fad70-9ac0-4c2d-b054-b0ead291344b)
 
+# Next Steps
+
+Continue with the next challenge: [Basic Robot Principles](<../Curriculum challenge ~ Basic Robot Principles>)
