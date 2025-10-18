@@ -209,6 +209,23 @@ public class CoralArmSubsystem extends BaseSetpointSubsystem<Angle> {
 
 This example is simple, but you could imagine other scenarios where a "setter" changes more than one thing at the same time. If you exposed those properties as public, it is conceivable that some other class doesn't know that there is some complicated logic required to set the property correctly.
 
+## Basic Logic
+
+In Java, you can express logical operations with the following syntax:
+
+| Operator | Description |
+| --- | --- |
+| `&&` | Logical AND |
+| `\|\|` | Logical OR |
+| `!` | Logical invert |
+| `==` | Equality |
+
+As an example, this would be a valid Java logical expression:
+
+```java
+boolean isFastFood = (isHamburger || isFrenchFries) && !isHealthy;
+```
+
 # Next Steps
 
 Continue with the next challenge: [Basic Robot Principles](<./Curriculum-challenge-~-Basic-Robot-Principles>)
