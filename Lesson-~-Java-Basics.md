@@ -64,9 +64,58 @@ package competition;
 
 IntelliJ automatically writes this line for you when you create a new file, so you usually don't need to worry about it.
 
+## Functions
+
+All Java logic needs to live inside a function. Other code elements may live outside functions, like properties or constants, but logic always lives inside a function.
+
+In the example below, we have a class (described later) with a function named `execute`. For now, you can think of a class like a container for functions, properties, or constants that can be created or destroyed.
+
+```java
+public class SwerveDriveWithJoysticksCommand extends BaseCommand {
+    // ... omitted code ...
+    @Override
+    public void execute() {
+        swerveDrive.move(0, 0, 0);
+    }
+}
+```
+
+In a function declaration like this, `void` means that the function doesn't return anything. You could have other functions that return numbers like `double` or `int`, functions that return `String` (text), `boolean` (true/false), or "objects". The body of the function is contained within curly braces (`{}`).
+
+> **TIP**: If you're coming from Python, in Java the indentation doesn't impact the code execution. As long as your code is within curly braces, it is treated like a block. We still indent our code for readability, even though the language does not require it.
+
+Sometimes functions have "annotations" - in this case `@Override`. These tell you something about the function or impact its behavior. In this case, `@Override` means that the class `BaseCommand` has an `execute` command that we are changing the behavior of in `SwerveDriveWithJoysticksCommand`. Usually IntelliJ will manage this for you.
+
+You'll see other annotations like `@Singleton` or `@Inject` - these will be covered in more advanced lessons. Don't worry about them for now.
+
+Some functions are called "constructors." They set up the context or state for a class when it is created.
+
+```java
+public class SwerveDriveWithJoysticksCommand extends BaseCommand {
+
+    SwerveDriveSubsystem swerveDrive;
+    OperatorInterface oi;
+
+    @Inject
+    public SwerveDriveWithJoysticksCommand(SwerveDriveSubsystem driveSubsystem, OperatorInterface oi) {
+        this.swerveDrive = driveSubsystem;
+        this.oi = oi;
+
+        this.addRequirements(driveSubsystem);
+    }
+    // ... omitted code ...
+}
+```
+
+You'll notice the `SwerveDriveWithJoysticksCommand` function has the same name as the class, and it doesn't have a return type. This is a feature of all constructors. In our robot code, it is very common for a constructor to have the `@Inject` annotation.
+
+In this case, the constructor takes a couple of parameters. Each parameter is made up of a "type" and a "parameter name" - for example `SwerveDriveSubsystem` is the name of a class.
+
+> **TIP**: If you're coming from Python, you'll notice that Java requires you to specify types in many places, whereas Python does not require this. That is because Java is a "strongly typed" language. This makes it easier for your IDE to help you to auto-complete code, and for the process that builds your code, the "compiler" to check for errors before you ever run your code. This makes it harder to accidentally make silly mistakes like passing a number to a function where a true/false was expected.
+
 ## Classes
 
-In object oriented programming languages, a "class" has a very specific meaning. For now, you can think of it like a collection of functions that operate in a specific scope or context. In Java, every code file needs to contain a class, usually matching the file name. In the example below, you would expect the code to be in a file called `Main.java`.
+In object oriented programming languages, a "class" has a very specific meaning. In Java, every code file needs to contain a class, usually matching the file name. In the example below, you would expect the code to be in a file called `Main.java`.
 
 ```java
 public class Main {
@@ -76,9 +125,7 @@ public class Main {
 }
 ```
 
-Notice how the body of the class is contained within curly braces (`{}`). All blocks of code in Java use curly braces to mark the start and end of the block.
-
-> **TIP**: If you're coming from Python, in Java the indentation doesn't impact the code execution. As long as your code is within curly braces, it is treated like a block. We still indent our code for readability, even though the language does not require it.
+Notice how the body of the class is contained within curly braces (`{}`) just like a function. All blocks of code in Java use curly braces to mark the start and end of the block.
 
 In this case, since this is a complete Java program, it needs a `main` function, but for the code you'll be writing, the `main` function is already written so you don't need to understand the meaning of it, other than that this is where a Java program starts, and only one class can have a `main` function.
 
@@ -115,53 +162,6 @@ public class CoralArmSubsystem extends BaseSetpointSubsystem<Angle> {
     // ... omitted code ...
 }
 ```
-
-## Functions
-
-All Java logic needs to live inside a function. Other code elements may live outside functions, like properties or constants, but logic always lives inside a function.
-
-In the example below, we have a class with a function named `execute`.
-
-```java
-public class SwerveDriveWithJoysticksCommand extends BaseCommand {
-    // ... omitted code ...
-    @Override
-    public void execute() {
-        swerveDrive.move(0, 0, 0);
-    }
-}
-```
-
-In a function declaration like this, `void` means that the function doesn't return anything. You could have other functions that return numbers like `double` or `int`, functions that return `String` (text), `boolean` (true/false), or "objects". The body of the function is contained within curly braces, much like a class.
-
-Sometimes functions have "annotations" - in this case `@Override`. These tell you something about the function or impact its behavior. In this case, `@Override` means that the class `BaseCommand` has an `execute` command that we are changing the behavior of in `SwerveDriveWithJoysticksCommand`. Usually IntelliJ will manage this for you.
-
-You'll see other annotations like `@Singleton` or `@Inject` - these will be covered in more advanced lessons. Don't worry about them for now.
-
-Some functions are called "constructors." They set up the context or state for a class.
-
-```java
-public class SwerveDriveWithJoysticksCommand extends BaseCommand {
-
-    SwerveDriveSubsystem swerveDrive;
-    OperatorInterface oi;
-
-    @Inject
-    public SwerveDriveWithJoysticksCommand(SwerveDriveSubsystem driveSubsystem, OperatorInterface oi) {
-        this.swerveDrive = driveSubsystem;
-        this.oi = oi;
-
-        this.addRequirements(driveSubsystem);
-    }
-    // ... omitted code ...
-}
-```
-
-You'll notice the `SwerveDriveWithJoysticksCommand` function has the same name as the class, and it doesn't have a return type. This is a feature of all constructors. In our robot code, it is very common for a constructor to have the `@Inject` annotation.
-
-In this case, the constructor takes a couple of parameters. Each parameter is made up of a "type" and a "parameter name" - for example `SwerveDriveSubsystem` is the name of a class.
-
-> **TIP**: If you're coming from Python, you'll notice that Java requires you to specify types in many places, whereas Python does not require this. That is because Java is a "strongly typed" language. This makes it easier for your IDE to help you to auto-complete code, and for the process that builds your code, the "compiler" to check for errors before you ever run your code. This makes it harder to accidentally make silly mistakes like passing a number to a function where a true/false was expected.
 
 ## Access Modifiers
 
