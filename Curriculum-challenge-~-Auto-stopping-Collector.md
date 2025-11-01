@@ -1,6 +1,6 @@
 The 2023 robot had a collector to suck in inflatable cubes. But once the collector had a cube it needed to stop intaking so hard or it would pop the cube.
 
-You're going to implement this feature from scratch yourself in this challenge.
+You're going to implement this feature from scratch yourself in this challenge. So far in the curriculum you've only been working with the drivetrain, in this challenge you'll get to program a different mechanism.
 
 The collector is a motor that you can set the power of just like you've been doing for the drive motors this whole time.
 
