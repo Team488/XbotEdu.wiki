@@ -34,13 +34,15 @@ It's time to put some code on an actual RoboRIO, instead of just running tests o
 == Getting a DriveSubsystem working ==
 The FRCRobotTemplate already has a DriveSubsystem.java, and it references the ElectricalContract class to determine which devices are being used.
 
+<b>⭐⭐ This section no longer matches the FRCRobotTemplate! We now largely use a different type of drivetrain called Swerve Drive which is not represented below. The descriptions below are still valid, but they match a different kind of robot. The code in FRCRobotTemplate will run on the Robox, and you can still practice deploying it.</b>
+
 <pre>
     @Inject
-    public DriveSubsystem(XCANTalonFactory talonFactory, XPropertyManager propManager, ElectricalContract contract, PIDManagerFactory pf) {
+    public DriveSubsystem(XCANMotorControllerFactory mcFactory, XPropertyManager propManager, ElectricalContract contract, PIDManagerFactory pf) {
         log.info("Creating DriveSubsystem");
 
-        this.leftLeader = talonFactory.create(contract.getLeftLeader());
-        this.rightLeader = talonFactory.create(contract.getRightLeader());
+        this.leftLeader = mcFactory.create(contract.getLeftLeader());
+        this.rightLeader = mcFactory.create(contract.getRightLeader());
 
         positionPid = pf.create(getPrefix() + "PositionPID");
         rotationPid = pf.create(getPrefix() + "RotationPID");
@@ -53,13 +55,23 @@ In this bot, CompetitionContract is the contract that is used when you deploy to
 
 <pre>
     @Override
-    public CANTalonInfo getLeftLeader() {
-        return new CANTalonInfo(1, true, FeedbackDevice.CTRE_MagEncoder_Absolute, true, simulationScalingValue);
+    public CANMotorControllerInfo getLeftLeader() {
+        return new CANMotorControllerInfo(
+                            "LeftLeader",
+                            MotorControllerType.SparkMax,
+                            CANBusId.RIO,
+                            31,
+                            new CANMotorControllerOutputConfig());
     }
 
     @Override
-    public CANTalonInfo getRightLeader() {
-        return new CANTalonInfo(2, true, FeedbackDevice.CTRE_MagEncoder_Absolute, true, simulationScalingValue);
+    public CANMotorControllerInfo getRightLeader() {
+        return new CANMotorControllerInfo(
+                            "RightLeader",
+                            MotorControllerType.SparkMax,
+                            CANBusId.RIO,
+                            32,
+                            new CANMotorControllerOutputConfig());
     }
 </pre>
  
