@@ -35,6 +35,7 @@ git submodule update
 
 IntlliJ requires some additional configuration after you load a project for the first time:
 
+<img width="416" height="158" alt="image" src="https://github.com/user-attachments/assets/a324e688-b384-40e1-b46a-9555e84e421e" />
 <img width="717" height="479" alt="image" src="https://github.com/user-attachments/assets/782ef074-b50c-49e1-8411-b194f76f5d70" />
 <img width="1842" height="1260" alt="image" src="https://github.com/user-attachments/assets/c3e24666-8a06-4e25-ac8c-1a5e050bc30b" />
 <img width="1862" height="856" alt="image" src="https://github.com/user-attachments/assets/078485d5-28e2-4549-9a1d-fdeb771fa2da" />
