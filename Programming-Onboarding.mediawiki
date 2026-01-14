@@ -40,6 +40,8 @@ A quick sanity check is look for a program called `2025 WPILib VS Code`, if it's
 ==Installing/Updating FRC Game Tools==
 ''It is recommended to uninstall any previous FRC related files according to the instructions''
 
+For Macs, go here and read this instead: [https://github.com/Team488/XbotEdu/wiki/Setting-up-QDriverStation-for-Macs Here]
+
 Go here and follow the instructions: https://docs.wpilib.org/en/stable/docs/zero-to-robot/step-2/frc-game-tools.html
 
 * When installing the FRC Game Tools, you'll be prompted to login. Go ahead and create a new account. You can set Organization to team488.
@@ -47,8 +49,6 @@ Go here and follow the instructions: https://docs.wpilib.org/en/stable/docs/zero
 
 == Installing WPILib Tools ==
 '''''Note:''' It is easy to miss a step here, read the instructions carefully!''
-
-For Macs, go here and read this instead: [https://github.com/Team488/XbotEdu/wiki/Setting-up-QDriverStation-for-Macs Here]
 
 For Windows: [https://docs.wpilib.org/en/stable/docs/zero-to-robot/step-2/wpilib-setup.html Go here]
 # Follow the '''WPILib Installation Guide''' steps.
