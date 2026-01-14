@@ -48,6 +48,8 @@ Go here and follow the instructions: https://docs.wpilib.org/en/stable/docs/zero
 == Installing WPILib Tools ==
 '''''Note:''' It is easy to miss a step here, read the instructions carefully!''
 
+For Macs, go here and read this instead: [https://github.com/Team488/XbotEdu/wiki/Setting-up-QDriverStation-for-Macs Here]
+
 For Windows: [https://docs.wpilib.org/en/stable/docs/zero-to-robot/step-2/wpilib-setup.html Go here]
 # Follow the '''WPILib Installation Guide''' steps.
 # When in [https://github.com/wpilibsuite/allwpilib/releases GitHub] to download your appropriate installers, scroll down until you reach "assets" and choose your appropriate installer. Continue following the Instructions.   
@@ -55,8 +57,6 @@ For Windows: [https://docs.wpilib.org/en/stable/docs/zero-to-robot/step-2/wpilib
 # There will be checkboxes signaling whether or not you have the required files. If greyed out and checked it means it is installed, otherwise the installer will install what you need.
 
 Once you hit the "Post-Installation" step in the WPILib Installation Guide, you can stop.
-
-For Macs: [https://github.com/Team488/XbotEdu/wiki/Setting-up-QDriverStation-for-Macs, Go here]
 
 == Installing and Configuring IntelliJ ==
 
