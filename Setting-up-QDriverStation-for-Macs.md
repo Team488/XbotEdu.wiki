@@ -5,7 +5,7 @@ Step 1: Head to this link and download the zip file for Macs: [Link](https://git
 Step 2: After you have downloaded the zip file, open it in Finder, this should automatically unzip the file into an application.
 
 Step 3: Click on the application to try and open it. If it prompts a malware:
-- Get the file-path to the application, right click the app, and hold the OPTION key, this should give you the option to copy the file-path to the application.
-- Open up Terminal, and run ```xattr -d com.apple.quarantine file-path```
+- Throw the application to inside the Application tab in Finder
+- Open up Terminal, and run ```xattr -d com.apple.quarantine /Applications/QDriverStation.app```
 
 Now, it should no longer be marked as malware and you can open QDriverStation!
