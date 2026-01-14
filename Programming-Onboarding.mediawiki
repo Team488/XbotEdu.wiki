@@ -70,7 +70,7 @@ For Macs: [https://github.com/Team488/XbotEdu/wiki/Setting-up-QDriverStation-for
 
 == Installing Device Programming Tools ==
 
-Rev Hardware Client and Phoenix Tuner X are programs used to set up motor controllers and other similar devices.
+Rev Hardware Client and Phoenix Tuner X are programs used to set up motor controllers and other similar devices. Not everyone needs to use these, but they can be helpful to have if you are working on bringing up a brand new robot.
 
 # Go to [https://docs.revrobotics.com/rev-hardware-client-2 the REV Hardware Client 2 instructions] and follow the installation instructions.
 # Install Phoenix Tuner X from the [https://apps.microsoft.com/detail/9nvv4pwdw27z?hl=en-US&gl=US Microsoft Store].
