@@ -1,3 +1,8 @@
+Welcome to Team 488 XBOT's programming discipline! This document will guide you through setting up the accounts and software you'll need to complete the XbotEdu curriculum.
+
+> [!NOTE]
+> This document describes only the tools you'll need to complete the XbotEdu curriculum. **If you are a programming student during competition season, you'll need to set up a few additional accounts and tools.** Please see the <a href="Programming-Onboarding" class="wikilink" title="Programming Onboarding">in-season Programming Onboarding</a> for more instructions.
+
 > [!IMPORTANT]
 > **Please don't skip any steps** during this onboarding process. Doing so always results in pain down the road as we try to figure out which steps you did or didn't do!
 
@@ -75,3 +80,10 @@ Go here: <https://docs.wpilib.org/en/latest/docs/getting-started/getting-started
 6.  Restart IntelliJ to load the new plugins.
 7.  From the Welcome screen, on the Projects tab, find the link "Configure FRC Team Number". Enter 488 in the dialog box and save the team number.
 8.  From the Welcome screen, on the Customize tab, select VSCode under Keymap (optional, but recommended).
+
+## Done!
+
+Now you should have everything set up to complete the XbotEdu curriculum. Enjoy!
+
+> [!WARNING]
+> Remember, **if you are a programming student during competition season, you'll need to set up a few additional accounts and tools.** Please see the <a href="Programming-Onboarding" class="wikilink" title="Programming Onboarding">in-season Programming Onboarding</a> for more instructions.
