@@ -50,3 +50,5 @@ This curriculum is meant to be a living program that continues to improve/evolve
 [https://docs.wpilib.org/en/stable/ WPILib]: Documentation for WPILib, which we use extensively in the robot code
 
 [https://opencv.org/ OpenCV]: For those interested in Vision Programming, you can check out this open source computer vision library that is used some years
+
+[https://learngitbranching.js.org/ learn git branching]: If you want to learn git better, especially terminal commands, this fun online game will walk you through a lot of important concepts and commands.
