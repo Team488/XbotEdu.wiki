@@ -54,7 +54,7 @@ What does the above program do? It simply writes the text `Hello, World!` and th
 
 ## Code Organization
 
-Java code is organized into "packages." All you really need to knwo here is that the package declared in a code file will generally match the folder structure that the file was placed in.
+Java code is organized into "packages." All you really need to know here is that the package declared in a code file will generally match the folder structure that the file was placed in.
 
 For a file with the following package declaration, it will be placed in either `src/main/java/competition` or `src/test/java/competition`.
 
