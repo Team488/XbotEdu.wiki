@@ -19,13 +19,6 @@ Slack is kind of a modern IRC chat tool and we use it as our primary communicati
 
 https://xbot.slack.com/
 
-==Asana==
-Asana is our light-weight task tracking system. We use it to keep track of what's currently being worked on by who as well as what's on deck next. 
-# Ask a programmer to add you to the Asana workspace. If you tell them your gmail account you can just use that to sign in.
-# Navigate to http://www.asana.com
-
-Note that seattleschools.org email addresses don't seem to allow you to join our organization. If you have a gmail address, that works best. If Asana forces you to sign in with your seattleschools.org email address, you can clear your browser cookies to sign in with your personal email.
-
 =Software Install=
 If you're borrowing a laptop from the team it might already have some of the required software on it, ask someone to help you figure out what's missing.
 
