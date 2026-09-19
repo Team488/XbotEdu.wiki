@@ -128,7 +128,7 @@ These tests will not pass initially. It is your job to modify both TankDriveWith
 Now it’s time to start writing some Java code to make your new tank drive project actually do something. If you get really stuck, take a look at this page: [[Tank Drive Solution]].
 
 The DriveSubsystem needs to know how to drive like a tank. You'll need to fill in code for the method "tankDrive" so that it takes in two values (how much left power, and how much right power) and tells the motors what to do based on it. We've given you a working solution for the left-side but you'll need to make it also work for the right. Some useful tips:
-* Motors can be told to spin by calling XCANTalon.simpleSet(double value). An example would be: "frontLeft.simpleSet(0.5)". This would set the front left motor to run at 50% power.
+* Motors can be told to spin by calling XCANTalon.setPower(double value). An example would be: "frontLeft.setPower(0.5)". This would set the front left motor to run at 50% power.
 ** The minimum value (full reverse) is -1. The maximum value (full forward) is 1. 0 means "stop."
 
 
