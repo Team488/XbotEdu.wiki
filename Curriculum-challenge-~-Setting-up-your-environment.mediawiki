@@ -17,12 +17,7 @@ A 'fork' is a personal copy of a code repository. Forking a repository allows yo
 
 # If you haven’t already, you will [[Use GitHub Desktop to clone]] that forked XbotEdu repository locally. 
 
-
-'''Note:''' If you didn't use GitHub Desktop to clone (eg. You used the command line, like a GitWizard), run the following commands:
-<pre>
-git submodule init
-git submodule update
-</pre>
+Note: don't clone inside of a OneDrive folder or you'll have problems later.
 
 === Open the Edu projects in IntelliJ ===
 
