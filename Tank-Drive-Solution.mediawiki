@@ -38,8 +38,8 @@ public class DriveSubsystem extends BaseSubsystem {
     }
 
     public void tankDrive(double leftPower, double rightPower) {
-        frontRight.simpleSet(rightPower);
-        frontLeft.simpleSet(leftPower);
+        frontRight.setPower(rightPower);
+        frontLeft.setPower(leftPower);
     }
     
     @Override
