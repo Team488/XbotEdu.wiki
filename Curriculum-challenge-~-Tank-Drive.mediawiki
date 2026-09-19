@@ -39,8 +39,9 @@ Open up the DriveSubsystem file in IntelliJ. (<code>src/main/java/competition/su
 It has two major sections. The first is where we declare what "things" this Subsystem is in control of. In this case, the Subsystem is responsible for two motors (referred to as XCANTalon because it's a [https://www.vexrobotics.com/217-8080.html Talon] motor controller accessed via [https://en.wikipedia.org/wiki/CAN_bus CAN]):
 
 <pre>
-	public XCANTalon frontLeft;
-        public XCANTalon frontRight;
+    public final XCANMotorController frontLeft;
+    public final XCANMotorController frontRight;
+
 </pre>
 
 The second is the "constructor", where the Subsystem actually takes ownership of ports on the robot:
@@ -51,15 +52,13 @@ The second is the "constructor", where the Subsystem actually takes ownership of
         log.info("Creating DriveSubsystem");
         // instantiate speed controllers and sensors here, save them as class members
 
-        this.frontLeft = talonFactory
-                .create(new CANTalonInfo(1, true, FeedbackDevice.CTRE_MagEncoder_Absolute, false, simulatedEncoderFactor));
-        this.frontRight = talonFactory
-                .create(new CANTalonInfo(2, true, FeedbackDevice.CTRE_MagEncoder_Absolute, false, simulatedEncoderFactor));
+        this.frontLeft = motorControllerFactory
+                .create(new CANMotorControllerInfo("FrontLeft", 1), this.getPrefix(), "FrontLeft");
+        this.frontRight = motorControllerFactory
+                .create(new CANMotorControllerInfo("FrontRight", 2), this.getPrefix(), "FrontRight");
 
-        frontLeft.createTelemetryProperties(this.getPrefix(), "frontLeft");
-        frontRight.createTelemetryProperties(this.getPrefix(), "frontRight");
-
-        this.register();
+        pf.setPrefix(this);
+        dp = pf.createPersistentProperty("DriveSubsystem", 1.5);
     }
 </pre>
 
