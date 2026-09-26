@@ -14,7 +14,7 @@ When the driver presses a button (which invokes your command), all robot power i
 
 Example: User has left joystick at 100% forward. The left motors are outputting 100% forward power. User then presses the button while holding joystick forward. The left motors should now be outputting 50% power.
 
-* Command you'll be filling in: TogglePrecisionDriveCommand (this file already exists - find it under * File: src\main\java\competition\subsystems\commands\TogglePrecisionDriveCommand)
+* Command you'll be filling in: TogglePrecisionDriveCommand <pre>(src\main\java\competition\subsystems\commands\TogglePrecisionDriveCommand)<pre>
 * Unit test: TogglePrecisionDriveCommandTest
 
 Hints:
