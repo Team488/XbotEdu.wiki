@@ -1,11 +1,16 @@
-If you are on a Mac, you can't really download the FRC Game Tools because they are Windows only. As an alternative, we can download QDriverStation (which is a replacement for the FRC Driver Station) in FRC Game Tools, and it's the Game Tool that we use the most often.
+The FRC Game Tools are Windows-only, so you can't install them on a Mac. The tool from that bundle we use most often is the **FRC Driver Station** - the program that enables and disables the robot. QDriverStation is a third-party replacement for it that does run on macOS.
 
-Step 1: Head to this link and download the zip file for Macs: [Link](https://github.com/FRC-Utilities/QDriverStation/releases/tag/v21.04)
+> [!NOTE]
+> QDriverStation is unofficial. It's fine for working on the robot at home or in the shop, but at competition we use the official FRC Driver Station on a Windows laptop.
 
-Step 2: After you have downloaded the zip file, open it in Finder, this should automatically unzip the file into an application.
+1. Download the Mac zip file from the [QDriverStation v21.04 release](https://github.com/FRC-Utilities/QDriverStation/releases/tag/v21.04). (April 2021 is still the newest release - that's expected, not a mistake.)
+2. Open the zip in Finder. It should unzip into an application.
+3. Click the application to open it. macOS will likely refuse, saying it can't check the app for malicious software. To get past that:
+   - Move `QDriverStation.app` into your **Applications** folder.
+   - Open Terminal and run:
 
-Step 3: Click on the application to try and open it. If it prompts a malware:
-- Throw the application to inside the Application tab in Finder
-- Open up Terminal, and run ```xattr -d com.apple.quarantine /Applications/QDriverStation.app```
+     ```
+     xattr -d com.apple.quarantine /Applications/QDriverStation.app
+     ```
 
-Now, it should no longer be marked as malware and you can open QDriverStation!
+It should now open normally.
