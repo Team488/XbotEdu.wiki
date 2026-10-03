@@ -1,10 +1,12 @@
 = Overview =
 
-Wifi IP =  10.4.88.2
-USB IP = 172.22.11.2
 Time to actually get some code onto a robot computer (a RoboRIO) instead of just running it on your laptop. By the end of this, you will know how to deploy code onto the Robox and potentially even one of our older competition robots!
 
-If you only did the minimal computer setup at the start of the curriculum, you may need to install the FRC Update Suite from [[Programming-Onboarding|Full Programming Onboarding]]. Check if you have '''FRC Driver Station''' installed - if you don't have it, you will need to install the FRC Update Suite.
+Handy addresses for later in this page:
+* Wifi IP = 10.4.88.2
+* USB IP = 172.22.11.2
+
+If you only did the minimal computer setup at the start of the curriculum, you may need to install the FRC Game Tools from [[Programming-Onboarding|Full Programming Onboarding]]. Check if you have '''FRC Driver Station''' installed - if you don't have it, you will need to install the FRC Game Tools.
 
 = The Robox = 
 The Robox is a "robot-in-a-box" that we built a few years ago and have been using for all sorts of testing ever since.
@@ -28,13 +30,13 @@ The Robox is a "robot-in-a-box" that we built a few years ago and have been usin
 It's time to put some code on an actual RoboRIO, instead of just running tests on your computer. We are going to use the FRCRobotTemplate project, a stripped-down "skeleton" project that has just enough code to boot up. Every year, we build the code for the competition robot using this template.
 
 # Create a new repository using our template as a base: https://github.com/new?template_name=FRCRobotTemplate&template_owner=Team488
-# Clone your fork onto your computer
+# Clone your new repository onto your computer (this one is generated from a template, so it isn't a fork like XbotEdu was)
 # Open the project in IntelliJ
 
 == Getting a DriveSubsystem working ==
 The FRCRobotTemplate already has a DriveSubsystem.java, and it references the ElectricalContract class to determine which devices are being used.
 
-<b>⭐⭐ This section no longer matches the FRCRobotTemplate! We now largely use a different type of drivetrain called Swerve Drive which is not represented below. The descriptions below are still valid, but they match a different kind of robot. The code in FRCRobotTemplate will run on the Robox, and you can still practice deploying it.</b>
+<b>⭐⭐ This section no longer matches the FRCRobotTemplate! We now largely use a different type of drivetrain called Swerve Drive which is not represented below. The descriptions below are still valid as concepts, but the class and method names have moved on - the current template has no getLeftLeader()/getRightLeader(), and its contracts describe swerve modules instead. The code in FRCRobotTemplate will run on the Robox, and you can still practice deploying it. Treat the snippets below as an illustration of the idea, and ask a mentor for the current wiring.</b>
 
 <pre>
     @Inject
@@ -51,7 +53,7 @@ The FRCRobotTemplate already has a DriveSubsystem.java, and it references the El
 
 On our robots, we typically have multiple implementations of the ElectricalContract. You can think of each copy of the ElectricalContract as a mapping for a specific robot. As an example, you might have a real robot chassis with one device mapping, but the Robox might have different mappings.
 
-In this bot, CompetitionContract is the contract that is used when you deploy to a robot or the Robox. The default contract assumes that there are motors on channels 1 and 2.
+In the current template you'll find several of these side by side in <code>src/main/java/competition/electrical_contract/</code>: one per season (<code>Contract2023</code>, <code>Contract2025</code>, <code>Contract2026</code>), a <code>RoboxContract</code> for the Robox, and a <code>UnitTestCompetitionContract</code> for tests. The Robox is the one you want for this challenge.
 
 <pre>
     @Override
@@ -94,7 +96,7 @@ BUILD SUCCESSFUL in 19s
 </pre>
 
 == Enabling the Robot ==
-# Open the FRC Driver Station on your computer (should have already been installed during onboarding as part of the FRC Update Suite).
+# Open the FRC Driver Station on your computer (should have already been installed during onboarding as part of the FRC Game Tools).
 # Click the gear icon on the left side of your screen, in that screen make the team number "488".
-# If you're using an actual robot, make sure your hand is hovering over the ENTER key. Pressing ENTER will disable the robot at anytime.
+# If you're using an actual robot, make sure your hand is hovering over the ENTER key. Pressing ENTER will disable the robot at any time.
 # Enable the robot, and observe what happens.
