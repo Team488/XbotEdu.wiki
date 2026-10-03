@@ -6,7 +6,7 @@ The collector is a motor that you can set the power of just like you've been doi
 
 Your first step is to implement a basic Subsystem and Commands for this collector mechanism that can run the motors forwards and backwards.
 
-From there, you'll add in the ability to detect that a cube has been intaked and the motor should stop trying so hard.
+From there, you'll add in the ability to detect that a cube has been collected and the motor should stop trying so hard.
 
 # Creating a new robot project from our template
 
@@ -22,24 +22,27 @@ Create a new folder (aka 'package' in java) in the `subsystems` folder called `c
 
 Create a new java class `CollectorSubsystem` that inherits from `BaseSubsystem`.
 
-It should have a `XCANSparkMax` motor inside of it that you can make go forward, backwards or stop with functions.
+It should have a `XCANMotorController` motor inside of it that you can make go forward, backwards or stop with functions.
 
-To make this motor in code, in your constructor as for `XCANSparkMax.XCANSparkMaxFactory sparkMaxFactory`
+To make this motor in code, ask for `XCANMotorController.XCANMotorControllerFactory motorControllerFactory` in your constructor.
 
 And then in your constructor you can create the motor with:
 ```java
-this.collectorMotor = sparkMaxFactory.createWithoutProperties(new DeviceInfo("Collector",25, true), getPrefix(), "CollectorMotor");
+this.collectorMotor = motorControllerFactory.create(
+        new CANMotorControllerInfo("Collector", 25), getPrefix(), "CollectorMotor");
 ```
+
+This is the same factory you saw in the XbotEdu `DriveSubsystem`. The `25` is the CAN device ID - use whatever ID the collector motor actually has on the robot.
 
 Use `PropertyFactory` (you can ask for it in your constructor) to create `DoubleProperty`s for the amount of power for intake vs eject, that way you can tweak the number quickly without having to redeploy.
 
-# Create intake, outake and stop Commands
+# Create intake, outtake and stop Commands
 
 Create 3 new classes: `IntakeCollectorCommand`, `OuttakeCollectorCommand`, and `StopCollectorCommand` that extend `BaseCommand`
 
-Map intake/outtake to reasonable buttons on the gamepad.
+Map intake/outtake to reasonable buttons on the gamepad, the same way you mapped precision drive in [[Curriculum challenge ~ Altering Tank Drive]].
 
-Make `StopCollector` the default command for your new subsystem so the motor will stop when no buttons are pressed.
+Make `StopCollectorCommand` the default command for your new subsystem so the motor will stop when no buttons are pressed.
 
 # Test what you've done so far on the 2023 robot
 
@@ -49,7 +52,7 @@ Verify each button does what you expect.
 
 # Update intake logic so it doesn't pop cubes
 
-You can read the velocity that the motor is turning. Using this, we can try to detect if we're trying to intake but the motor isn't actually turning very fast anymore (because a cube is stuck in it). Once we've detected that, we can send a weaker power to the motors to keep the cube in the intake but not pop it!
+You can read the velocity that the motor is turning with `collectorMotor.getVelocity()`. That gives you an `AngularVelocity`, so call `.in(RPM)` on it to get a plain number you can compare against. Using this, we can try to detect if we're trying to intake but the motor isn't actually turning very fast anymore (because a cube is stuck in it). Once we've detected that, we can send a weaker power to the motors to keep the cube in the intake but not pop it!
 
 When this is working, you should be able to run your intake command on the real robot and try feeding it a cube and verify the motor stops once the cube is acquired.
 
