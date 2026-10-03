@@ -10,4 +10,27 @@ Advanced:
 
 == Git ==
 
+Git is the specific source control system we use. A few terms you'll see constantly:
+
+* '''Repository''' (or "repo") - a project's folder of code, plus the entire history of every change ever made to it. <tt>XbotEdu</tt> is a repository.
+* '''Clone''' - make a copy of a repository on your own computer so you can work on it. See [[Use GitHub Desktop to clone]].
+* '''Commit''' - a saved snapshot of your changes, with a short message describing what you did. Commits are the "backups of what your code was like in the past" from above.
+* '''Branch''' - a separate line of commits. You make a branch so your half-finished work doesn't disturb everyone else. The main branch is called <tt>main</tt>.
+* '''Push''' / '''Pull''' - send your commits up to the shared copy, or bring other people's commits down to yours.
+* '''Merge''' - combine the commits from one branch into another.
+
+You don't have to memorize these. Most of what you'll do day to day is: make a branch, make some commits, push them, and open a pull request.
+
+Most people on the team use '''GitHub Desktop''', which does all of the above with buttons instead of typed commands. Using Git from the terminal is a good thing to learn eventually, but it isn't required.
+
 == github.com ==
+
+Git keeps the history; '''GitHub''' is the website that hosts the shared copy everyone works from. Our code lives in the [https://github.com/Team488 Team 488 organization].
+
+GitHub also adds things Git itself doesn't have:
+
+* '''Forks''' - your own copy of someone else's repository on GitHub. The curriculum has you work in a fork of XbotEdu, so you can experiment without affecting the original.
+* '''Pull requests''' - how you propose that your branch be merged, and how teammates review your code first. See [[Curriculum-challenge-~-Making-a-Pull-Request|Making a Pull Request]].
+* '''Issues''' - a place to track bugs and work to be done.
+
+If you want a more thorough introduction, GitHub's own [https://docs.github.com/en/get-started/start-your-journey/hello-world Hello World guide] walks through branches, commits and pull requests in about 15 minutes.
