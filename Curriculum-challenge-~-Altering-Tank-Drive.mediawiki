@@ -14,11 +14,12 @@ When the driver presses a button (which invokes your command), all robot power i
 
 Example: User has left joystick at 100% forward. The left motors are outputting 100% forward power. User then presses the button while holding joystick forward. The left motors should now be outputting 50% power.
 
-* Command you'll be filling in: TogglePrecisionDriveCommand - You will find it at: src\main\java\competition\subsystems\commands\TogglePrecisionDriveCommand
-* Unit test: TogglePrecisionDriveCommandTest
+* Command you'll be filling in: TogglePrecisionDriveCommand - You will find it at: <code>src\main\java\competition\subsystems\drive\commands\TogglePrecisionDriveCommand.java</code>
+* Unit test: TogglePrecisionDriveCommandTest (<code>src\test\java\competition\subsystems\drive\TogglePrecisionDriveCommandTest.java</code>)
 
 Hints:
 * We want to modify the behavior of the DriveSubsystem until this method is called again. This means we'll need to use TogglePrecisionDriveCommand to save some information into the DriveSubsystem every time the command runs.
+* This command only needs to do its work once, so your code goes in <code>initialize()</code> rather than <code>execute()</code>. Read the comments already in the file - they walk through two different ways to structure it.
 
 === Arcade Drive (Advanced) ===
 
@@ -28,10 +29,12 @@ Example: User has joystick full forward. Robot drives forward. User has joystick
 
 How you achieve this is up to you, there are algorithms online you can research or come up with your own solution. The tests just verify some basic cases.
 
-* Command: ArcadeDriveWithJoysticksCommand
-* Unit test: ArcadeDriveTest
+* Command: ArcadeDriveWithJoysticksCommand (<code>src\main\java\competition\subsystems\drive\commands\ArcadeDriveWithJoysticksCommand.java</code>)
+* Unit test: ArcadeDriveTest (<code>src\test\java\competition\subsystems\drive\ArcadeDriveTest.java</code>)
 
-'''Hint''': when calling x and y values from the operator interface, use leftJoystick.
+'''Hints''':
+* Arcade drive uses only the left stick, so read both of its axes with <code>operatorInterface.gamepad.getLeftVector()</code>. The Y value is forward/backward and the X value is rotation.
+* In the tests, a '''positive''' X value means turn '''left'''. Turning left at full power means the left side drives backwards while the right side drives forwards.
 
 We use Xbox and similar controllers for driving the robot:
 
@@ -41,13 +44,14 @@ We use Xbox and similar controllers for driving the robot:
 
 Now that we've written and tested our new commands, let's map them to some gamepad buttons so you can try them out while driving a real or simulated robot!
 
-* File: src\main\java\competition\operator_interface\OperatorCommandMap.java
+* File: <code>src\main\java\competition\operator_interface\OperatorCommandMap.java</code>
 
 This file is where all button to command mapping happens. Let's add a new mapping for your precision drive command:
-* Add a new parameter to the setupMyCommands function 
+* Add a new parameter to the setupMyCommands function
 <pre>TogglePrecisionDriveCommand togglePrecisionDriveCommand</pre>
-* Now in the body of the function, let's map this command to the 'A' button of our controller:
+* Now in the body of the function, where it says "Add new button mappings here!", let's map this command to the 'A' button of our controller:
 <pre>operatorInterface.gamepad.getifAvailable(XboxButton.A).whileTrue(togglePrecisionDriveCommand);</pre>
+* IntelliJ will flag <code>TogglePrecisionDriveCommand</code> as unknown until it is imported. Press <kbd>Alt</kbd>+<kbd>Enter</kbd> on the red text and choose the import option. (<code>XboxButton</code> is already imported in this file.)
 
 Try it out in the simulator by driving around, pressing A and seeing if the drive is slowed as expected.
 
