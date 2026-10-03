@@ -20,10 +20,9 @@ Since the robot is complicated, we use a well-known "architecture" (way of contr
 
 When working on the curriculum, you'll only have to work with '''Subsystems''' and '''Commands'''. The test cases will run your '''Commands''' on your '''Subsystems'''.
 
-There's one more important robot part that isn't really a part of the robot at all - the ''OperatorInterface''. This is a fancy name for some joysticks and buttons connected to a laptop. Here is an example:
-* http://604robotics.com/wordpress/wp-content/gallery/2014-san-diego-regional/IMG_6509.jpg
+There's one more important robot part that isn't really a part of the robot at all - the ''OperatorInterface''. This is a fancy name for some joysticks and buttons connected to a laptop. [http://604robotics.com/wordpress/wp-content/gallery/2014-san-diego-regional/IMG_6509.jpg Here is an example of a full driver station].
 
-The OperatorInterface contains objects that represent all those joysticks and buttons and switches and such. If you want the robot to respond to human input, you need to use it in your code.
+The OperatorInterface contains objects that represent all those joysticks and buttons and switches and such. If you want the robot to respond to human input, you need to use it in your code. In XbotEdu the OperatorInterface is simple - it holds a single <code>gamepad</code> (an Xbox-style controller), which has both of the sticks you need for tank drive.
 
 == What you'll be doing ==
 There are 3 Java class files that you'll be interacting with:
@@ -36,7 +35,7 @@ Let's take a look at these three classes in more detail.
 === DriveSubsystem ===
 Open up the DriveSubsystem file in IntelliJ. (<code>src/main/java/competition/subsystems/drive/DriveSubsystem.java</code>)
 
-It has two major sections. The first is where we declare what "things" this Subsystem is in control of. In this case, the Subsystem is responsible for two motors (referred to as XCANTalon because it's a [https://www.vexrobotics.com/217-8080.html Talon] motor controller accessed via [https://en.wikipedia.org/wiki/CAN_bus CAN]):
+It has two major sections. The first is where we declare what "things" this Subsystem is in control of. In this case, the Subsystem is responsible for two motors (referred to as XCANMotorController because they are motor controllers accessed via [https://en.wikipedia.org/wiki/CAN_bus CAN]):
 
 <pre>
     public final XCANMotorController frontLeft;
@@ -48,7 +47,8 @@ The second is the "constructor", where the Subsystem actually takes ownership of
 
 <pre>
     @Inject
-    public DriveSubsystem(XCANTalonFactory talonFactory, ElectricalContract electricalContract) {
+    public DriveSubsystem(XCANMotorController.XCANMotorControllerFactory motorControllerFactory,
+                          ElectricalContract electricalContract, PropertyFactory pf) {
         log.info("Creating DriveSubsystem");
         // instantiate speed controllers and sensors here, save them as class members
 
@@ -62,15 +62,15 @@ The second is the "constructor", where the Subsystem actually takes ownership of
     }
 </pre>
 
-The robot has a certain number of physical ports, and we can attach one motor to each. In the paint diagram above, you can see that the robot's front left motor is plugged into port #1. In the code, the frontLeft XCANTalon is assigned to <code>talonFactory.create(new CANTalonInfo(1, ...))</code>. This is not a coincidence.
+The robot has a certain number of physical ports, and we can attach one motor to each. In the paint diagram above, you can see that the robot's front left motor is plugged into port #1. In the code, the frontLeft motor is created with <code>new CANMotorControllerInfo("FrontLeft", 1)</code> - that <code>1</code> is the same port #1. This is not a coincidence.
 
 === TankDriveWithJoysticksCommand ===
-Open up the TankDriveWithJoysticksCommand file in IntelliJ: (<code>src/main/java/competitions/subsystems/drive/commands/TankDriveWithJoysticksCommand.java</code>)
+Open up the TankDriveWithJoysticksCommand file in IntelliJ: (<code>src/main/java/competition/subsystems/drive/commands/TankDriveWithJoysticksCommand.java</code>)
 
 It has three major sections.
 * What this Command has access to.
 * What this Command will do the very first time it is called.
-* What this Command will do 20x a second until it is finished.
+* What this Command will do about 50x a second until it is finished.
 
 ==== What this Command has access to ====
 
@@ -98,28 +98,38 @@ This Command knows about two entities:
 
 Right now, this is empty - so when this Command is called for the first time, it will just do nothing.
 
-==== What this command will do 20x a second until it is finished ====
+==== What this command will do about 50x a second until it is finished ====
 
 <pre>
     @Override
     public void execute() {
-               // Execute command 20x a second until it is finished
+        // You need to get values from the joysticks and pass them into the motors.
+
+        // Get values from the joysticks:
+        // Here's how to get how far the left joystick's Y-axis is pushed:
+        double leftValue = operatorInterface.gamepad.getLeftVector().getY();
+        // TODO: get how far the RIGHT joystick's Y-axis is pushed as well
+
+        // Pass values into the DriveSubsystem so it can control motors:
+        // right now, this just sends the left power to the left part of the drive.
+        // You'll need to give it a right power value as well.
+        drive.tankDrive(leftValue, 0);
     }
 </pre>
 
-Execute: what the robot does 20 times a second until it is told to stop. Eventually you will fill this in with the logic that translates user input (via joysticks and buttons) into instructions for the DriveSubsystem.
+Execute: what the robot does about 50 times a second (once every 20 milliseconds) until it is told to stop. This is where you translate user input (via joysticks and buttons) into instructions for the DriveSubsystem. The left side is done for you; follow the <code>TODO</code> comments to finish the right side.
 
 === TankDriveTest ===
-Open up the TankDriveTest file in IntelliJ. (<code>src/test/java/competition/subsystems.drive/TankDriveTest.java</code>)
+Open up the TankDriveTest file in IntelliJ. (<code>src/test/java/competition/subsystems/drive/TankDriveTest.java</code>)
 
-This file contains a few simple tests of your code. It will send inputs into the TankDriveWithJosticksCommand (by manipulating fake joysticks) and call Initialize and Execute. Then it will read the output of the fake motors in the DriveSubsystem to see if they are moving in the expected way.
+This file contains a few simple tests of your code. It will send inputs into the TankDriveWithJoysticksCommand (by manipulating fake joysticks) and call Initialize and Execute. Then it will read the output of the fake motors in the DriveSubsystem to see if they are moving in the expected way.
 
-You won't need to modify any of the code in here, but you should know how to run the tests. There are a number of ways to do that, but any easy way is as follows:
+You won't need to modify any of the code in here, but you should know how to run the tests. There are a number of ways to do that, but an easy way is as follows:
 * Have the file open.
 * There will be an icon to the left of <code>public void</code> with a green arrow. Click it and select Run Test from the menu.
 * If the output hasn't popped up, click the icon that looks like a Play button in the left rail of IntelliJ.
 
-[[https://github.com/Team488/XbotEdu/assets/3144757/b5f574d4-0f90-44ad-adad-fb3739020c13.png]]
+<img src="https://github.com/Team488/XbotEdu/assets/3144757/b5f574d4-0f90-44ad-adad-fb3739020c13" />
 
 These tests will not pass initially. It is your job to modify both TankDriveWithJoysticksCommand and DriveSubsystem to make the tests pass.
 
@@ -128,17 +138,18 @@ These tests will not pass initially. It is your job to modify both TankDriveWith
 Now it’s time to start writing some Java code to make your new tank drive project actually do something. If you get really stuck, take a look at this page: [[Tank Drive Solution]].
 
 The DriveSubsystem needs to know how to drive like a tank. You'll need to fill in code for the method "tankDrive" so that it takes in two values (how much left power, and how much right power) and tells the motors what to do based on it. We've given you a working solution for the left-side but you'll need to make it also work for the right. Some useful tips:
-* Motors can be told to spin by calling XCANTalon.setPower(double value). An example would be: "frontLeft.setPower(0.5)". This would set the front left motor to run at 50% power.
+* Motors can be told to spin by calling setPower(double value). An example would be: "frontLeft.setPower(0.5)". This would set the front left motor to run at 50% power.
 ** The minimum value (full reverse) is -1. The maximum value (full forward) is 1. 0 means "stop."
 
 
 The TankDriveWithJoysticksCommand needs to get values from the human and then tell the DriveSubsystem what to do. Some useful tips:
-* The fake human in the test is going to use the Left joystick and the Right joystick located in the OperatorInterface.
-* The joysticks have axes: http://a54.idata.over-blog.com/1/27/40/16/Evolution-joystick/Joystick-XYZ.png.
+* The fake human in the test uses the left and right sticks on the <code>gamepad</code> in the OperatorInterface. You read them with <code>operatorInterface.gamepad.getLeftVector().getY()</code> and <code>operatorInterface.gamepad.getRightVector().getY()</code>.
+* Each stick has an X axis and a Y axis. For tank drive you only need the Y (vertical) axis of each stick:
+
+[[images/Joystick_Controller.png]]
+
 * When the fake human presses forward on the joystick, they expect the robot to go forward.
 * The maximum value for a joystick axis is +1, and the minimum value is -1, with 0 being "not pushed along this axis."
-
-Inside the DriveSubsystem's tankDrive() method you'll also need to make sure the passed in power goes to the right motor.
 
 == Driving a simulated Robot ==
 
@@ -147,14 +158,14 @@ We have a robot simulator that lets us test out robot code without physically ha
 These instructions assume you have access to a USB Gamepad. The team usually has extra of these so ask if you don't have one.
 
 To try it out with your tank-drive code so far follow these steps:
-* In intelliJ, in the top-right corner select the "Simulate Robot" launch configuration and then click the green play triangle beside it
+* In IntelliJ, in the top-right corner select the "Simulate Robot" launch configuration and then click the green play triangle beside it
 <img src="https://github.com/user-attachments/assets/cdeb67b8-27b7-4e70-886a-a6dda0f23fb8">
 ** This will open a new window called "Robot Simulation"
 ** On this new window, drag your gamepad from under "System Joysticks" on the left into the Joystick[0] slot (which is what operatorInterface.gamepad is looking for)
 ** Also in the top left under "Robot State" select "Teleoperated" to enable the robot. When you're done it should look like this:
 <img src="https://github.com/user-attachments/assets/66e2b6ea-1b31-4788-94d1-f7e10899975c">
 
-* Run the program "Advantage Scope (WPILib) 2025", it might take a while to start and appear
+* Run the program "AdvantageScope (WPILib)", it might take a while to start and appear. The app name ends with the year of the WPILib version you installed, for example "AdvantageScope (WPILib) 2026".
 * In AdvantageScope, select File -> Connect to Simulator
 * Again in AdvantageScope, we'll now load the robot layout to show our tank on the screen. Open File -> Import Layout..., then select `AdvantageScope_layout.json` from the top of your XbotEdu repo.
 * Select either "2D top view" or "3D view" at the top of AdvantageScope
@@ -187,9 +198,9 @@ Once you’re ready to test your code on a real robot (and you have access to a 
 
 <ol start="0" style="list-style-type: decimal;">
 <li>Make sure the robot is on!</li>
-<li>Connect your laptop to the robots wifi network: usually ‘488’</li>
-<li>Run 'FRC driver station'. This should have been installed when you installed the FRC {current year} Update Suite during onboarding (if you did the full onboarding).</li>
-<li>Deploy project using IntelliJ by pressing ctrl-shift-p and typing 'Build &amp; Deploy Robot' into the search bar that appears, select the 'Build & Deploy Robot' option</li>
+<li>Connect your laptop to the robot's wifi network: usually ‘488’</li>
+<li>Run 'FRC Driver Station'. This should have been installed when you installed the FRC Game Tools during onboarding (if you did the full onboarding).</li>
+<li>Deploy the project by selecting the 'Build &amp; Deploy Robot' launch configuration in the top-right corner of IntelliJ, then clicking the green play triangle beside it.</li>
 <li>Deployment should take less than a minute. Afterwards, the driver station should report that the robot has code on it! Yay!</li></ol>
 
 === Testing tank drive on the real robot ===
