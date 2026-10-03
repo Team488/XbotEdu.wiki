@@ -26,9 +26,19 @@ When a PR is merged, your branch’s changes are added into `main` and everyone 
 
 ## 🛠️ Steps: How to Make a Pull Request
 
-### 1. Commit your work
+### 1. Make sure you're on a branch
 
-If using github desktop you can do it there, or if you want to learn how to to do it from the terminal:
+Check which branch you're on in GitHub Desktop (the Branch selector at the top). If it says `main`, create a branch now: **Branch** → **New Branch...**, and give it a useful name like `drive-to-position`.
+
+From the terminal, the equivalent is:
+
+```bash
+git checkout -b drive-to-position
+```
+
+### 2. Commit your work
+
+If using GitHub Desktop you can do it there, or if you want to learn how to do it from the terminal:
 
 Open a terminal and run:
 
@@ -37,9 +47,9 @@ git add .
 git commit -m "Add DriveToPosition exercise"
 ```
 
-### 2. Push your branch to GitHub
+### 3. Push your branch to GitHub
 
-Again if using github desktop you can push from there, or for the terminal approach:
+Again if using GitHub Desktop you can push from there, or for the terminal approach:
 
 Push it:
 
@@ -47,16 +57,19 @@ Push it:
 git push origin your-branch-name
 ```
 
-### 3. Create the Pull Request
+### 4. Create the Pull Request
 
-1. Go to your GitHub repo on github.com
+1. Go to your fork on github.com (`github.com/<your-username>/XbotEdu`)
 2. Click the green **"Compare & pull request"** button
 3. Fill in a title (e.g. `Add auto routine with shooter and drive`)
 4. Add a short description of what you did
 5. Make sure the PR is **from your branch → into `main`**
 6. Click **Create pull request**
 
-### 4. Request a review
+> [!WARNING]
+> GitHub defaults the **base repository** to `Team488/XbotEdu`, because that's where your fork came from. For this exercise you want the PR to stay in your own fork, so change the **base repository** dropdown to `<your-username>/XbotEdu` before creating it. Double-check this before clicking **Create pull request** - the next section explains why.
+
+### 5. Request a review
 
 > [!IMPORTANT]
 > For this exercise, we won't open a pull request against the real XbotEdu repo (so we don't clutter that repo for future users). Instead, we'll just open the PR against your fork's `main` branch. Because you "own" your fork, you'll need to add your teacher as a collaborator on your fork: go to Settings -> Collaborators -> Manage Access -> Add People, then type in your teacher's username (`aschokking` for Alex). Then you'll need to wait for your teacher to accept the invitation before you can add them as a reviewer below.
