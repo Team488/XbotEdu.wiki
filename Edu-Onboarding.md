@@ -36,7 +36,6 @@ Once Slack is set up on your devices, make sure you join the [\#programming](htt
 > If you are using a shared team laptop, it's possible that some or all of this software has already been set up. Before installing each piece of software below, check if it's already installed by searching for associated apps:
 > * **GitHub Desktop:** search for the app. If it's already installed, open it and make sure it's logged in to your GitHub account
 > * **WPILib:** search "AdvantageScope" and look for a version with the current year (e.g. `AdvantageScope (WPILib) 2026`)
-> * **WPILib VS Code:** search "FRC VS Code" and look for the current year (e.g. `FRC VS Code 2026`)
 > * **IntelliJ:** search "IntelliJ", and if it is installed, continue from step 4 in the IntelliJ section below to check that the necessary plugins are set up
 > If you're unsure, please ask for help.
 
@@ -49,23 +48,22 @@ Once Slack is set up on your devices, make sure you join the [\#programming](htt
 2.  Run the installer. It shouldn't ask any questions. It will open GitHub Desktop when it's done.
 3.  Click "Sign in to GitHub.com" and sign in with your account.
 
-### WPILib and WPILib VS Code
+### WPILib
 
 > [!TIP]
 > It is easy to miss a step here, read the instructions carefully!
 
+> [!NOTE]
+> We write our robot code in IntelliJ, so why install WPILib? The WPILib installer delivers the FRC toolchain and the Java JDK (at `C:\Users\Public\wpilib\<year>\jdk`), which you'll point IntelliJ at in the next step of the curriculum. You need it even though you'll be working in IntelliJ.
+
 Go here: <https://docs.wpilib.org/en/latest/docs/getting-started/getting-started-frc-control-system/wpilib-setup.html>
 
 1.  Follow the **WPILib Installation Guide** steps.
-2.  When in [GitHub](https://github.com/wpilibsuite/allwpilib/releases) to download your appropriate installers, scroll down until you reach "assets" and choose your appropriate installer. Continue following the Instructions.
+2.  The guide sends you to the [WPILib releases page on GitHub](https://github.com/wpilibsuite/allwpilib/releases) to download the installer. Scroll down to the "Assets" section of the newest release and choose the installer for your operating system, then continue following the guide.
 3.  Download and run the WPILibInstaller, it will prompt you to select All Users or Current User, select either.
 4.  There will be checkboxes signaling whether or not you have the required files. If greyed out and checked it means it is installed, otherwise the installer will install what you need.
-5.  If you do not have VSCode (Visual Studio Code) click the button that says: "Select/Download VS Code" then, if you have the OfflineVsCode zip, press "select Existing Download" and point the directory towards it (you don't have to unzip the file), if not click the button that says: "Download".
+5.  The installer offers to download VS Code. We use IntelliJ for this curriculum, so you don't need it - but installing it does no harm if you'd rather have it available.
 6.  After you press "Execute Install" the Install should take about 5 minutes.
-7.  After you're finished, run VSCode from the new icon that is created on your desktop after restarting your computer.
-8.  Go into the Extensions tab by either clicking the squares icon on the left ribbon, or by pressing <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd>.
-9.  Enter `vscjava.vscode-java-test` into the search box, and select Java Test Runner.
-10. Click on the "Install" button.
 
 ### Installing and Configuring IntelliJ
 
@@ -84,6 +82,8 @@ Go here: <https://docs.wpilib.org/en/latest/docs/getting-started/getting-started
 ## Done!
 
 Now you should have everything set up to complete the XbotEdu curriculum. Enjoy!
+
+Head back to [Setting up your environment](Curriculum-challenge-~-Setting-up-your-environment) to fork the code and open it in IntelliJ.
 
 > [!WARNING]
 > Remember, **if you are a programming student during competition season, you'll need to set up a few additional accounts and tools.** Please see the <a href="Programming-Onboarding" class="wikilink" title="Programming Onboarding">in-season Programming Onboarding</a> for more instructions.
