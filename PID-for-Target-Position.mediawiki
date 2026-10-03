@@ -6,7 +6,16 @@ Rather than rewrite that code over and over, we have a highly-tested and reliabl
 
 == Setting up the PIDManager ==
 
-To get it, we will get a PIDManagerFactory, and we'll use that to create a PIDManager, which is what we actually will use in your class (ask a mentor if you want an explanation for this two-step process). Let's modify the DriveToPositionCommand as follows:
+To get it, we will get a PIDManagerFactory, and we'll use that to create a PIDManager, which is what we actually will use in your class (ask a mentor if you want an explanation for this two-step process). This is the same Factory pattern you read about in [[Curriculum Lesson ~ Factory Pattern|Factories]], and Dagger hands you the factory the same way it hands you the DriveSubsystem.
+
+PIDManagerFactory is defined inside the PIDManager class, so you'll need this import:
+
+```java
+import xbot.common.math.PIDManager;
+import xbot.common.math.PIDManager.PIDManagerFactory;
+```
+
+Let's modify the DriveToPositionCommand as follows:
 
 ```java
     DriveSubsystem drive;
@@ -44,7 +53,7 @@ Let's also give it some P and D values - though you should have better values fr
     public DriveToPositionCommand(DriveSubsystem driveSubsystem, PoseSubsystem pose, PIDManagerFactory pidManagerFactory){
         this.drive = driveSubsystem;
         this.pose = pose;
-        this.pid = pidManagerFactory.createPIDManager("DriveToPoint");
+        this.pid = pidManagerFactory.create("DriveToPoint");
         
         pid.setEnableErrorThreshold(true); // Turn on distance checking
         pid.setErrorThreshold(0.1);
@@ -69,7 +78,7 @@ Finally, the PIDManager holds onto some information that needs to be reset each 
 
 == Using the PIDManager to get to our target ==
 
-Now to use this thing! Do something like the code below (it may be slightly different depending on how you wrote your DriveSubsystem):
+Now to use this thing! Do something like the code below (it may be slightly different depending on how you wrote your DriveSubsystem). Here <code>goal</code> is whatever field you stored the target in when <code>setTargetPosition()</code> was called:
 
 ```java
     @Override
