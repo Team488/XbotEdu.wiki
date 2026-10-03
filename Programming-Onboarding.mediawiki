@@ -10,19 +10,21 @@ If you are using a team laptop - create your own user account on the machine. In
 ==GitHub ==
 We store all of our code in git on github. If you aren't familiar with the terms source control or git, read [[Git Introduction]].
 
-# If you don't already have one, sign up for an account at http://www.github.com
-# Ask someone on the programming team (including students) to add you to the xbot project.
-# You'll get an invite in the mail to join the group. You have to click the link in this email to join the team488 organization in github.
+# If you don't already have one, sign up for an account at https://github.com/signup
+# Ask someone on the programming team (including students) to add your account to the [https://github.com/Team488 Team 488 organization].
+# You'll get an invite by email to join the organization. You have to click the link in this email to join Team488 on GitHub.
 
 ==Slack==
-Slack is kind of a modern IRC chat tool and we use it as our primary communication tool. To get an invite to xbots account bug one of the Programming mentors with your email address.
+Slack is a chat tool and we use it as our primary communication tool. To get an invite to the XBOT workspace, ask one of the programming mentors and give them your email address.
 
 https://xbot.slack.com/
+
+Once you're in, join the [https://xbot.slack.com/archives/C03CS03M6 #programming] channel for programming-specific discussions and announcements.
 
 =Software Install=
 If you're borrowing a laptop from the team it might already have some of the required software on it, ask someone to help you figure out what's missing.
 
-A quick sanity check is look for a program called `2025 WPILib VS Code`, if it's there you're probably good for this year.
+A quick sanity check is to search your machine for "AdvantageScope" and look for a version with the current year (for example <tt>AdvantageScope (WPILib) 2026</tt>). If it's there, you're probably good for this year.
 
 ==Install GitHub Desktop==
 
@@ -33,7 +35,7 @@ A quick sanity check is look for a program called `2025 WPILib VS Code`, if it's
 ==Installing/Updating FRC Game Tools==
 ''It is recommended to uninstall any previous FRC related files according to the instructions''
 
-For Macs, go here and read this instead: [https://github.com/Team488/XbotEdu/wiki/Setting-up-QDriverStation-for-Macs Here]
+'''On a Mac?''' The FRC Game Tools are Windows-only - read [[Setting up QDriverStation for Macs]] instead.
 
 Go here and follow the instructions: https://docs.wpilib.org/en/stable/docs/zero-to-robot/step-2/frc-game-tools.html
 
@@ -45,7 +47,7 @@ Go here and follow the instructions: https://docs.wpilib.org/en/stable/docs/zero
 
 For Windows: [https://docs.wpilib.org/en/stable/docs/zero-to-robot/step-2/wpilib-setup.html Go here]
 # Follow the '''WPILib Installation Guide''' steps.
-# When in [https://github.com/wpilibsuite/allwpilib/releases GitHub] to download your appropriate installers, scroll down until you reach "assets" and choose your appropriate installer. Continue following the Instructions.   
+# The guide sends you to the [https://github.com/wpilibsuite/allwpilib/releases WPILib releases page on GitHub] to download the installer. Scroll down to the "Assets" section of the newest release and choose the installer for your operating system, then continue following the guide.
 # Download and run the WPILibInstaller, it will prompt you to select All Users or Current User, select either.
 # There will be checkboxes signaling whether or not you have the required files. If greyed out and checked it means it is installed, otherwise the installer will install what you need.
 
@@ -53,10 +55,11 @@ Once you hit the "Post-Installation" step in the WPILib Installation Guide, you 
 
 == Installing and Configuring IntelliJ ==
 
-# Go [https://www.jetbrains.com/idea/download/download-thanks.html?platform=windows&code=IIC here] to download the IntelliJ Community installer if you're on Windows. If you're not on Windows, find the IntelliJ Community installer [https://www.jetbrains.com/idea/download here].
+# Check the [https://plugins.jetbrains.com/plugin/9405-frc/versions FRC plugin version page] to find the most recent compatible version of IntelliJ. The FRC plugin is useful, but sometimes lags behind the latest version of IntelliJ, so note the newest IntelliJ version it supports before downloading.
+# Download that version from the [https://www.jetbrains.com/idea/download/other/ IntelliJ versions page]. Make sure you select "Community Edition" if given the option.
 # Run the installer. The default settings in the installer should work fine.
 # Launch IntelliJ Community.
-# Find the plugins tab and install the following plugins: FRC, CheckStyle-IDEA, VSCode Keymap (optional, but recommended).
+# Find the plugins tab and install the following plugins: [https://plugins.jetbrains.com/plugin/9405-frc FRC], [https://plugins.jetbrains.com/plugin/1065-checkstyle-idea CheckStyle-IDEA], [https://plugins.jetbrains.com/plugin/12062-vscode-keymap VSCode Keymap] (optional, but recommended).
 # Restart IntelliJ.
 # From the Welcome screen on the Projects tab, find the link to Configure FRC Team Number. Enter 488 in the dialog box and save the team number.
 # From the Welcome screen, on the Customize tab, select VSCode under Keymap (optional, but recommended).
@@ -67,3 +70,7 @@ Rev Hardware Client and Phoenix Tuner X are programs used to set up motor contro
 
 # Go to [https://docs.revrobotics.com/rev-hardware-client-2 the REV Hardware Client 2 instructions] and follow the installation instructions.
 # Install Phoenix Tuner X from the [https://apps.microsoft.com/detail/9nvv4pwdw27z?hl=en-US&gl=US Microsoft Store].
+
+= Next steps =
+
+If you're new to the team, work through the XbotEdu curriculum next: [[Curriculum challenge ~ Setting up your environment|Setting up your environment]].
