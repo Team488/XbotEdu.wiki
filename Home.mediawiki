@@ -28,18 +28,11 @@ Tackle these in order:
 * [[ Curriculum challenge ~ Running XbotEDU on a Real Robot | Running XbotEDU on a Real Robot]]
 * [[ Curriculum challenge ~ Auto-stopping Collector | Auto Stopping Collector ]]
 
-=== Intermediate ===
-Now that you've put code onto a robot, we can take what you've learned in the beginner lessons and expand up on it. Take these categories in any order that seems interesting to you.
-
-[[ Curriculum challenge ~ Intermediate Rotation challenges | Rotation (turning) challenges ]]
-
-[[ Curriculum challenge ~ Intermediate Translation challenges | Translation (forward/backward) challenges ]]
-
-[[ Curriculum challenge ~ Intermediate Driving challenges | Driving (human control) challenges ]]
-
 === Advanced ===
 
-[[ Curriculum challenge ~ Advanced Swerve challenges | Swerve Drive challenges ]] 
+Now that you've put code onto a robot, we can take what you've learned in the beginner lessons and expand upon it.
+
+[[ Curriculum challenge ~ Advanced Swerve challenges | Swerve Drive challenges ]]
 
 == Making improvements ==
 
