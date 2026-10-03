@@ -14,9 +14,9 @@ public class OperatorCommandMap {
             SetRobotHeadingCommand resetHeading)
     {
         resetHeading.setHeadingToApply(90);
-        operatorInterface.gamepad.getifAvailable(1).whenPressed(resetHeading);
+        operatorInterface.gamepad.getifAvailable(XboxButton.Start).onTrue(resetHeading);
     }
-    
+
 }
 </pre>
 
@@ -27,8 +27,11 @@ Let's break down what each important piece does.
 In the body of the method, we do a few things:
 # Configure our commands as needed. The SetRobotHeadingCommand needs a heading to apply, so we set that first.
 # In the operator interface, we get the device the human is going to use. In this case, it is a gamepad.
-# On the gamepad, we "Get if available" button number 1. (This does some sanity checks to make sure you're not trying to use a button that somebody else already used in the code).
-# With the button, we set it to run our resetHeading command whenever the button is pressed with the "whenPressed" method. There are other useful methods we could use instead, such as "whileHeld" or "toggleWhenPressed."
+# On the gamepad, we "Get if available" the Start button. (This does some sanity checks to make sure you're not trying to use a button that somebody else already used in the code.) For a gamepad, use the <code>XboxButton</code> values rather than raw button numbers.
+# With the button, we set it to run our resetHeading command whenever the button is pressed, using <code>onTrue</code>. The useful options are:
+#* <code>onTrue</code> - start the command once, when the button is pressed. Good for commands that do one thing and finish.
+#* <code>whileTrue</code> - run the command while the button is held, and cancel it on release. Good for "do this as long as I hold the button" behavior.
+#* <code>toggleOnTrue</code> - start the command on the first press, cancel it on the next press.
 
 = Advanced =
 == Provider<> and using the same command over and over ==
@@ -43,15 +46,15 @@ You can run into a case where you need to use the same command multiple times. P
         TurnToAnyAngleCommand turnRight,
         TurnToAnyAngleCommand turnDown,
     ) {
-        turnUp.SetGoal(90);
-        turnLeft.SetGoal(180);
-        turnRight.SetGoal(0);
-        turnDown.SetGoal(270);
+        turnUp.setGoal(90);
+        turnLeft.setGoal(180);
+        turnRight.setGoal(0);
+        turnDown.setGoal(270);
 
-        operatorInterface.gamepad.getifAvailable(1).whenPressed(turnUp);
-        operatorInterface.gamepad.getifAvailable(2).whenPressed(turnLeft);
-        operatorInterface.gamepad.getifAvailable(3).whenPressed(turnRight);
-        operatorInterface.gamepad.getifAvailable(4).whenPressed(turnDown);
+        operatorInterface.gamepad.getifAvailable(XboxButton.Y).onTrue(turnUp);
+        operatorInterface.gamepad.getifAvailable(XboxButton.X).onTrue(turnLeft);
+        operatorInterface.gamepad.getifAvailable(XboxButton.B).onTrue(turnRight);
+        operatorInterface.gamepad.getifAvailable(XboxButton.A).onTrue(turnDown);
     }
 </pre>
 
@@ -63,9 +66,17 @@ Or you could use the Provider<> as follows to create the commands "on-demand":
         OperatorInterface operatorInterface,
         Provider<TurnToAnyAngleCommand> turnProvider
     ) {
-        operatorInterface.gamepad.getifAvailable(1).whenPressed(turnProvider.get().SetGoal(90));
-        operatorInterface.gamepad.getifAvailable(2).whenPressed(turnProvider.get().SetGoal(180));
-        operatorInterface.gamepad.getifAvailable(3).whenPressed(turnProvider.get().SetGoal(0));
-        operatorInterface.gamepad.getifAvailable(4).whenPressed(turnProvider.get().SetGoal(270));
+        operatorInterface.gamepad.getifAvailable(XboxButton.Y).onTrue(makeTurnCommand(turnProvider, 90));
+        operatorInterface.gamepad.getifAvailable(XboxButton.X).onTrue(makeTurnCommand(turnProvider, 180));
+        operatorInterface.gamepad.getifAvailable(XboxButton.B).onTrue(makeTurnCommand(turnProvider, 0));
+        operatorInterface.gamepad.getifAvailable(XboxButton.A).onTrue(makeTurnCommand(turnProvider, 270));
+    }
+
+    private TurnToAnyAngleCommand makeTurnCommand(Provider<TurnToAnyAngleCommand> provider, double goal) {
+        TurnToAnyAngleCommand command = provider.get();
+        command.setGoal(goal);
+        return command;
     }
 </pre>
+
+Each call to <code>provider.get()</code> hands you a brand new command instance. That matters: a single Command instance can't be bound to several buttons or added to more than one CommandGroup, so when you need "the same" command in several places, a Provider is how you get separate copies of it.
