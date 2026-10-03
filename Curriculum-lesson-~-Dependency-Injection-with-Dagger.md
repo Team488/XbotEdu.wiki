@@ -44,7 +44,7 @@ The class is still empty though - so how does this create any meaningful instruc
 
 Each of the abstract methods on a **Component** define what you can ask Dagger for directly.
 
-In the case of the XBotEdu robot, we can ask Dagger to give us a **SubsystemDefaultCommandMap** because it defines the method below:
+In the case of the XbotEdu robot, we can ask Dagger to give us a **SubsystemDefaultCommandMap** because it defines the method below:
 
 ```java
 public abstract class BaseRobotComponent extends BaseComponent {
@@ -53,7 +53,7 @@ public abstract class BaseRobotComponent extends BaseComponent {
 }
 ```
 
-That explains how we can tell Dagger what we can ask it for, but how does it know how to build a **SubsystemDefaultCommandMap**? Or if you needed an **XCanTalon**, how does it know how to produce an an object that works for real motor controllers or for unit tests? This is where **modules** come in.
+That explains how we can tell Dagger what we can ask it for, but how does it know how to build a **SubsystemDefaultCommandMap**? Or if you needed an **XCANMotorController**, how does it know how to produce an object that works for real motor controllers or for unit tests? This is where **modules** come in.
 
 ## Modules
 
@@ -71,7 +71,7 @@ public abstract class RobotComponent extends BaseRobotComponent {
 
 The `@Component(...)` annotation is telling Dagger that it needs instructions from the **RobotModule**, **RealDevicesModule**, **RealControlsModule** and **CompetitionModule** classes.
 
-Compare that to another component in the XBotEdu codebase:
+Compare that to another component in the XbotEdu codebase:
 
 ```java
 @Singleton
@@ -91,12 +91,15 @@ public abstract class MockDevicesModule {
     // ... snip ...
     @Binds
     @Singleton
-    public abstract XCANTalonFactory getCANTalonFactory(MockCANTalonFactory impl);
+    public abstract XCANMotorController.XCANMotorControllerFactory getMotorControllerFactory(
+            MockCANMotorController.MockCANMotorControllerFactory impl);
     // ... snip ...
 }
 ```
 
-This tells Dagger that if any Component or any object built by a component asks for an **XCANTalonFactory**, Dagger should build a new **MockCANTalonFactory** object. The `@Singleton` annotation here tells Dagger that it should only create the **MockCANTalonFactory** once, and always return the same object no matter how many things ask for it.
+This tells Dagger that if any Component or any object built by a component asks for an **XCANMotorControllerFactory**, Dagger should build a new **MockCANMotorControllerFactory** object. The `@Singleton` annotation here tells Dagger that it should only create the **MockCANMotorControllerFactory** once, and always return the same object no matter how many things ask for it.
+
+This is the mechanism behind something you've already relied on: `DriveSubsystem` asks for an `XCANMotorControllerFactory` without caring whether it gets real motors or mock ones. On the robot, **RobotComponent** uses **RealDevicesModule** and it gets real motors. In your unit tests, **SimulationComponent** uses **MockDevicesModule** and it gets fake ones. The subsystem code never changes.
 
 ## Inject
 
@@ -128,7 +131,7 @@ public class TankDriveTest extends BaseDriveTest {
 }
 ```
 
-Can you find where Dagger is configured to allow you to ask it for a **TankDriveWithJoysticksCommand** object directly?
+Can you find where Dagger is configured to allow you to ask it for a **TankDriveWithJoysticksCommand** object directly? (Hint: look at **BaseRobotComponent** in `competition/injection/components/`.)
 How would you add your own commands to Dagger's component list so that you can easily reference them in tests?
 
 ## Next Steps
