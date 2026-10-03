@@ -1,14 +1,14 @@
-In this lesson, you'll upgrade the DriveToOrientationCommandand from [[Curriculum challenge ~ Rotating to a target orientation]].
+In this lesson, you'll upgrade the DriveToOrientationCommand from [[Curriculum challenge ~ Rotating to a target orientation]].
 
 Instantiating the PID is the same as in [[PID for Target Position]], so that's the first step: Implement then test.
 
-Hint: Remember that the PID method first calculates the differece (error) between the goal and current position. So, you'll need to redo your execute function so that the PID loop drives toward 0 error. 
+Hint: Remember that the PID method first calculates the difference (error) between the goal and current position. So, you'll need to redo your execute function so that the PID loop drives toward 0 error. 
 
-## Dealing with Circles - ContiguousHeading 
+## Dealing with Circles - ContiguousDouble and Rotation2d
 
 What's new is the challenge around "circular math" relating to the heading: knowing that, for example, the shortest difference between 179 and -179 degrees is just 2 degrees.
 
-As you can imagine, we've had to deal with this before, and our solution is the ContiguousDouble, a class that can be given a number as well as a maximum and minimum value for that number. As a special case relating to robot rotation, we also have the Rotation2d, where the max/min are already set for you to 180 and -180. An additional challenge is that Rotation2d works in radians so conversions will be needed as follows:
+As you can imagine, we've had to deal with this before, and our solution is the `ContiguousDouble`, a class that can be given a number as well as a maximum and minimum value for that number. As a special case relating to robot rotation, there is also WPILib's `Rotation2d`, which already keeps itself wrapped between 180 and -180 for you. An additional challenge is that `Rotation2d` works in radians so conversions will be needed as follows:
 
 ```java
 import edu.wpi.first.math.geometry.Rotation2d;
@@ -29,9 +29,9 @@ import edu.wpi.first.math.geometry.Rotation2d;
 // ...
 ```
 
-We're transforming the raw heading value into a ContiguousHeading, and then having that class handle all the "shortest difference" math for us. You can then feed that value into your PID, though you'll want to think through what your "goal" and "current" are.
+We're transforming the raw heading value into a `Rotation2d`, and then having that class handle all the "shortest difference" math for us. You can then feed that value into your PID, though you'll want to think through what your "goal" and "current" are.
 
-* If your currentHeading is 170 and your goal is -170, the difference will come out to be 20
+* If your currentHeading is 170 and your goal is -170, the difference comes out as 20 degrees rather than 340 - that's the whole point. Watch the sign, though: it depends on which way round you subtract.
 * As a result, you should consider which of the following approaches makes more sense to you:
   * **Tell the PID your currentHeading is always 0, and your goal is the difference**
     * This has the advantage of having no numerical inversions; the PID will give you back a positive number (which in our rotation definition, means you should turn left/counterclockwise), which makes intuitive sense for some people
@@ -44,7 +44,16 @@ Take whichever approach makes more sense to you. Or...
 
 ## HeadingModule
 
-It turns out this whole rotation thing is something we do a lot, so we even have something for this!
+It turns out this whole rotation thing is something we do a lot, so we even have something for this! The `HeadingModule` wraps a PIDManager and does all of the circular math internally, so you hand it a target heading and it hands you back a power value.
+
+You'll need these imports:
+
+```java
+import xbot.common.subsystems.drive.control_logic.HeadingModule;
+import xbot.common.subsystems.drive.control_logic.HeadingModule.HeadingModuleFactory;
+```
+
+Note that HeadingModule gets the PoseSubsystem itself, which is why the constructor below doesn't need one:
 
 ```java
 // ...
