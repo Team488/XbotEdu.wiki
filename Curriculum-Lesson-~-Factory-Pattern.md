@@ -39,7 +39,7 @@ public class CarFactory {
 }
 ```
 
-Now I can create a car anywhere I need it just by asking the Factory for one!
+Now we can create a car anywhere we need one, just by asking the Factory for it!
 
 ```java
 Car myCar = CarFactory.create();
@@ -48,13 +48,21 @@ Car mySillyCar = CarFactory.createSillyCar();
 
 ## How does this apply to my robot code?
 
-When writing code for a robot, we often need to talk to motor controllers, sensors, relays, solenoids, or other devices. For example, we might use the XCANSparkMax class to talk to [Spark Max](https://www.revrobotics.com/rev-11-2158/) motor controllers. We need to build one XCANSparkMax object for each physical motor controller, and they all need to be configured to make sure each object is talking to the right controller. Instead of creating all of these objects manually, we can just ask the XCanSparkMaxFactory to give us the objects we need, with all of the repetitive logic hidden away inside the factory!
+When writing code for a robot, we often need to talk to motor controllers, sensors, relays, solenoids, or other devices. For example, we use the `XCANMotorController` class to talk to motor controllers like the [Spark Max](https://www.revrobotics.com/rev-11-2158/). We need to build one `XCANMotorController` object for each physical motor controller, and they all need to be configured to make sure each object is talking to the right controller. Instead of creating all of these objects manually, we can just ask the `XCANMotorControllerFactory` to give us the objects we need, with all of the repetitive logic hidden away inside the factory!
+
+You've already used this factory. Back in the Tank Drive challenge, this is how `DriveSubsystem` got its two motors:
+
+```java
+this.frontLeft = motorControllerFactory
+        .create(new CANMotorControllerInfo("FrontLeft", 1), this.getPrefix(), "FrontLeft");
+```
 
 [SeriouslyCommonLib](https://github.com/Team488/SeriouslyCommonLib) provides factories that you can use to create lots of useful objects:
 * PIDManagerFactory
 * XGyroFactory
 * HeadingModuleFactory
-* XCANSparkMaxFactory
+* XCANMotorControllerFactory
+* XSolenoidFactory
 * ... and dozens of others
 
 All of these built-in factories take advantage of Dependency Injection, which you can read about in the [next section](https://github.com/Team488/XbotEdu/wiki/Curriculum-lesson-~-The-Power-of-Injection).
