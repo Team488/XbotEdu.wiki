@@ -40,7 +40,7 @@ Use `PropertyFactory` (you can ask for it in your constructor) to create `Double
 
 Create 3 new classes: `IntakeCollectorCommand`, `OuttakeCollectorCommand`, and `StopCollectorCommand` that extend `BaseCommand`
 
-Map intake/outtake to reasonable buttons on the gamepad, the same way you mapped precision drive in [[Curriculum challenge ~ Altering Tank Drive]].
+Map intake/outtake to reasonable buttons on the gamepad, the same way you mapped precision drive in [Altering Tank Drive](Curriculum-challenge-~-Altering-Tank-Drive).
 
 Make `StopCollectorCommand` the default command for your new subsystem so the motor will stop when no buttons are pressed.
 

@@ -12,7 +12,7 @@ SwerveDriveWithJoysticksCommand:
 
 SwerveDriveSubsystem:
 * There is already code to go from ChassisSpeeds to SwerveModuleStates. See the line that sets `desiredSwerveModuleStates` in the `move()` function. `desiredSwerveModuleStates` is an array of 4 `SwerveModuleState`, each of which has a `speedMetersPerSecond` and an `angle` (in radians).
-* You will need to have each swerve module point to its respective `angle`. This is very similar to [[Curriculum challenge ~ Rotating to a target orientation|the earlier challenge about pointing the whole robot to an angle]], except here, you are only moving a single swerve module - and the same circular-math gotchas apply, so [[PID and Heading for Target Orientation]] is worth re-reading.
+* You will need to have each swerve module point to its respective `angle`. This is very similar to [the earlier challenge about pointing the whole robot to an angle](Curriculum-challenge-~-Rotating-to-a-target-orientation), except here, you are only moving a single swerve module - and the same circular-math gotchas apply, so [PID and Heading for Target Orientation](PID-and-Heading-for-Target-Orientation) is worth re-reading.
 * You will need to have each swerve module drive at its goal velocity. This can also use PID, but note that the goal here is a little different than previous challenges - once the motor has reached its target speed, you will need to keep applying power or the motor will slow down again.
 
 You can check on your progress using AdvantageScope when the robot code is run in Simulation mode.

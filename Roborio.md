@@ -13,7 +13,7 @@ There are two ways to reach the RoboRIO from your laptop:
 - **USB** - plug a USB A to B cable into the RoboRIO. Its address is `172.22.11.2`.
 - **Wifi** - join the robot's network (ours have 488 in the name). Its address is `10.4.88.2`. The `4.88` comes from our team number, 488.
 
-You can check that a connection is working by running `ping 172.22.11.2` (or `ping 10.4.88.2`) from a command prompt. See [[Curriculum challenge ~ Running XbotEDU on a Real Robot|Running XbotEDU on a Real Robot]] for the full walkthrough.
+You can check that a connection is working by running `ping 172.22.11.2` (or `ping 10.4.88.2`) from a command prompt. See [Running XbotEDU on a Real Robot](Curriculum-challenge-~-Running-XbotEDU-on-a-Real-Robot) for the full walkthrough.
 
 ## Getting code onto it
 

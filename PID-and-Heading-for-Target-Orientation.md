@@ -1,6 +1,6 @@
-In this lesson, you'll upgrade the DriveToOrientationCommand from [[Curriculum challenge ~ Rotating to a target orientation]].
+In this lesson, you'll upgrade the DriveToOrientationCommand from [Rotating to a target orientation](Curriculum-challenge-~-Rotating-to-a-target-orientation).
 
-Instantiating the PID is the same as in [[PID for Target Position]], so that's the first step: Implement then test.
+Instantiating the PID is the same as in [PID for Target Position](PID-for-Target-Position), so that's the first step: Implement then test.
 
 Hint: Remember that the PID method first calculates the difference (error) between the goal and current position. So, you'll need to redo your execute function so that the PID loop drives toward 0 error. 
 
@@ -80,4 +80,4 @@ Note that HeadingModule gets the PoseSubsystem itself, which is why the construc
 
 **Note:** this code may not work in the visualizer, as in the Edu Project we did some things differently compared to the real robot.
 
-Next: [[Curriculum challenge ~ Running XbotEDU on a Real Robot]]
+Next: [Running XbotEDU on a Real Robot](Curriculum-challenge-~-Running-XbotEDU-on-a-Real-Robot)

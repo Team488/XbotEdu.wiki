@@ -10,7 +10,7 @@ Run each test, watch the output log, and then view the associated code to get a 
 
 Feel free to modify any of the code or play around - these classes are just meant to help you, and aren't used anywhere else in the curriculum. The techniques for running the examples are described in the following sections.
 
-If you want to read more, see [[Programming Robot Architecture]], but consider running each of the tests once first. There's also a state machine diagram of what methods the scheduler runs on commands at the [SeriouslyCommonLib commands page].
+If you want to read more, see [Programming Robot Architecture](Programming-Robot-Architecture), but consider running each of the tests once first. There's also a state machine diagram of what methods the scheduler runs on commands at the [SeriouslyCommonLib commands page].
 
 ## How to actually run tests
 
@@ -38,6 +38,6 @@ This test uses `CommandA` and `CommandB`. Both of these commands "require" `Exam
 Take this [quick quiz](https://forms.gle/WfjFZPoCUBNndW6q9)
 
 ## Next Steps
-Continue with the next curriculum challenge: [[Curriculum challenge ~ Tank Drive]]
+Continue with the next curriculum challenge: [Tank Drive](Curriculum-challenge-~-Tank-Drive)
 
 [SeriouslyCommonLib commands page]: https://github.com/Team488/SeriouslyCommonLib/wiki/Commands 

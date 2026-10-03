@@ -70,4 +70,4 @@ You've been using this all along. Every constructor you've worked with so far is
 
 # Next Steps
 
-The next step dives deeper into how dependency injection actually works in our robot projects: [[Curriculum lesson ~ Dependency Injection with Dagger]]
+The next step dives deeper into how dependency injection actually works in our robot projects: [Dependency Injection with Dagger](Curriculum-lesson-~-Dependency-Injection-with-Dagger)
